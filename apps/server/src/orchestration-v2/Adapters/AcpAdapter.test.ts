@@ -2765,7 +2765,7 @@ describe("AcpAdapter", () => {
                 rawOutput: {
                   action: {
                     type: "search",
-                    query: "t3 code",
+                    query: "slash",
                     sources: [
                       { type: "url", url: "https://t3.codes" },
                       { type: "url", url: "https://t3.codes" },
@@ -2945,7 +2945,7 @@ describe("AcpAdapter", () => {
           "grok-web-search",
           "completed",
           "Web search: t3 code",
-          ["t3 code"],
+          ["slash"],
           [{ url: "https://t3.codes" }, { url: "https://github.com/gazarrillo/slash-code" }],
         ],
         [

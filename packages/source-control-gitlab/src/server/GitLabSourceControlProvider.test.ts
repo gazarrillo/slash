@@ -209,7 +209,7 @@ it.effect.each(["read", "decode"] as const)(
 );
 
 it.effect.each([
-  { headSelector: "octocat:feature/fix", source: undefined, sourceProject: "octocat/t3code" },
+  { headSelector: "octocat:feature/fix", source: undefined, sourceProject: "octocat/slash-code" },
 ])("creates a fork MR from $sourceProject into the current project", (testCase) =>
   Effect.gen(function* () {
     const requests: ReadonlyArray<string>[] = [];

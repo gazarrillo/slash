@@ -250,7 +250,7 @@ describe("DesktopLinuxUrlHandler", () => {
           },
           {
             command: "xdg-mime",
-            args: ["default", "io.github.gazarrillo.slashcode.desktop", "x-scheme-handler/t3code"],
+            args: ["default", "io.github.gazarrillo.slashcode.desktop", "x-scheme-handler/slash-code"],
           },
         ]);
       });
@@ -304,7 +304,7 @@ describe("DesktopLinuxUrlHandler", () => {
     const execPath = process.execPath;
 
     return Effect.gen(function* () {
-      process.execPath = "/opt/Slash (Beta)/t3code";
+      process.execPath = "/opt/Slash (Beta)/slash-code";
       yield* runRegister(recorded, { environment: { appImagePath: Option.none() } });
 
       // xdg-open's generic path takes the first Exec word without unquoting it.

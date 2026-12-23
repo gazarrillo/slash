@@ -268,16 +268,16 @@ describe("DesktopLifecycle", () => {
         return yield* Deferred.await(relaunched);
       }).pipe(
         Effect.provide(layer),
-        Effect.provideService(HostProcess.ExecutablePath, "/opt/Slash/t3code"),
+        Effect.provideService(HostProcess.ExecutablePath, "/opt/Slash/slash-code"),
         Effect.provideService(HostProcess.Arguments, [
-          "/opt/Slash/t3code",
+          "/opt/Slash/slash-code",
           "--no-sandbox",
           "T3CODE://pair?token=spent",
           "slash-code://new?prompt=hello",
         ]),
       );
 
-      assert.deepEqual(options, { execPath: "/opt/Slash/t3code", args: ["--no-sandbox"] });
+      assert.deepEqual(options, { execPath: "/opt/Slash/slash-code", args: ["--no-sandbox"] });
     }),
   );
 

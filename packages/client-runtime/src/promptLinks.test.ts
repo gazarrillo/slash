@@ -214,7 +214,7 @@ describe("findPromptLinkProjects", () => {
     const projects = [
       {
         id: "fork",
-        repositoryIdentity: identity("github.com/gazarrillo/slash-code", "github.com/me/t3code"),
+        repositoryIdentity: identity("github.com/gazarrillo/slash-code", "github.com/me/slash-code"),
       },
       { id: "none", repositoryIdentity: null },
       {
@@ -228,7 +228,7 @@ describe("findPromptLinkProjects", () => {
     const ids = (path: string) =>
       findPromptLinkProjects(projects, github(path)).map((project) => project.id);
     expect(ids("gazarrillo/slash-code")).toEqual(["recent", "older"]);
-    expect(ids("me/t3code")).toEqual(["fork"]);
+    expect(ids("me/slash-code")).toEqual(["fork"]);
     expect(ids("gitlab/x")).toEqual([]);
 
     expect(

@@ -75,7 +75,7 @@ export function readCodexAuthHandoff(value: string, development: boolean) {
     const url = new URL(value);
     if (
       value.length > 32_768 ||
-      url.protocol !== (development ? "t3code-dev:" : "slash-code:") ||
+      url.protocol !== (development ? "slash-code-dev:" : "slash-code:") ||
       url.host !== "auth" ||
       url.pathname !== "/codex" ||
       url.username ||

@@ -47,7 +47,7 @@ function makeProject(
 
 function makeScope(projects: ReadonlyArray<EnvironmentProject>): HomeProjectScope {
   return {
-    key: "github.com/t3tools/t3code",
+    key: "github.com/t3tools/slash-code",
     title: "Slash",
     representative: projects[0]!,
     projects,
@@ -108,10 +108,10 @@ describe("newTaskListEnvironmentId", () => {
 
 describe("resolveEnvironmentProjectMatch", () => {
   it("follows the same repository onto the target machine", () => {
-    const selected = makeProject("slash-code", "mac", { repositoryKey: "github.com/t3tools/t3code" });
+    const selected = makeProject("slash-code", "mac", { repositoryKey: "github.com/t3tools/slash-code" });
     const target = [
       makeProject("other", "server", { repositoryKey: "github.com/t3tools/other" }),
-      makeProject("t3code-clone", "server", { repositoryKey: "github.com/t3tools/t3code" }),
+      makeProject("t3code-clone", "server", { repositoryKey: "github.com/t3tools/slash-code" }),
     ];
     expect(resolveEnvironmentProjectMatch(target, selected)).toBe(target[1]);
     expect(isSameRepository(target[1]!, selected)).toBe(true);

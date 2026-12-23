@@ -523,7 +523,7 @@ describe("threadLinkContextReferences", () => {
       [
         "https://app.slash-code.invalid/threads/env-1/t1",
         "<t3-thread://v2/env-1/t2>",
-        "[Written](https://app.slash-code.invalid/threads/env-2/slash)",
+        "[Written](https://app.slash-code.invalid/threads/env-2/t3)",
       ].join(" "),
       [],
       ({ threadId }) => (threadId === "t3" ? undefined : `Title ${threadId}`),

@@ -81,7 +81,7 @@ const invocation = (
 
 function makeProject(
   repositoryIdentity: OrchestrationProjectShell["repositoryIdentity"] = {
-    canonicalKey: "github.com/t3tools/t3code",
+    canonicalKey: "github.com/t3tools/slash-code",
     locator: {
       source: "git-remote",
       remoteName: "origin",
@@ -135,7 +135,7 @@ function makeLink(
   const { headBranch, baseBranch, ...rest } = overrides;
   return {
     host: "github.com",
-    repository: "t3tools/t3code",
+    repository: "t3tools/slash-code",
     number,
     url: `https://github.com/t3tools/t3code/pull/${number}`,
     source: "manual",
@@ -399,7 +399,7 @@ it.layer(layerBaseSupport)("pull requests toolkit", (it) => {
         });
         expect(result).toEqual({
           host: "github.com",
-          repository: "t3tools/t3code",
+          repository: "t3tools/slash-code",
           number: 123,
           url: "https://github.com/T3Tools/T3Code/pull/123/files",
           alreadyLinked: false,
@@ -409,7 +409,7 @@ it.layer(layerBaseSupport)("pull requests toolkit", (it) => {
             type: "thread.pull-request.link",
             threadId: THREAD_ID,
             host: "github.com",
-            repository: "t3tools/t3code",
+            repository: "t3tools/slash-code",
             number: 123,
             source: "agent",
           },
@@ -458,7 +458,7 @@ it.layer(layerBaseSupport)("pull requests toolkit", (it) => {
         });
         expect(result).toMatchObject({
           host: "github.com",
-          repository: "t3tools/t3code",
+          repository: "t3tools/slash-code",
           number: 123,
         });
       }),
@@ -591,12 +591,12 @@ it.layer(layerBaseSupport)("pull requests toolkit", (it) => {
               : null,
         });
         const linked = yield* harness.call("unlink_pull_request", {
-          repository: "t3tools/t3code",
+          repository: "t3tools/slash-code",
           number: 5,
         });
         expect(linked).toEqual({
           host: "github.com",
-          repository: "t3tools/t3code",
+          repository: "t3tools/slash-code",
           number: 5,
           wasLinked: true,
         });
@@ -615,7 +615,7 @@ it.layer(layerBaseSupport)("pull requests toolkit", (it) => {
         const harness = yield* makeHarness({ thread: makeThread([makeLink(5)]) });
         expect(yield* harness.call("unlink_pull_request", { number: 5 })).toEqual({
           host: "github.com",
-          repository: "t3tools/t3code",
+          repository: "t3tools/slash-code",
           number: 5,
           wasLinked: true,
         });
@@ -637,8 +637,8 @@ it.layer(layerBaseSupport)("pull requests toolkit", (it) => {
           urls: [url(1), url(2), url(3), url(3), "https://example.com/not-a-pr"],
         });
         expect(result).toEqual({
-          linked: [{ host: "github.com", repository: "t3tools/t3code", numbers: [2, 3] }],
-          alreadyLinked: [{ host: "github.com", repository: "t3tools/t3code", numbers: [1] }],
+          linked: [{ host: "github.com", repository: "t3tools/slash-code", numbers: [2, 3] }],
+          alreadyLinked: [{ host: "github.com", repository: "t3tools/slash-code", numbers: [1] }],
           linkedCount: 3,
           invalidUrls: ["https://example.com/not-a-pr"],
         });
@@ -670,8 +670,8 @@ it.layer(layerBaseSupport)("pull requests toolkit", (it) => {
         });
         expect(result).toEqual({
           unlinked: [
-            { host: "github.com", repository: "t3tools/t3code", state: "merged", numbers: [1] },
-            { host: "github.com", repository: "t3tools/t3code", state: "closed", numbers: [3] },
+            { host: "github.com", repository: "t3tools/slash-code", state: "merged", numbers: [1] },
+            { host: "github.com", repository: "t3tools/slash-code", state: "closed", numbers: [3] },
           ],
           unlinkedCount: 2,
           remaining: 2,
@@ -698,7 +698,7 @@ it.layer(layerBaseSupport)("pull requests toolkit", (it) => {
         expect(result.pullRequests.map((entry) => entry.number)).toEqual([1, 2, 3, 10]);
         expect(result.pullRequests[2]).toEqual({
           host: "github.com",
-          repository: "t3tools/t3code",
+          repository: "t3tools/slash-code",
           number: 3,
           url: "https://github.com/t3tools/t3code/pull/3",
           source: "agent",
@@ -769,7 +769,7 @@ it.layer(layerBaseSupport)("pull requests toolkit", (it) => {
           const result = yield* harness.call("write_pull_request_guides", {
             pullRequests: [
               { url: "https://github.com/acme/web/pull/7" },
-              { repository: "t3tools/t3code", number: 12 },
+              { repository: "t3tools/slash-code", number: 12 },
               { url: "https://github.com/someone/else/pull/1" },
               { url: "https://github.com/someone/web/pull/3" },
             ],
@@ -778,7 +778,7 @@ it.layer(layerBaseSupport)("pull requests toolkit", (it) => {
             result.guides.map((guide) => [guide.repository, guide.number, guide.outcome]),
           ).toEqual([
             ["acme/web", 7, "started"],
-            ["t3tools/t3code", 12, "started"],
+            ["t3tools/slash-code", 12, "started"],
             ["someone/else", 1, "failed"],
             ["someone/web", 3, "started"],
           ]);
@@ -800,7 +800,7 @@ it.layer(layerBaseSupport)("pull requests toolkit", (it) => {
       worktreePath: "/workspace/worktree",
       branchPullRequest: {
         projectId: PROJECT_ID,
-        repository: "t3tools/t3code",
+        repository: "t3tools/slash-code",
         number: 42,
         url: "https://github.com/t3tools/t3code/pull/42",
       },
@@ -810,7 +810,7 @@ it.layer(layerBaseSupport)("pull requests toolkit", (it) => {
     ): PullRequestSummary => ({
       provider: SourceControlProviderKind.make("github"),
       projectId: PROJECT_ID,
-      repository: "t3tools/t3code",
+      repository: "t3tools/slash-code",
       number: 42,
       title: "Add tools",
       url: "https://github.com/t3tools/t3code/pull/42",
@@ -847,7 +847,7 @@ it.layer(layerBaseSupport)("pull requests toolkit", (it) => {
       projectId: PROJECT_ID,
       projectTitle: "Project",
       workspaceRoot: "/workspace/project",
-      repository: "t3tools/t3code",
+      repository: "t3tools/slash-code",
       number: 42,
       title: "Add tools",
       body: "Adds tools.",
@@ -979,7 +979,7 @@ it.layer(layerBaseSupport)("pull requests toolkit", (it) => {
         expect(asked[1]).toEqual({
           projectId: PROJECT_ID,
           host: "github.com",
-          repository: "t3tools/t3code",
+          repository: "t3tools/slash-code",
           number: 42,
           allowStale: false,
         });
@@ -1114,7 +1114,7 @@ it.layer(layerBaseSupport)("pull requests toolkit", (it) => {
             {
               ...linked,
               host: "gitlab.com",
-              repository: "t3tools/t3code",
+              repository: "t3tools/slash-code",
               url: "https://gitlab.com/t3tools/t3code/-/merge_requests/55282",
             },
           ]),
@@ -1125,7 +1125,7 @@ it.layer(layerBaseSupport)("pull requests toolkit", (it) => {
         });
         yield* onGitHub.call("pull_request_read", { number: 55282 });
         expect(projectAsked).toMatchObject([
-          { host: "github.com", repository: "t3tools/t3code", number: 55282 },
+          { host: "github.com", repository: "t3tools/slash-code", number: 55282 },
         ]);
       }),
     );
@@ -1176,7 +1176,7 @@ it.layer(layerBaseSupport)("pull requests toolkit", (it) => {
                   entries: [],
                   errors: [],
                   truncated: input.cursors === undefined,
-                  nextCursors: input.cursors === undefined ? { "t3tools/t3code": "page-2" } : {},
+                  nextCursors: input.cursors === undefined ? { "t3tools/slash-code": "page-2" } : {},
                 }),
               ),
           },
@@ -1204,7 +1204,7 @@ it.layer(layerBaseSupport)("pull requests toolkit", (it) => {
         yield* harness.call("pull_request_list", { cursor: page.nextCursor! });
         expect(listed.map((input) => input.cursors)).toEqual([
           undefined,
-          { "t3tools/t3code": "page-2" },
+          { "t3tools/slash-code": "page-2" },
         ]);
         const invalid = yield* harness
           .call("pull_request_read", { cursor: "not-a-cursor" })

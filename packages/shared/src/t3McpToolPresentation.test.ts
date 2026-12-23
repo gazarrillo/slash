@@ -19,7 +19,7 @@ describe("resolveT3McpToolPresentation", () => {
         "t3-code-direct.",
         "mcp__t3_code_direct__",
         "t3_code/",
-        "slash-code:",
+        "t3code:",
         "mcp_t3-code_",
         "Slash ",
         "t3-code · ",

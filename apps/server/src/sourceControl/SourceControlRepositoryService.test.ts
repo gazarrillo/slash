@@ -24,8 +24,8 @@ import * as SourceControlProviderRegistry from "./SourceControlProviderRegistry.
 import * as SourceControlRepositoryService from "./SourceControlRepositoryService.ts";
 
 const CLONE_URLS = {
-  nameWithOwner: "octocat/t3code",
-  url: "https://github.com/octocat/t3code",
+  nameWithOwner: "octocat/slash-code",
+  url: "https://github.com/octocat/slash-code",
   sshUrl: "git@github.com:octocat/t3code.git",
 };
 
@@ -168,7 +168,7 @@ it.effect("clones a looked-up repository after creating missing parent directori
       const service = yield* SourceControlRepositoryService.SourceControlRepositoryService;
       const result = yield* service.cloneRepository({
         provider: SourceControlProviderKind.make("github"),
-        repository: "octocat/t3code",
+        repository: "octocat/slash-code",
         destinationPath,
         protocol: "https",
       });
@@ -426,7 +426,7 @@ it.effect.each([
       token === "abc@secret"
         ? "https://github.com"
         : token === "path-token"
-          ? "https://github.com/octocat/t3code's.git"
+          ? "https://github.com/octocat/slash-code's.git"
           : "https://github.com/octocat/t3code.git";
     const error = yield* Effect.flip(
       cloneInTemporaryDirectory(
@@ -543,7 +543,7 @@ it.effect("preserves destination probe failures instead of treating them as miss
     _tag: "PermissionDenied",
     module: "FileSystem",
     method: "exists",
-    pathOrDescriptor: "/restricted/t3code",
+    pathOrDescriptor: "/restricted/slash-code",
   });
 
   return Effect.gen(function* () {
@@ -551,7 +551,7 @@ it.effect("preserves destination probe failures instead of treating them as miss
     const error = yield* Effect.flip(
       service.cloneRepository({
         remoteUrl: CLONE_URLS.sshUrl,
-        destinationPath: "/restricted/t3code",
+        destinationPath: "/restricted/slash-code",
       }),
     );
 
@@ -578,7 +578,7 @@ it.effect("publishes to the remote name returned by ensureRemote", () => {
     const result = yield* service.publishRepository({
       cwd: "/workspace",
       provider: SourceControlProviderKind.make("github"),
-      repository: "octocat/t3code",
+      repository: "octocat/slash-code",
       visibility: "private",
       remoteName: "origin",
       protocol: "ssh",
@@ -616,7 +616,7 @@ it.effect("switches an auto-selected remote to HTTPS when the SSH push is refuse
     const result = yield* service.publishRepository({
       cwd: "/workspace",
       provider: SourceControlProviderKind.make("github"),
-      repository: "octocat/t3code",
+      repository: "octocat/slash-code",
       visibility: "private",
     });
 
@@ -668,7 +668,7 @@ it.effect("publish succeeds with status remote_added when the local repo has no 
     const result = yield* service.publishRepository({
       cwd: "/workspace",
       provider: SourceControlProviderKind.make("github"),
-      repository: "octocat/t3code",
+      repository: "octocat/slash-code",
       visibility: "private",
       remoteName: "origin",
       protocol: "ssh",
