@@ -81,7 +81,8 @@ const text = [
   // Service names start with the package's name.
   [/(?<=[)>]\(\s*)"t3\/(?=[a-zA-Z])/g, `"${slug}/`],
 
-  // Names people read.
+  // Names people read. Release builds carry the plain name, without upstream's "(Beta)".
+  [/T3 Code \(Beta\)/g, name],
   [/T3[\s\u00a0]+Connect\b/g, `${name} Connect`],
   [/T3-Connect\b/g, `${name}-Connect`],
   [/T3[\s\u00a0]+Codes?\b/g, name],
@@ -265,7 +266,23 @@ const spots = {
     [/Url\("terms-of-service"\)/, 'Url("blob/main/LICENSE")'],
   ],
   // The credit to T3 Tools stays in LICENSE and the README. They do not publish this app.
-  "scripts/build-desktop-artifact.ts": [homepage, [/(maintainer: "|author: ")T3 Tools\b/g, `$1${name}`]],
+  "apps/desktop/src/app/DesktopEnvironment.ts": [
+    [/displayName: (`\$\{APP_BASE_NAME\} \(\$\{stageLabel\}\)`)/, 'displayName: stageLabel === "Beta" ? APP_BASE_NAME : $1'],
+  ],
+  "apps/desktop/src/app/DesktopClerk.ts": [
+    [/requestedApp = (`\$\{baseName\} \(\$\{incoming\.value\.stageLabel\}\)`)/, 'requestedApp =\n          incoming.value.stageLabel === "Beta" ? baseName : $1'],
+  ],
+  "apps/web/src/branding.logic.ts": [
+    [/if \(input\.stageLabel\.trim\(\)\.toLowerCase\(\) === "latest"\)/, 'if (["latest", "beta"].includes(input.stageLabel.trim().toLowerCase()))'],
+  ],
+  "scripts/build-desktop-artifact.ts": [
+    [/(import \* as NodeModule from "node:module";\n)/, '$1import * as NodeOS from "node:os";\n'],
+    // Rust records source paths in the binary. Ours are built on a personal computer, not in CI.
+    [
+      /(cwd: input\.repoRoot,\n( *)shell: spawnCommand\.shell,\n)(?=(?: *\}\),\n *\{\n *)label: `cargo build resource monitor)/,
+      '$1$2extendEnv: true,\n$2env: {\n$2  CARGO_ENCODED_RUSTFLAGS: [\n$2    "-Cstrip=symbols",\n$2    ...(input.platform === "win" ? ["-Ctarget-feature=+crt-static"] : []),\n$2    `--remap-path-prefix=${NodeOS.homedir()}=~`,\n$2    `--remap-path-prefix=${input.repoRoot}=.`,\n$2    `--remap-path-prefix=${process.env.CARGO_HOME ?? path.join(NodeOS.homedir(), ".cargo")}=/cargo`,\n$2  ].join("\\x1f"),\n$2},\n',
+    ],
+    homepage, [/(maintainer: "|author: ")T3 Tools\b/g, `$1${name}`]],
   "infra/relay/src/accounts/AccountEmails.ts": [[/T3 Tools, Inc\./, name]],
   "apps/mobile-nitro/src/features/settings/AboutScreens.tsx": [
     [/https:\/\/t3\.codes\/(?:legal|security-policy)/g, `${repoUrl}/blob/main/PRIVACY.md`],
@@ -368,10 +385,10 @@ const spots = {
   "apps/web/src/components/chat/ThreadDetailsMachineLoad.tsx": [[/(?<=>)T3(?=<\/span>)/, name]],
   // Package names we do not own must never appear in install steps: anyone could register them.
   "docs/user/install.md": [
-    [/^## Command line$/m, `> ${name} has no published release yet, so the installers below do not work until the first one is on the [releases page](${repoUrl}/releases). Until then, build it from source with the steps under [Intel Macs](#intel-macs), which work on any computer.\n\n## Command line`],
+    [/^## Command line$/m, `> The [releases page](${repoUrl}/releases) has a [desktop app](#desktop-app) for Macs with Apple silicon. There is no build for Windows, Linux or Intel Macs yet, and the command line installers below do not work yet. On those, build ${name} from source with the steps under [Intel Macs](#intel-macs), which work on any computer.\n\n## Command line`],
     drop(/ To try once without installing, run `npx [^\n]*/),
     [/^cd [\w-]+ && vp i/m, `cd ${repo.split("/")[1]} && vp i`],
-    [/ or install via a package manager:\n\n(?:\|[^\n]*\n)+\nIf you haven't added the Extras bucket[^\n]*\n/, `. ${name} is not in Homebrew, winget, Scoop, the AUR or Nix; a package with its name there is not ours.\n`],
+    [/ or install via a package manager:\n\n(?:\|[^\n]*\n)+\nIf you haven't added the Extras bucket[^\n]*\n/, `. ${name} is not in Homebrew, winget, Scoop, the AUR or Nix; a package with its name there is not ours.\n\n- **Mac**: Open the \`.dmg\` and drag ${name} into Applications. The app is not notarized by Apple, so macOS blocks it the first time. Try to open it once, then choose **System Settings → Privacy & Security → Open Anyway**. It cannot update itself; download new versions from the releases page.\n`],
     drop(/- \*\*Arch Linux\*\*:[^\n]*\n/),
     drop(/- \*\*NixOS \/ Home Manager\*\*:[^\n]*\n/),
     [/(## Mobile app\n\n)[\s\S]*?(?=\n## Providers)/, `$1${name} has no App Store or Google Play app yet. Open the web app in your phone's browser through [remote access](./remote-access.md), or build the app from [apps/mobile](../../apps/mobile/README.md).\n`],
@@ -381,7 +398,12 @@ const spots = {
   // Rule names use the plugin's name as their prefix, so both must take the same spelling.
   "oxlint-plugin-t3code/index.ts": [[/name: "slash-code"/, 'name: "t3code"']],
   "oxlint-plugin-t3code/test/utils.ts": [[/name: "slash-code"/, 'name: "t3code"']],
+  "docs/internals/16_performance-regressions.md": [[/\[(`thread-transfer-report\.yml`)\]\([^)]*\)/, "$1"]],
+  "infra/relay/README.md": [[/\[(`relay-preview\.yml`)\]\([^)]*\)/, "$1"]],
+  "docs/user/updating.md": [drop(/- \*\*macOS Alpha → Beta\*\*:[^\n]*\n/)],
   "docs/README.md": [
+    [/(\[contribution policy\]\([^)]*\)), and \[trademark policy\]\([^)]*\)\./, "and $1."],
+    [/(\[development runbook\]\([^)]*\)),/, "$1"],
     drop(/- \[08 · Product analytics\][^\n]*\n/),
     [/\[Product usage data\]\((?=\.\/user\/telemetry)/, "[Telemetry]("],
   ],
