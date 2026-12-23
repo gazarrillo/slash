@@ -1,9 +1,0 @@
-src/
-pkg/
-*.AppImage
-*.pkg.tar.zst
-.SRCINFO
-slashcode-bin-*.png
-slashcode-bin-*-LICENSE
-slashcode-nightly-bin-*.png
-slashcode-nightly-bin-*-LICENSE

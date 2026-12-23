@@ -6,6 +6,8 @@ Slash runs coding agents on your computer (or server) and lets you control them 
 
 You need at least one installed, authenticated coding agent (provider) before starting a thread. You can launch Slash first and set up providers from the [Welcome page](./welcome-page.md) or **Settings → Providers**.
 
+> Slash has no published release yet, so the installers below do not work until the first one is on the [releases page](https://github.com/gazarrillo/slash/releases). Until then, build it from source with the steps under [Intel Macs](#intel-macs), which work on any computer.
+
 ## Command line
 
 Install the `slash` command to `~/.local/bin`:
@@ -20,7 +22,7 @@ curl -fsSL https://raw.githubusercontent.com/gazarrillo/slash/main/scripts/insta
 irm https://raw.githubusercontent.com/gazarrillo/slash/main/scripts/install.ps1 | iex
 ```
 
-Set `SLASHCODE_CHANNEL=nightly` for nightly builds or `SLASHCODE_VERSION=<ver>` to pin a version. To try once without installing, run `npx slash-code@latest` (requires Node.js; always runs the latest stable release).
+Set `SLASHCODE_CHANNEL=nightly` for nightly builds or `SLASHCODE_VERSION=<ver>` to pin a version.
 
 | Task                          | Command                                                                 |
 | ----------------------------- | ----------------------------------------------------------------------- |
@@ -40,28 +42,16 @@ There is no standalone `slash` binary for Intel Macs—use the desktop app, or b
 
 ```bash
 git clone https://github.com/gazarrillo/slash
-cd slashcode && vp i && vp run build:desktop
+cd slash && vp i && vp run build:desktop
 node apps/server/dist/bin.mjs
 ```
 
 ## Desktop app
 
-Choose your installer on the [download page](https://github.com/gazarrillo/slash/releases) or install via a package manager:
-
-| Platform                | Command                                                          |
-| ----------------------- | ---------------------------------------------------------------- |
-| macOS                   | `brew install --cask slash-code`                                    |
-| Windows                 | `winget install SlashTools.SlashCode` or `scoop install extras/slashcode` |
-| Debian / Ubuntu         | `sudo apt install ./Slash-*.deb`                               |
-| Arch Linux              | `yay -S slashcode-bin` (or `yay -S slashcode-nightly-bin`)             |
-| Nix (flakes, Nix 2.30+) | `nix profile add github:NixOS/nixpkgs/nixos-unstable#slashcode`     |
-
-If you haven't added the Extras bucket, run `scoop bucket add extras` before installing with Scoop.
+Choose your installer on the [download page](https://github.com/gazarrillo/slash/releases). Slash is not in Homebrew, winget, Scoop, the AUR or Nix; a package with its name there is not ours.
 
 - **Ubuntu and Debian**: Install the `.deb` package. Slash asks for your password when it installs an update.
 - **Linux AppImage**: Make the file executable and run it directly (`chmod +x ./Slash-*.AppImage && ./Slash-*.AppImage`). Extracted copies cannot update themselves. If you already extracted the app, point your shortcut to the original AppImage. On Ubuntu or Debian, you can also install the `.deb` and use its launcher.
-- **Arch Linux**: Update AUR packages with your AUR helper (`yay -Syu`).
-- **NixOS / Home Manager**: Add `pkgs.slashcode` to `environment.systemPackages` or `home.packages` (`slashcode-desktop` launches the app; `slash` is included). Update via Nix rather than the in-app updater.
 
 ### The `slash` command
 
@@ -75,10 +65,7 @@ Select a WSL distro in **Settings → Sharing & access** to run agents and proje
 
 ## Mobile app
 
-Install from the [App Store](https://apps.apple.com/us/app/slash-code-remote-claude-more/id6787819824) or [Google Play](https://play.google.com/store/apps/details?id=io.github.gazarrillo.slashcode) (QR codes are also in **Settings → About → Mobile app**). The mobile app connects to a server on another machine via [remote access](./remote-access.md).
-
-- Store builds work with both Stable and Nightly servers. Optional Android beta APKs are under [Android beta releases](https://github.com/gazarrillo/slash/releases?q=android-beta-).
-- If the mobile app crashes on launch, open **Settings → Diagnostics** on the next launch to copy recent startup crash reports.
+Slash has no App Store or Google Play app yet. Open the web app in your phone's browser through [remote access](./remote-access.md), or build the app from [apps/mobile](../../apps/mobile/README.md).
 
 ## Providers
 

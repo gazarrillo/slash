@@ -31,5 +31,5 @@ export const APP_DISPLAY_NAME =
   formatAppDisplayName({ baseName: APP_BASE_NAME, stageLabel: APP_STAGE_LABEL });
 export const APP_VERSION = import.meta.env.APP_VERSION || "0.0.0";
 export const DESKTOP_DOWNLOAD_URL = "https://github.com/gazarrillo/slash/releases";
-// Redirects to the App Store or Google Play to match the phone that opens it.
-export const MOBILE_APP_URL = "https://github.com/gazarrillo/slash/releases";
+// Slash has no store apps yet. While this is empty, the Welcome page hides its phone section.
+export const MOBILE_APP_URL: string = "";
