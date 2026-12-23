@@ -2522,7 +2522,7 @@ export const stageResourceMonitor = Effect.fn("stageResourceMonitor")(function* 
               ...(input.platform === "win" ? ["-Ctarget-feature=+crt-static"] : []),
               `--remap-path-prefix=${NodeOS.homedir()}=~`,
               `--remap-path-prefix=${input.repoRoot}=.`,
-              `--remap-path-prefix=${process.env.CARGO_HOME ?? path.join(NodeOS.homedir(), ".cargo")}=/cargo`,
+              `--remap-path-prefix=${yield* Config.String("CARGO_HOME").pipe(Config.withDefault(path.join(NodeOS.homedir(), ".cargo")))}=/cargo`,
             ].join("\x1f"),
           },
         }),

@@ -135,7 +135,7 @@ describe("DesktopPreReadyPlatform", () => {
         assert.include(identity.handler ?? "", "app='/Applications/current.AppImage'");
         assert.include(identity.handler ?? "", "SLASHCODE_HOME='/home/alice/.slash-desktop'");
         assert.include(identity.desktopEntry ?? "", "Name=Slash");
-        assert.include(identity.desktopEntry ?? "", "MimeType=x-scheme-handler/slashcode;");
+        assert.include(identity.desktopEntry ?? "", "MimeType=x-scheme-handler/slash-code;");
         assert.include(
           identity.desktopEntry ?? "",
           "Icon=/xdg/icons/io.github.gazarrillo.slashcode.desktop.png",
@@ -195,7 +195,7 @@ describe("DesktopPreReadyPlatform", () => {
     vi.stubEnv("VITE_DEV_SERVER_URL", "");
     getSwitchValueMock.mockReturnValue("");
     const execPath = process.execPath;
-    process.execPath = "/opt/Slash/slashcode";
+    process.execPath = "/opt/Slash (Nightly)/slashcode";
     readlinkSyncMock.mockReturnValue(process.execPath);
 
     return Effect.scoped(
@@ -207,7 +207,7 @@ describe("DesktopPreReadyPlatform", () => {
           ),
         );
         const entry = writeFileSyncMock.mock.calls.find(([path]) => path.endsWith(".desktop"))?.[1];
-        assert.include(String(entry), "Exec=/xdg/io.github.gazarrillo.slashcode/slashcode %U");
+        assert.include(String(entry), "Exec=/xdg/io.github.gazarrillo.slashcode/slash-code %U");
       }),
     ).pipe(
       Effect.ensuring(

@@ -314,11 +314,11 @@ describe("ElectronProtocol", () => {
           );
           assert.include(
             response.headers.get("content-security-policy") ?? "",
-            "img-src 'self' slashcode-dev: blob: data: http: https:",
+            "img-src 'self' slash-code-dev: blob: data: http: https:",
           );
           assert.include(
             response.headers.get("content-security-policy") ?? "",
-            "font-src 'self' slashcode-dev: data:",
+            "font-src 'self' slash-code-dev: data:",
           );
         }),
       );

@@ -242,7 +242,7 @@ describe("DesktopLinuxUrlHandler", () => {
           "/home/alice/.local/share/applications/io.github.gazarrillo.slashcode.desktop",
         );
         assert.include(recorded.files[0]?.content, `Exec=${HANDLER_PATH} %U`);
-        assert.include(recorded.files[0]?.content, "MimeType=x-scheme-handler/slashcode;");
+        assert.include(recorded.files[0]?.content, "MimeType=x-scheme-handler/slash-code;");
         assert.deepEqual(recorded.commands, [
           {
             command: "update-desktop-database",
@@ -304,7 +304,7 @@ describe("DesktopLinuxUrlHandler", () => {
     const execPath = process.execPath;
 
     return Effect.gen(function* () {
-      process.execPath = "/opt/Slash/slashcode";
+      process.execPath = "/opt/Slash (Nightly)/slashcode";
       yield* runRegister(recorded, { environment: { appImagePath: Option.none() } });
 
       // xdg-open's generic path takes the first Exec word without unquoting it.
