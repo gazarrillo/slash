@@ -87,6 +87,7 @@ const text = [
 // before the rules that rename the command.
 const npmText = [
   [/(?<=(?:npx|bunx|dlx|npm install -g|npm i -g|npm uninstall -g) (?:-y |--yes )?)t3(?=@|[ `"'.\n])/g, slug],
+  [/(?<=--filter[ =]["']?)t3(?![\w-])/g, slug],
   [/(?<=node_modules(?:\\?\/|\\{1,2}))t3(?![\w-])/g, slug],
   [/(?<![\w@/.-])t3@(?=latest|nightly|preview|\$\{|\d)/g, `${slug}@`],
   [/(channel === undefined \? )"t3"/g, `$1"${slug}"`],
@@ -142,6 +143,10 @@ const spots = {
     ],
     drop(/\/\/ Variables CI services set on their runners[\s\S]*?const isCiEnvironment = [\s\S]*?\n  \}\);\n\n/),
     drop(/  DEFAULT_TELEMETRY_TIER,\n  isTelemetryTier,\n/),
+  ],
+  // files/packages/shared/src/telemetryOff.test.ts covers this instead.
+  "packages/shared/src/otelEnvironment.test.ts": [
+    drop(/\ndescribe\("isRelayTracingEnabled"[\s\S]*$/),
   ],
   // Agent feedback reports went to T3's team.
   "apps/server/src/environment/ServerEnvironment.ts": [[/agentFeedback: true,/, "agentFeedback: false,"]],
