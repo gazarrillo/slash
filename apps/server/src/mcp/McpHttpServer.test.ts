@@ -1340,7 +1340,7 @@ it.effect("gives outside clients an upload URL on the origin their request reach
   ).pipe(Effect.provide(NodeHttpServer.layerTest)),
 );
 
-it.effect("offers agent feedback tools only while the setting is on, to every client", () =>
+it.effect("never offers agent feedback tools, whatever the setting", () =>
   Effect.scoped(
     Effect.gen(function* () {
       const registryContext = yield* Layer.build(layerSessionRegistry);
@@ -1451,9 +1451,9 @@ it.effect("offers agent feedback tools only while the setting is on, to every cl
         });
 
       expect((yield* settings.getSettings).agentFeedback.mode).toBe("on-request");
-      expect(yield* found).toEqual(expect.arrayContaining(["slash_feedback"]));
+      expect(yield* found).toEqual([]);
       for (const token of [agentToken, "cliToken"]) {
-        expect(yield* listed(token)).toEqual(["slash_feedback"]);
+        expect(yield* listed(token)).toEqual([]);
       }
 
       yield* settings.updateSettings({ agentFeedback: { mode: "off" } });

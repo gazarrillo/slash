@@ -82,7 +82,7 @@ describe("settings scope resolution", () => {
       kind: "checkout",
       checkout: second,
       environmentId: laptopId,
-      label: "slashcode / Laptop · /repos/second",
+      label: "slash-code / Laptop · /repos/second",
       members: [second],
       environmentIds: [laptopId],
     });

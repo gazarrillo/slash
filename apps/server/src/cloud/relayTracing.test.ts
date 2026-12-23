@@ -34,11 +34,11 @@ it.effect("a policy with telemetry off stops relay tracing to Slash Connect", ()
   }),
 );
 
-it("reports the server's relay tracing policy to clients", () => {
-  assert.isTrue(allowedFor({}, undefined));
+it("never reports relay tracing as allowed", () => {
+  assert.isFalse(allowedFor({}, undefined));
   assert.isFalse(allowedFor({ SLASHCODE_TELEMETRY_ENABLED: "false" }, undefined));
   assert.isFalse(allowedFor({ CI: "true" }, undefined));
-  assert.isTrue(allowedFor({ CI: "true", SLASHCODE_TELEMETRY_ENABLED: "true" }, undefined));
+  assert.isFalse(allowedFor({ CI: "true", SLASHCODE_TELEMETRY_ENABLED: "true" }, undefined));
   assert.isFalse(allowedFor({}, undefined, "off"));
   assert.isFalse(allowedFor({ SLASHCODE_DESKTOP_SHELL_DISCOVERY_PENDING: "1" }, undefined, "full"));
   assert.isFalse(

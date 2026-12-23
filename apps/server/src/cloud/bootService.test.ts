@@ -309,7 +309,7 @@ const makeHarness = Effect.fn("test.make_boot_service_harness")(function* (
                   ? {
                       SLASH_BOOT_SERVICE_UNIT:
                         platform === "win32"
-                          ? "slashcode-task.xml"
+                          ? "slash-code-task.xml"
                           : platform === "darwin"
                             ? "io.github.gazarrillo.slashcode.service.plist"
                             : "slash-code.service",
@@ -1095,7 +1095,7 @@ it.layer(NodeServices.layer)("boot service install", (it) => {
       const task = decodeServiceUnit(yield* fs.readFile(plan.unitPath));
 
       expect(plan.unitPath).toBe(
-        path.join(path.dirname(plan.baseDir), "AppData", "Local", "slash-code", "slashcode-task.xml"),
+        path.join(path.dirname(plan.baseDir), "AppData", "Local", "slash-code", "slash-code-task.xml"),
       );
       expect(BootService.bootServiceProgramOf(task)).toBe(runtime.entryPath);
       expect(BootService.bootServiceBaseDirOf(task)).toBe(plan.baseDir);
@@ -1108,8 +1108,8 @@ it.layer(NodeServices.layer)("boot service install", (it) => {
         activeVersion: "1.2.3",
       });
       expect(commands.filter((command) => command.startsWith(`${SCHTASKS} `))).toEqual([
-        `${SCHTASKS} /Create /XML ${plan.unitPath} /TN slashcode-PC-theo /F`,
-        `${SCHTASKS} /Run /TN slashcode-PC-theo`,
+        `${SCHTASKS} /Create /XML ${plan.unitPath} /TN slash-code-PC-theo /F`,
+        `${SCHTASKS} /Run /TN slash-code-PC-theo`,
       ]);
       // No launcher holds the lock here.
       expect(yield* service.status).toMatchObject({
@@ -1119,7 +1119,7 @@ it.layer(NodeServices.layer)("boot service install", (it) => {
       });
 
       // A task that Task Scheduler refuses to delete stays installed, so a retry finds it.
-      control.failCommand = `${SCHTASKS} /Delete /TN slashcode-PC-theo /F`;
+      control.failCommand = `${SCHTASKS} /Delete /TN slash-code-PC-theo /F`;
       expect((yield* service.uninstall.pipe(Effect.flip))._tag).toBe("BootServiceCommandError");
       expect((yield* service.status).installed).toBe(true);
       control.failCommand = undefined;
@@ -1127,9 +1127,9 @@ it.layer(NodeServices.layer)("boot service install", (it) => {
       commands.length = 0;
       expect(yield* service.uninstall).toBe(true);
       expect(commands).toEqual([
-        `${SCHTASKS} /Change /TN slashcode-PC-theo /DISABLE`,
-        `${SCHTASKS} /End /TN slashcode-PC-theo`,
-        `${SCHTASKS} /Delete /TN slashcode-PC-theo /F`,
+        `${SCHTASKS} /Change /TN slash-code-PC-theo /DISABLE`,
+        `${SCHTASKS} /End /TN slash-code-PC-theo`,
+        `${SCHTASKS} /Delete /TN slash-code-PC-theo /F`,
       ]);
       expect(control.task).toBeUndefined();
       expect((yield* service.status).installed).toBe(false);
@@ -1169,11 +1169,11 @@ it.layer(NodeServices.layer)("boot service install", (it) => {
       commands.length = 0;
       yield* service.withStopped(Effect.sync(() => commands.push("repair")));
       expect(commands.filter((command) => !command.includes("/Query"))).toEqual([
-        `${SCHTASKS} /Change /TN slashcode-PC-theo /DISABLE`,
-        `${SCHTASKS} /End /TN slashcode-PC-theo`,
+        `${SCHTASKS} /Change /TN slash-code-PC-theo /DISABLE`,
+        `${SCHTASKS} /End /TN slash-code-PC-theo`,
         "repair",
-        `${SCHTASKS} /Change /TN slashcode-PC-theo /ENABLE`,
-        `${SCHTASKS} /Run /TN slashcode-PC-theo`,
+        `${SCHTASKS} /Change /TN slash-code-PC-theo /ENABLE`,
+        `${SCHTASKS} /Run /TN slash-code-PC-theo`,
       ]);
     }),
   );
@@ -1254,7 +1254,7 @@ it.layer(NodeServices.layer)("boot service install", (it) => {
       expect(repaired).toMatchObject({ _tag: "Success", value: "repaired" });
       expect(commands).toContain(`${TASKKILL} /PID 4242 /F`);
       expect(control.task).toMatchObject({ enabled: true });
-      expect(commands.at(-1)).toBe(`${SCHTASKS} /Run /TN slashcode-PC-theo`);
+      expect(commands.at(-1)).toBe(`${SCHTASKS} /Run /TN slash-code-PC-theo`);
     }),
   );
 
@@ -1274,9 +1274,9 @@ it.layer(NodeServices.layer)("boot service install", (it) => {
       const inside = yield* makeService(undefined, "1.2.4", undefined, true);
       const relayMarker = `${plan.baseDir}/runtime/${DESKTOP_UPDATE_RESTART_MARKER_FILE}`;
       const handoff = [
-        `${SCHTASKS} /Create /XML ${plan.unitPath} /TN slashcode-PC-theo /F`,
-        `${SCHTASKS} /End /TN slashcode-PC-theo`,
-        `${SCHTASKS} /Run /TN slashcode-PC-theo`,
+        `${SCHTASKS} /Create /XML ${plan.unitPath} /TN slash-code-PC-theo /F`,
+        `${SCHTASKS} /End /TN slash-code-PC-theo`,
+        `${SCHTASKS} /Run /TN slash-code-PC-theo`,
       ];
       commands.length = 0;
 
