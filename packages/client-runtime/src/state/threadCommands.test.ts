@@ -724,13 +724,13 @@ describe("branch pull requests linked elsewhere", () => {
     projectId: PROJECT_ID,
     repository: "gazarrillo/slash",
     number,
-    url: `https://github.com/pingdotgg/t3code/pull/${number}`,
+    url: `https://github.com/gazarrillo/slash/pull/${number}`,
   });
   const linkTo = (number: number) => ({
     host: "github.com",
     repository: "gazarrillo/slash",
     number,
-    url: `https://github.com/pingdotgg/t3code/pull/${number}`,
+    url: `https://github.com/gazarrillo/slash/pull/${number}`,
     source: "manual" as const,
     linkedAt: "2026-01-01T00:00:00.000Z",
     snapshot: null,

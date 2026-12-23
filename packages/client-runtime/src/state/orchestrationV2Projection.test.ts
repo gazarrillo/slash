@@ -122,7 +122,7 @@ describe("applyOrchestrationV2ProjectionEvent", () => {
       host: "github.com",
       repository: "gazarrillo/slash",
       number,
-      url: `https://github.com/pingdotgg/t3code/pull/${number}`,
+      url: `https://github.com/gazarrillo/slash/pull/${number}`,
       source: "manual",
       linkedAt: DateTime.formatIso(now),
       snapshot: null,

@@ -50,7 +50,7 @@ const LIST_RESULT: PullRequestListResult = {
       repository: "gazarrillo/slash",
       number: 1,
       title: "Add a pull requests page",
-      url: "https://github.com/pingdotgg/t3code/pull/1",
+      url: "https://github.com/gazarrillo/slash/pull/1",
       author: { login: "octocat", name: null, avatarUrl: null },
       headBranch: "feat/page",
       baseBranch: "main",

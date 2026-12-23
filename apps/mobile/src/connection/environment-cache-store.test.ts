@@ -570,7 +570,7 @@ describe("mobile SQLite environment cache store", () => {
         host: "github.com",
         repository: "gazarrillo/slash",
         number: 42,
-        url: "https://github.com/pingdotgg/t3code/pull/42",
+        url: "https://github.com/gazarrillo/slash/pull/42",
         source: "agent",
         linkedAt: "2026-07-29T12:00:00.000Z",
         snapshot: null,

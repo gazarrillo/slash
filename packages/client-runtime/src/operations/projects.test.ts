@@ -75,12 +75,12 @@ describe("add project shared logic", () => {
         "https://bitbucket.org/workspace/pull-requests",
         "https://bitbucket.org/workspace/pull-requests",
       ],
-      ["https://git.cafe/pingdotgg/t3code/pull/3", "https://git.cafe/gazarrillo/slash"],
+      ["https://git.cafe/gazarrillo/slash/pull/3", "https://git.cafe/gazarrillo/slash"],
       [
         "https://git.cafe/gazarrillo/slash/commit/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
         "https://git.cafe/gazarrillo/slash",
       ],
-      ["https://git.cafe/pingdotgg/t3code/issues/3", "https://git.cafe/gazarrillo/slash"],
+      ["https://git.cafe/gazarrillo/slash/issues/3", "https://git.cafe/gazarrillo/slash"],
       [
         "https://source.tanstack.com/@TanStack/router/pull/3",
         "https://source.tanstack.com/@TanStack/router",

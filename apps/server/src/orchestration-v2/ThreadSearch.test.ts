@@ -921,7 +921,7 @@ it.layer(layerTest)("ThreadSearch.searchOlderSettled", (it) => {
                 scope: "gazarrillo/slash",
                 key: "41",
                 projectId: project,
-                url: "https://github.com/pingdotgg/t3code/issues/41",
+                url: "https://github.com/gazarrillo/slash/issues/41",
                 source: "manual",
                 linkedAt: DateTime.formatIso(old),
                 displayKey: "#41",

@@ -523,14 +523,14 @@ describe("scoreThreadSearch with heavy use and loose input", () => {
       pullRequests: [
         {
           number: 22889,
-          references: ["gazarrillo/slash#22889", "https://github.com/pingdotgg/t3code/pull/22889"],
+          references: ["gazarrillo/slash#22889", "https://github.com/gazarrillo/slash/pull/22889"],
         },
       ],
     });
     for (const query of [
       "slash-code#22889",
-      "github.com/pingdotgg/t3code/pull/22889",
-      "https://github.com/pingdotgg/t3code/pull/22889/files",
+      "github.com/gazarrillo/slash/pull/22889",
+      "https://github.com/gazarrillo/slash/pull/22889/files",
       "5fe6f59c",
       "beebox",
     ]) {
@@ -538,15 +538,15 @@ describe("scoreThreadSearch with heavy use and loose input", () => {
     }
     expect(scoreThreadSearch("github.com", subject, NOW)).toBeNull();
     // A number is never cut short.
-    for (const query of ["github.com/pingdotgg/t3code/pull/2288", "slash-code#2288"]) {
+    for (const query of ["github.com/gazarrillo/slash/pull/2288", "slash-code#2288"]) {
       expect(scoreThreadSearch(foldSearchQuery(query), subject, NOW), query).toBeNull();
     }
   });
 
   it("ranks threads linked to the pull request or issue a query names first", () => {
     const busy = { activityAt: NOW, pinned: true };
-    const url = "https://github.com/pingdotgg/t3code/pull/22889";
-    const issueUrl = "https://github.com/pingdotgg/t3code/issues/22889";
+    const url = "https://github.com/gazarrillo/slash/pull/22889";
+    const issueUrl = "https://github.com/gazarrillo/slash/issues/22889";
     const pullRequest = (repository: string, number: number, link = "") => ({
       number,
       references: [
