@@ -8,7 +8,7 @@ import * as Predicate from "effect/Predicate";
 import * as Schema from "effect/Schema";
 import * as SqlClient from "effect/sql/SqlClient";
 import * as SqlError from "effect/sql/SqlError";
-import * as NodeSqliteClient from "@t3tools/shared/nodeSqliteClient";
+import * as NodeSqliteClient from "@slashtools/shared/nodeSqliteClient";
 
 import {
   BUILD_MIGRATION_HEAD,
@@ -25,7 +25,7 @@ import * as ServerOwnership from "../serverOwnership.ts";
 const WAL_SIZE_LIMIT_BYTES = 128 * 1024 * 1024;
 
 export const SqliteClientLayer = Context.Reference<typeof NodeSqliteClient.layer>(
-  "t3/persistence/Sqlite/SqliteClientLayer",
+  "slash/persistence/Sqlite/SqliteClientLayer",
   { defaultValue: () => NodeSqliteClient.layer },
 );
 
@@ -166,7 +166,7 @@ const makeLayerFromPath = <E, R>(makeSetup: (dbPath: string) => Layer.Layer<neve
         writerWorker: true,
         spanAttributes: {
           "db.name": path.basename(dbPath),
-          "service.name": "t3code-server",
+          "service.name": "slashcode-server",
         },
       }),
     ).pipe(

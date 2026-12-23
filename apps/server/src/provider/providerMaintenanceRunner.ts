@@ -6,10 +6,10 @@ import {
   type ServerProvider,
   type ServerProviderUpdatedPayload,
   type ServerProviderUpdateState,
-} from "@t3tools/contracts";
-import { stripAppImageRuntimeEnv } from "@t3tools/shared/appImageRuntimeEnv";
-import * as HostProcess from "@t3tools/shared/HostProcess";
-import { resolveSpawnCommand } from "@t3tools/shared/shell";
+} from "@slashtools/contracts";
+import { stripAppImageRuntimeEnv } from "@slashtools/shared/appImageRuntimeEnv";
+import * as HostProcess from "@slashtools/shared/HostProcess";
+import { resolveSpawnCommand } from "@slashtools/shared/shell";
 import * as Cause from "effect/Cause";
 import * as Context from "effect/Context";
 import * as DateTime from "effect/DateTime";
@@ -38,10 +38,10 @@ import {
   resolveLatestProviderUpdateAction,
   resolveLatestProviderVersion,
   type ProviderMaintenanceCommandAction,
-} from "@t3tools/provider-core/server/maintenanceResolver";
-import * as ProviderLatestVersions from "@t3tools/provider-core/server/ProviderLatestVersions";
-import type { ProviderMaintenanceCapabilities } from "@t3tools/provider-core/server/maintenanceResolver";
-import { collectUint8StreamText } from "@t3tools/provider-core/server/collectStreamText";
+} from "@slashtools/provider-core/server/maintenanceResolver";
+import * as ProviderLatestVersions from "@slashtools/provider-core/server/ProviderLatestVersions";
+import type { ProviderMaintenanceCapabilities } from "@slashtools/provider-core/server/maintenanceResolver";
+import { collectUint8StreamText } from "@slashtools/provider-core/server/collectStreamText";
 const isServerProviderUpdateError = Schema.is(ServerProviderUpdateError);
 
 const UPDATE_OUTPUT_MAX_BYTES = 10_000;
@@ -85,7 +85,7 @@ export interface ProviderMaintenanceRunnerShape {
 export class ProviderMaintenanceRunner extends Context.Service<
   ProviderMaintenanceRunner,
   ProviderMaintenanceRunnerShape
->()("t3/provider/providerMaintenanceRunner") {}
+>()("slash/provider/providerMaintenanceRunner") {}
 
 class ProviderMaintenanceCommandError extends Schema.TaggedError<ProviderMaintenanceCommandError>()(
   "ProviderMaintenanceCommandError",
@@ -137,7 +137,7 @@ const runProviderMaintenanceCommandWithSpawner = Effect.fn("ProviderMaintenanceR
           // Let curl fail a stalled fetch while Homebrew still owns the install and its locks.
           environment.HOMEBREW_CURLRC = yield* Effect.gen(function* () {
             const path = yield* input.fileSystem.makeTempFileScoped({
-              prefix: "t3-homebrew-curl-",
+              prefix: "slash-homebrew-curl-",
             });
             yield* input.fileSystem.writeFileString(
               path,

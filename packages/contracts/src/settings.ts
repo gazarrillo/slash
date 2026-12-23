@@ -860,7 +860,7 @@ export const CodexSettings = makeProviderSettingsSchema(
         description:
           "Account-specific Codex home. Keeps auth.json separate while sharing state from CODEX_HOME.",
         providerSettingsForm: {
-          placeholder: "~/.codex-t3/personal",
+          placeholder: "~/.codex-slash/personal",
           clearWhenEmpty: "omit",
         },
       }),
@@ -1521,7 +1521,7 @@ export const CloudSpeechCredentials = Schema.Struct({
 export const CodexMcpToolApproval = Schema.Struct({
   projectId: ProjectId,
   instanceId: ProviderInstanceId,
-  server: Schema.Literals(["t3-code", "t3-code-direct"]),
+  server: Schema.Literals(["slash-code", "slash-code-direct"]),
   tool: TrimmedNonEmptyString,
 });
 export type CodexMcpToolApproval = typeof CodexMcpToolApproval.Type;
@@ -1734,12 +1734,12 @@ export const ServerSettings = Schema.Struct({
   ),
   /** Empty uses the machine's name. */
   environmentName: EnvironmentName.pipe(Schema.withDecodingDefault(Effect.succeed(""))),
-  /** Null inherits t3.json, then local; omit it on the wire for older clients requiring a literal. */
+  /** Null inherits slash.json, then local; omit it on the wire for older clients requiring a literal. */
   defaultThreadEnvMode: OmittedWhenNull(ThreadEnvMode),
   newWorktreesStartFromOrigin: Schema.Boolean.pipe(
     Schema.withDecodingDefault(Effect.succeed(true)),
   ),
-  /** Null inherits t3.json, then recursive; unknown values decode to null for older clients. */
+  /** Null inherits slash.json, then recursive; unknown values decode to null for older clients. */
   worktreeSubmodules: ForwardCompatibleNullable(WorktreeSubmodules).pipe(
     Schema.withDecodingDefault(Effect.succeed(null)),
   ),

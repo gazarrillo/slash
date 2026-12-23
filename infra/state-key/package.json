@@ -1,5 +1,5 @@
 {
-  "name": "@t3tools/state-key",
+  "name": "@slashtools/state-key",
   "private": true,
   "type": "module",
   "scripts": {

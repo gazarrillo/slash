@@ -1,5 +1,5 @@
-import { cliReleaseChannelOf, newestCliReleaseVersion } from "@t3tools/shared/cliRelease";
-import { compareSemverVersions } from "@t3tools/shared/semver";
+import { cliReleaseChannelOf, newestCliReleaseVersion } from "@slashtools/shared/cliRelease";
+import { compareSemverVersions } from "@slashtools/shared/semver";
 import * as Schema from "effect/Schema";
 
 export const Release = Schema.Struct({

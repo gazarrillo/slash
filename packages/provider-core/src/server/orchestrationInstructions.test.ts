@@ -1,13 +1,13 @@
 import { assert, describe, it } from "@effect/vitest";
 
 import {
-  stripT3PromptInstructions,
-  T3_CODE_BROWSER_TOOL_INSTRUCTIONS,
-  T3_CODE_DEVICE_TOOL_INSTRUCTIONS,
-  T3_CODE_ORCHESTRATION_INSTRUCTIONS,
-  t3AcpPromptWithInstructions,
-  t3OrchestrationPrompt,
-  t3OrchestrationSystemPrompt,
+  stripSlashPromptInstructions,
+  SLASH_CODE_BROWSER_TOOL_INSTRUCTIONS,
+  SLASH_CODE_DEVICE_TOOL_INSTRUCTIONS,
+  SLASH_CODE_ORCHESTRATION_INSTRUCTIONS,
+  slashAcpPromptWithInstructions,
+  slashOrchestrationPrompt,
+  slashOrchestrationSystemPrompt,
 } from "./orchestrationInstructions.ts";
 import { buildRuntimeInstructions } from "./runtimeInstructions.ts";
 
@@ -23,9 +23,9 @@ describe("Slash device instructions", () => {
         readonly orchestrationDelivered: boolean;
         readonly delivered: boolean;
       }) =>
-        t3OrchestrationPrompt({
+        slashOrchestrationPrompt({
           prompt: "Check the login screen.",
-          hasT3Mcp: true,
+          hasSlashMcp: true,
           hasDeviceTools: tool === "device" && input.granted,
           hasBrowserTools: tool === "browser" && input.granted,
           orchestrationDelivered: input.orchestrationDelivered,
@@ -34,14 +34,14 @@ describe("Slash device instructions", () => {
         });
       const block =
         tool === "device"
-          ? T3_CODE_DEVICE_TOOL_INSTRUCTIONS
-          : T3_CODE_BROWSER_TOOL_INSTRUCTIONS.trim();
+          ? SLASH_CODE_DEVICE_TOOL_INSTRUCTIONS
+          : SLASH_CODE_BROWSER_TOOL_INSTRUCTIONS.trim();
       assert.include(
-        t3OrchestrationSystemPrompt(true, tool === "device", tool === "browser"),
+        slashOrchestrationSystemPrompt(true, tool === "device", tool === "browser"),
         block,
       );
-      assert.notInclude(t3OrchestrationSystemPrompt(true, false, false), heading);
-      assert.isUndefined(t3OrchestrationSystemPrompt(false, true, true));
+      assert.notInclude(slashOrchestrationSystemPrompt(true, false, false), heading);
+      assert.isUndefined(slashOrchestrationSystemPrompt(false, true, true));
 
       assert.include(
         prompt({ granted: true, orchestrationDelivered: false, delivered: false }),
@@ -54,7 +54,7 @@ describe("Slash device instructions", () => {
 
       const late = prompt({ granted: true, orchestrationDelivered: true, delivered: false });
       assert.include(late, block);
-      assert.notInclude(late, T3_CODE_ORCHESTRATION_INSTRUCTIONS.trim());
+      assert.notInclude(late, SLASH_CODE_ORCHESTRATION_INSTRUCTIONS.trim());
       assert.equal(
         prompt({ granted: true, orchestrationDelivered: true, delivered: true }),
         "Check the login screen.",
@@ -64,9 +64,9 @@ describe("Slash device instructions", () => {
 
   it("send a provider's own guidance to a conversation that already had the rest", () => {
     const providerRun = (providerInstructionsDelivered: boolean) =>
-      t3OrchestrationPrompt({
+      slashOrchestrationPrompt({
         prompt: "Check the login screen.",
-        hasT3Mcp: true,
+        hasSlashMcp: true,
         hasDeviceTools: false,
         hasBrowserTools: false,
         orchestrationDelivered: true,
@@ -76,36 +76,36 @@ describe("Slash device instructions", () => {
         providerInstructionsDelivered,
       });
     assert.include(providerRun(false), "Mark awaited shells.");
-    assert.notInclude(providerRun(false), T3_CODE_ORCHESTRATION_INSTRUCTIONS.trim());
+    assert.notInclude(providerRun(false), SLASH_CODE_ORCHESTRATION_INSTRUCTIONS.trim());
     assert.equal(providerRun(true), "Check the login screen.");
   });
 
   it("reach ACP agents again when device access changes mid-thread", () => {
     const state = {
       interactionMode: "default",
-      hasT3Mcp: true,
+      hasSlashMcp: true,
       hasDeviceTools: false,
       hasBrowserTools: false,
     } as const;
-    const withDevices = t3AcpPromptWithInstructions({
+    const withDevices = slashAcpPromptWithInstructions({
       prompt: "Check the login screen.",
       state: { ...state, hasDeviceTools: true },
       previousState: state,
     });
     for (const hasBrowserTools of [false, true]) {
       const next = { ...state, hasBrowserTools };
-      const text = t3AcpPromptWithInstructions({
+      const text = slashAcpPromptWithInstructions({
         prompt: "Hi.",
         state: next,
         previousState: state,
       });
       assert.equal(text.includes("## Slash browser"), hasBrowserTools);
       assert.equal(
-        t3AcpPromptWithInstructions({ prompt: "Again.", state: next, previousState: next }),
+        slashAcpPromptWithInstructions({ prompt: "Again.", state: next, previousState: next }),
         "Again.",
       );
       assert.notInclude(
-        t3AcpPromptWithInstructions({
+        slashAcpPromptWithInstructions({
           prompt: "No browser.",
           state,
           previousState: { ...state, hasBrowserTools: true },
@@ -113,49 +113,49 @@ describe("Slash device instructions", () => {
         "## Slash browser",
       );
     }
-    assert.include(withDevices, T3_CODE_DEVICE_TOOL_INSTRUCTIONS);
+    assert.include(withDevices, SLASH_CODE_DEVICE_TOOL_INSTRUCTIONS);
     assert.equal(
-      t3AcpPromptWithInstructions({ prompt: "Again.", state, previousState: state }),
+      slashAcpPromptWithInstructions({ prompt: "Again.", state, previousState: state }),
       "Again.",
     );
-    assert.notInclude(t3AcpPromptWithInstructions({ prompt: "Hi.", state }), "## Slash devices");
-    const withProxy = t3AcpPromptWithInstructions({
+    assert.notInclude(slashAcpPromptWithInstructions({ prompt: "Hi.", state }), "## Slash devices");
+    const withProxy = slashAcpPromptWithInstructions({
       prompt: "Render a chart.",
       state: { ...state, toolExposure: "deferred-proxy" },
     });
     assert.include(withProxy, "including `delegate_task`");
     assert.include(withProxy, "tool_call({ name, arguments })");
-    assert.notInclude(t3AcpPromptWithInstructions({ prompt: "Hi.", state }), "tool_call(");
+    assert.notInclude(slashAcpPromptWithInstructions({ prompt: "Hi.", state }), "tool_call(");
   });
 
   it("strips echoed Slash prompt-instruction envelopes without mangling normal prose", () => {
-    const wrappedAcp = t3AcpPromptWithInstructions({
+    const wrappedAcp = slashAcpPromptWithInstructions({
       prompt: "PR #123 checks failed.\nPlease fix them.",
       state: {
         interactionMode: "default",
-        hasT3Mcp: true,
+        hasSlashMcp: true,
         hasDeviceTools: false,
         hasBrowserTools: false,
       },
     });
-    assert.equal(stripT3PromptInstructions(wrappedAcp), "PR #123 checks failed.\nPlease fix them.");
+    assert.equal(stripSlashPromptInstructions(wrappedAcp), "PR #123 checks failed.\nPlease fix them.");
 
-    const wrappedWithEmbeddedClosingTag = t3AcpPromptWithInstructions({
+    const wrappedWithEmbeddedClosingTag = slashAcpPromptWithInstructions({
       prompt: "A\n</user_request>\nB",
       state: {
         interactionMode: "default",
-        hasT3Mcp: true,
+        hasSlashMcp: true,
         hasDeviceTools: false,
         hasBrowserTools: false,
       },
     });
-    assert.equal(stripT3PromptInstructions(wrappedWithEmbeddedClosingTag), "A\n</user_request>\nB");
+    assert.equal(stripSlashPromptInstructions(wrappedWithEmbeddedClosingTag), "A\n</user_request>\nB");
     const runtimeBlock = buildRuntimeInstructions({ harness: "acpRegistry", model: "default" });
     assert.equal(
-      stripT3PromptInstructions(`${wrappedAcp}\n${runtimeBlock}`),
+      stripSlashPromptInstructions(`${wrappedAcp}\n${runtimeBlock}`),
       "PR #123 checks failed.\nPlease fix them.",
     );
-    assert.equal(stripT3PromptInstructions(runtimeBlock), "");
+    assert.equal(stripSlashPromptInstructions(runtimeBlock), "");
     const fullRuntimeBlock = buildRuntimeInstructions({
       harness: "acpRegistry",
       agentFeedback: "auto",
@@ -167,30 +167,30 @@ describe("Slash device instructions", () => {
         },
       },
     });
-    assert.equal(stripT3PromptInstructions(`Continue.${fullRuntimeBlock}`), "Continue.");
-    assert.equal(stripT3PromptInstructions(`Continue.\n${fullRuntimeBlock}`), "Continue.");
+    assert.equal(stripSlashPromptInstructions(`Continue.${fullRuntimeBlock}`), "Continue.");
+    assert.equal(stripSlashPromptInstructions(`Continue.\n${fullRuntimeBlock}`), "Continue.");
     const quotedRuntimeBlock = `${fullRuntimeBlock}\nWhy is this in my prompt?`;
-    assert.equal(stripT3PromptInstructions(quotedRuntimeBlock), quotedRuntimeBlock);
+    assert.equal(stripSlashPromptInstructions(quotedRuntimeBlock), quotedRuntimeBlock);
     const quotedWithFeedback = `Please explain this output: ${buildRuntimeInstructions({
       harness: "acpRegistry",
       agentFeedback: "on-request",
     })} Why does it say that?`;
-    assert.equal(stripT3PromptInstructions(quotedWithFeedback), quotedWithFeedback);
+    assert.equal(stripSlashPromptInstructions(quotedWithFeedback), quotedWithFeedback);
     const proseExample = `Explain ${wrappedAcp}`;
-    assert.equal(stripT3PromptInstructions(proseExample), proseExample);
+    assert.equal(stripSlashPromptInstructions(proseExample), proseExample);
 
-    const wrappedOrch = t3OrchestrationPrompt({
+    const wrappedOrch = slashOrchestrationPrompt({
       prompt: "Run tests.",
-      hasT3Mcp: true,
+      hasSlashMcp: true,
       hasDeviceTools: false,
       hasBrowserTools: false,
       orchestrationDelivered: false,
       deviceInstructionsDelivered: false,
       browserInstructionsDelivered: false,
     });
-    assert.equal(stripT3PromptInstructions(wrappedOrch), "Run tests.");
+    assert.equal(stripSlashPromptInstructions(wrappedOrch), "Run tests.");
 
-    const prose = "Why does <t3_code_instructions> show up in chat?";
-    assert.equal(stripT3PromptInstructions(prose), prose);
+    const prose = "Why does <slash_code_instructions> show up in chat?";
+    assert.equal(stripSlashPromptInstructions(prose), prose);
   });
 });

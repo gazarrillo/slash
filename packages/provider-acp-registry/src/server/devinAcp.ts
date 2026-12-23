@@ -1,7 +1,7 @@
 import type * as AcpSchema from "effect-acp/compat";
-import type { AcpToolCallState } from "@t3tools/provider-acp/server/runtimeModel";
-import type { AcpAdapterSubagentUpdate } from "@t3tools/provider-acp/server/adapter";
-import { SKILL_MENTION_PATTERN } from "@t3tools/shared/composerInlineTokens";
+import type { AcpToolCallState } from "@slashtools/provider-acp/server/runtimeModel";
+import type { AcpAdapterSubagentUpdate } from "@slashtools/provider-acp/server/adapter";
+import { SKILL_MENTION_PATTERN } from "@slashtools/shared/composerInlineTokens";
 
 function record(value: unknown): Record<string, unknown> | undefined {
   return typeof value === "object" && value !== null && !Array.isArray(value)

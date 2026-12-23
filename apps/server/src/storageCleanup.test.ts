@@ -23,8 +23,8 @@ import {
   type WorktreeKeepWhen,
   type StorageCleanupSettings,
   type TerminalSummary,
-} from "@t3tools/contracts";
-import * as HostProcess from "@t3tools/shared/HostProcess";
+} from "@slashtools/contracts";
+import * as HostProcess from "@slashtools/shared/HostProcess";
 import * as ServerConfig from "./config.ts";
 import * as StorageCleanup from "./storageCleanup.ts";
 import * as CheckpointCaptureIndex from "./vcs/checkpointCaptureIndex.ts";
@@ -58,7 +58,7 @@ import {
   type OrchestrationV2DomainEvent,
   type OrchestrationV2ServerCommand,
   type OrchestrationV2ThreadShell,
-} from "@t3tools/contracts";
+} from "@slashtools/contracts";
 import * as DateTime from "effect/DateTime";
 import { storageCleanupPullRequestMerged, storageCleanupThreadIdle } from "./storageCleanup.ts";
 import { CodexProviderCapabilities } from "./orchestration-v2/Adapters/CodexAdapterSupport.ts";
@@ -373,7 +373,7 @@ const cleanupFixture = (
     yield* fs.makeDirectory(config.worktreesDir, { recursive: true });
     const worktree = `${config.worktreesDir}/feature`;
     yield* command(repo, ["worktree", "add", "-b", "feature", worktree]);
-    let settings: import("@t3tools/contracts").ServerSettings = {
+    let settings: import("@slashtools/contracts").ServerSettings = {
       ...DEFAULT_SERVER_SETTINGS,
       storageCleanup,
     };
@@ -736,7 +736,7 @@ const runCleanupTest = <A, E>(
 ) => effect.pipe(Effect.provide(cleanupTestLayer));
 
 const legacyCheckpointRef = (threadId: string, turn: number) =>
-  `refs/t3/checkpoints/${Base64Url.encode(threadId)}/turn/${turn}`;
+  `refs/slash/checkpoints/${Base64Url.encode(threadId)}/turn/${turn}`;
 
 const checkpointCleanupFixture = Effect.fn("test.checkpointCleanupFixture")(function* (
   sqlOverride?: SqlClient.SqlClient,
@@ -804,7 +804,7 @@ const checkpointCleanupFixture = Effect.fn("test.checkpointCleanupFixture")(func
       .execute({
         operation: "cleanup-test.list-checkpoints",
         cwd: repo,
-        args: ["for-each-ref", "--format=%(refname)", "refs/t3/"],
+        args: ["for-each-ref", "--format=%(refname)", "refs/slash/"],
         maxOutputBytes: 16 * 1024 * 1024,
       })
       .pipe(Effect.map(({ stdout }) => stdout.trim().split("\n").filter(Boolean).sort()));
@@ -927,9 +927,9 @@ describe("checkpoint ref cleanup", () => {
         yield* service.runNow;
         expect(yield* scopes).toEqual([scopeId]);
         yield* command(repo, [...fileProtocol, "submodule", "update", "--init", "nested"]);
-        expect((yield* command(nested, ["for-each-ref", "refs/t3/"])).stdout).toContain(ref);
+        expect((yield* command(nested, ["for-each-ref", "refs/slash/"])).stdout).toContain(ref);
         yield* service.runNow;
-        expect((yield* command(nested, ["for-each-ref", "refs/t3/"])).stdout).toBe("");
+        expect((yield* command(nested, ["for-each-ref", "refs/slash/"])).stdout).toBe("");
         expect(yield* scopes).toEqual([]);
       }).pipe(Effect.provide(Sqlite.layerMemory)),
     ),
@@ -1622,7 +1622,7 @@ const mergedTaskFolderWithNestedCheckout = (
           `const { execFileSync } = require("node:child_process");
 const { statSync, unlinkSync, writeFileSync } = require("node:fs");
 const { join } = require("node:path");
-const { T3_WORKTREE_PROJECT_PATH: project, T3_WORKTREE_BRANCH: branch } = process.env;
+const { SLASH_WORKTREE_PROJECT_PATH: project, SLASH_WORKTREE_BRANCH: branch } = process.env;
 const nested = join(project, "nested");
 const [operation, requiredFile] = process.argv.slice(2);
 if (operation === "create") {
@@ -1635,7 +1635,7 @@ if (operation === "create") {
 }`,
         );
         yield* fs.writeFileString(
-          `${repo}/t3.json`,
+          `${repo}/slash.json`,
           JSON.stringify({
             worktreeLayout: {
               create: "node layout.cjs create",
@@ -1643,7 +1643,7 @@ if (operation === "create") {
             },
           }),
         );
-        yield* command(repo, ["add", "t3.json", "layout.cjs"]);
+        yield* command(repo, ["add", "slash.json", "layout.cjs"]);
       }
       yield* command(repo, ["commit", "-m", "configure nested checkout"]);
       yield* command(repo, ["push", "origin", "main"]);
@@ -1858,7 +1858,7 @@ it.live("removes clean submodules recursively, including deinitialized repositor
       ])).stdout.trim();
       yield* command(submodule, [
         "update-ref",
-        "refs/t3/orchestration-v2/checkpoints/test",
+        "refs/slash/orchestration-v2/checkpoints/test",
         checkpoint,
       ]);
       const admin = (yield* command(worktree, ["rev-parse", "--absolute-git-dir"])).stdout.trim();

@@ -1,6 +1,6 @@
-import { thrownErrorMessage } from "@t3tools/client-runtime/errors";
-import { settlePromise } from "@t3tools/client-runtime/state/runtime";
-import type { DesktopSshPasswordPromptRequest } from "@t3tools/contracts";
+import { thrownErrorMessage } from "@slashtools/client-runtime/errors";
+import { settlePromise } from "@slashtools/client-runtime/state/runtime";
+import type { DesktopSshPasswordPromptRequest } from "@slashtools/contracts";
 import * as AsyncResult from "effect/reactivity/AsyncResult";
 import * as Cause from "effect/Cause";
 import { type M, msg, T, useGT, Var, useMessages } from "gt-react";

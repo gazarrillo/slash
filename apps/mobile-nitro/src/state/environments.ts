@@ -1,12 +1,12 @@
-import { ConnectionOnboarding } from "@t3tools/client-runtime/connection";
-import { createEnvironmentPresentationAtoms } from "@t3tools/client-runtime/state/presentation";
-import { createRuntimeCommand } from "@t3tools/client-runtime/state/runtime";
+import { ConnectionOnboarding } from "@slashtools/client-runtime/connection";
+import { createEnvironmentPresentationAtoms } from "@slashtools/client-runtime/state/presentation";
+import { createRuntimeCommand } from "@slashtools/client-runtime/state/runtime";
 import {
   createEnvironmentShellAtoms,
   createEnvironmentSnapshotAtom,
-} from "@t3tools/client-runtime/state/shell";
-import { createMcpFailuresAtom } from "@t3tools/client-runtime/tools-settings";
-import type { EnvironmentId } from "@t3tools/contracts";
+} from "@slashtools/client-runtime/state/shell";
+import { createMcpFailuresAtom } from "@slashtools/client-runtime/tools-settings";
+import type { EnvironmentId } from "@slashtools/contracts";
 import * as Effect from "effect/Effect";
 
 import { connectionAtomRuntime } from "../connection/runtime.ts";

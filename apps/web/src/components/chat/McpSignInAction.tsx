@@ -4,10 +4,10 @@ import {
   type McpStartupFailure,
   type ProviderThreadId,
   type ThreadId,
-} from "@t3tools/contracts";
+} from "@slashtools/contracts";
 import { useAtomValue } from "@effect/atom-react";
-import { writeAgentMcpServerOff } from "@t3tools/client-runtime/state/server";
-import { isAgentMcpServerOff, isT3McpServer } from "@t3tools/shared/agentTools";
+import { writeAgentMcpServerOff } from "@slashtools/client-runtime/state/server";
+import { isAgentMcpServerOff, isSlashMcpServer } from "@slashtools/shared/agentTools";
 import { getMessages, T, useGT } from "gt-react";
 import { type KeyboardEvent } from "react";
 
@@ -23,7 +23,7 @@ const stopRowToggle = (event: KeyboardEvent<HTMLElement>) => event.stopPropagati
 
 /**
  * Signs an MCP server in from the notice that says it needs one. "Turn off" keeps the agent's
- * own server out of Slash's sessions on this environment without editing its config; a server T3
+ * own server out of Slash's sessions on this environment without editing its config; a server Slash
  * gives agents offers "Don't ask again", which stops the notice until it is signed in.
  */
 export function McpSignInAction({
@@ -50,7 +50,7 @@ export function McpSignInAction({
   const dismissedServers = settings?.dismissedMcpSignIns;
   // A server Slash gives agents is switched in Settings → Tools; the agent's own one is turned off.
   // Codex config overrides split keys on every dot, so a dotted name cannot be turned off there.
-  const ownServer = settings != null && !isT3McpServer(settings, server) && !server.includes(".");
+  const ownServer = settings != null && !isSlashMcpServer(settings, server) && !server.includes(".");
   const turnedOff = settings != null && isAgentMcpServerOff(settings, server);
   const updateSettings = useAtomCommand(serverEnvironment.updateSettings);
   if (!allowed) return null;

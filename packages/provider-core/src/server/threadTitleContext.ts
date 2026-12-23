@@ -3,10 +3,10 @@ import {
   isCompactionCommandMessage,
   type OrchestrationV2Actor,
   type OrchestrationV2CreationSource,
-} from "@t3tools/contracts";
-import { assistantCitationsToPlainText } from "@t3tools/shared/assistantCitations";
-import { isAttachmentOnlyBootstrapPrompt } from "@t3tools/shared/composerContextReferences";
-import { voiceMessageDuration } from "@t3tools/shared/speech";
+} from "@slashtools/contracts";
+import { assistantCitationsToPlainText } from "@slashtools/shared/assistantCitations";
+import { isAttachmentOnlyBootstrapPrompt } from "@slashtools/shared/composerContextReferences";
+import { voiceMessageDuration } from "@slashtools/shared/speech";
 
 export type ThreadTitleMessage = {
   readonly role: "user" | "assistant" | "system" | "reasoning";

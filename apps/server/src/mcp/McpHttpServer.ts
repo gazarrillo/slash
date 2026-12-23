@@ -1,4 +1,4 @@
-import { graphemePrefix } from "@t3tools/shared/graphemes";
+import { graphemePrefix } from "@slashtools/shared/graphemes";
 import * as Cache from "effect/Cache";
 import * as Cause from "effect/Cause";
 import * as Clock from "effect/Clock";
@@ -12,7 +12,7 @@ import * as Fiber from "effect/Fiber";
 import * as FileSystem from "effect/FileSystem";
 import * as Layer from "effect/Layer";
 import * as Option from "effect/Option";
-import * as FeatureFlags from "@t3tools/shared/FeatureFlags";
+import * as FeatureFlags from "@slashtools/shared/FeatureFlags";
 import * as Path from "effect/Path";
 import * as Predicate from "effect/Predicate";
 import * as Ref from "effect/Ref";
@@ -33,7 +33,7 @@ import {
   RuntimeMode,
   OrchestrationV2LinkedSender,
   ThreadId,
-} from "@t3tools/contracts";
+} from "@slashtools/contracts";
 
 import packageJson from "../../package.json" with { type: "json" };
 import * as PendingUploadOwners from "../assets/PendingUploadOwners.ts";
@@ -65,20 +65,20 @@ import * as McpToolAccess from "./McpToolAccess.ts";
 import * as McpToolExposure from "./McpToolExposure.ts";
 import * as ToolFailures from "./ToolFailures.ts";
 import * as McpWebhookTransport from "./McpWebhookTransport.ts";
-import { HTML_RENDER_TOOL_NAME } from "@t3tools/shared/htmlRender";
+import { HTML_RENDER_TOOL_NAME } from "@slashtools/shared/htmlRender";
 import {
-  compactT3McpToolOutput,
+  compactSlashMcpToolOutput,
   MAX_TOOL_OUTPUT_IMAGE_BASE64_LENGTH,
   MAX_TOOL_OUTPUT_IMAGES,
-} from "@t3tools/shared/toolOutput";
-import { resolveT3McpToolId, type T3McpToolId } from "@t3tools/shared/t3McpToolPresentation";
-import * as McpProviderSessions from "@t3tools/provider-core/server/McpProviderSessions";
+} from "@slashtools/shared/toolOutput";
+import { resolveSlashMcpToolId, type SlashMcpToolId } from "@slashtools/shared/slashMcpToolPresentation";
+import * as McpProviderSessions from "@slashtools/provider-core/server/McpProviderSessions";
 import {
-  CODEX_DIRECT_ONLY_T3_TOOL_SET,
+  CODEX_DIRECT_ONLY_SLASH_TOOL_SET,
   MCP_DIRECT_TOOLS_HEADER,
   MCP_TOOL_EXPOSURE_HEADER,
   parseMcpToolExposureMode,
-} from "@t3tools/provider-core/server/mcpSession";
+} from "@slashtools/provider-core/server/mcpSession";
 import * as OrchestratorMcpService from "./OrchestratorMcpService.ts";
 import { PreviewControlsToolkit } from "./toolkits/previewControls/tools.ts";
 import * as PreviewControlsHandlers from "./toolkits/previewControls/handlers.ts";
@@ -131,7 +131,7 @@ import * as MessageHandlers from "./toolkits/message/handlers.ts";
 import { HtmlPreviewTool, HtmlPreviewToolkit, HtmlRenderToolkit } from "./toolkits/html/tools.ts";
 import { MCP_HTTP_PATH } from "../httpCors.ts";
 import { requestUrl } from "../requestUrl.ts";
-import { routineSpan } from "@t3tools/shared/observability";
+import { routineSpan } from "@slashtools/shared/observability";
 
 const mcpResourceMetadataUrl = (request: HttpServerRequest.HttpServerRequest) =>
   requestUrl(request).pipe(
@@ -178,7 +178,7 @@ export class McpClientAuthenticator extends Context.Service<
       request: HttpServerRequest.HttpServerRequest,
     ) => Effect.Effect<McpInvocationContext.McpInvocationScope | undefined>;
   }
->()("t3/mcp/McpHttpServer/McpClientAuthenticator") {}
+>()("slash/mcp/McpHttpServer/McpClientAuthenticator") {}
 
 type AuthenticatedHttpEffect = Effect.Effect<
   HttpServerResponse.HttpServerResponse,
@@ -254,7 +254,7 @@ const parseModeLimit = (value: string) => {
 const invalidModeLimit = HttpServerResponse.jsonUnsafe(
   {
     error: "invalid_mode_limit",
-    message: "T3-Mode-Limit must be <runtimeMode>/<interactionMode>, e.g. auto/default.",
+    message: "Slash-Mode-Limit must be <runtimeMode>/<interactionMode>, e.g. auto/default.",
   },
   { status: 400, headers: { "cache-control": "no-store" } },
 );
@@ -1128,22 +1128,22 @@ const registerHtmlPreview = Effect.fn("McpHttpServer.registerHtmlPreview")(funct
 const HANDOFF_TOOLS: ReadonlySet<string> = new Set([
   "delegate_task",
   "create_threads",
-  "t3_thread_launch",
-  "t3_thread_send",
-  "t3_thread_send_attachments",
+  "slash_thread_launch",
+  "slash_thread_send",
+  "slash_thread_send_attachments",
   "schedule_task",
   "run_scheduled_task_now",
 ]);
 
 /** Tool actions that hand work over with only a `{ sequence }` result; the input names the thread. */
 const INPUT_TARGET_ACTIONS: Readonly<Record<string, ReadonlySet<string>>> = {
-  t3_queue: new Set(["edit", "promote_to_steer"]),
-  t3_pending_request: new Set(["respond"]),
+  slash_queue: new Set(["edit", "promote_to_steer"]),
+  slash_pending_request: new Set(["respond"]),
 };
 
 /** Tool actions that hand work over and name the receiving thread in their result. */
 const RESULT_TARGET_ACTIONS: Readonly<Record<string, ReadonlySet<string>>> = {
-  t3_thread_transfer: new Set(["fork", "merge_back"]),
+  slash_thread_transfer: new Set(["fork", "merge_back"]),
 };
 
 const hasAction = (
@@ -1426,13 +1426,13 @@ const withToolResultCapture = Effect.fn("McpHttpServer.withToolResultCapture")(f
                 }
                 const screenshot =
                   exit._tag === "Success" &&
-                  SCREENSHOT_TOOLS.has(resolveT3McpToolId(toolName) ?? toolName) &&
+                  SCREENSHOT_TOOLS.has(resolveSlashMcpToolId(toolName) ?? toolName) &&
                   (yield* mcpSessions.value.areToolResultImagesRecovered(thread.providerInstanceId))
                     ? screenshotToolOutput(exit.value)
                     : undefined;
                 const output =
                   exit._tag === "Success"
-                    ? (screenshot ?? compactT3McpToolOutput(toolName, exit.value))
+                    ? (screenshot ?? compactSlashMcpToolOutput(toolName, exit.value))
                     : { isError: true };
                 if (output === undefined) return;
                 yield* mcpSessions.value.recordToolResult(
@@ -1584,10 +1584,10 @@ export const toolkitRegistration = <Tools extends Record<string, Tool.Any>, EX, 
     Layer.provide(McpToolAccess.HandlersLayer.layer(handlers)),
   );
 
-/** A served tool without work-log copy in `T3_MCP_TOOLS` fails to compile here. */
-type RequirePresentation<Tools> = [Exclude<keyof Tools & string, T3McpToolId>] extends [never]
+/** A served tool without work-log copy in `SLASH_MCP_TOOLS` fails to compile here. */
+type RequirePresentation<Tools> = [Exclude<keyof Tools & string, SlashMcpToolId>] extends [never]
   ? unknown
-  : { readonly missingT3McpToolPresentation: Exclude<keyof Tools & string, T3McpToolId> };
+  : { readonly missingSlashMcpToolPresentation: Exclude<keyof Tools & string, SlashMcpToolId> };
 
 /** Registers one of Slash's own toolkits. */
 const servedToolkitRegistration = <Tools extends Record<string, Tool.Any>, EX, RX>(
@@ -1760,7 +1760,7 @@ export const layerTools = Layer.mergeAll(
 const enabledWhenFallbackClient = {
   protocolVersion: "2025-06-18",
   capabilities: {},
-  clientInfo: { name: "t3-code", version: packageJson.version },
+  clientInfo: { name: "slash-code", version: packageJson.version },
 } as const;
 
 const isToolRegistrationEnabled = (
@@ -1971,7 +1971,7 @@ const layerDeferredListing = McpServer.visibility(
       if (
         providerSessionId !== undefined &&
         headers[MCP_DIRECT_TOOLS_HEADER]?.trim() === "1" &&
-        !CODEX_DIRECT_ONLY_T3_TOOL_SET.has(target)
+        !CODEX_DIRECT_ONLY_SLASH_TOOL_SET.has(target)
       ) {
         return false;
       }

@@ -1,12 +1,12 @@
-import { WORKSPACE_MISSING_ERROR_CODE, missingWorkspaceMessage } from "@t3tools/contracts";
+import { WORKSPACE_MISSING_ERROR_CODE, missingWorkspaceMessage } from "@slashtools/contracts";
 import {
   classifyCodexManagedError,
   isCodexRejectedAudioInput,
 } from "../provider/CodexManagedErrors.ts";
-import { modelSelectionsEqual } from "@t3tools/shared/model";
-import { resolveT3McpToolId } from "@t3tools/shared/t3McpToolPresentation";
-import { projectComposerContextForProvider } from "@t3tools/shared/composerContextReferences";
-import { expandAssistantCitationsForProvider } from "@t3tools/shared/assistantCitations";
+import { modelSelectionsEqual } from "@slashtools/shared/model";
+import { resolveSlashMcpToolId } from "@slashtools/shared/slashMcpToolPresentation";
+import { projectComposerContextForProvider } from "@slashtools/shared/composerContextReferences";
+import { expandAssistantCitationsForProvider } from "@slashtools/shared/assistantCitations";
 import {
   CommandId,
   PROVIDER_SEND_TURN_MAX_INPUT_CHARS,
@@ -32,7 +32,7 @@ import {
   RunAttemptId,
   NodeId,
   ThreadId,
-} from "@t3tools/contracts";
+} from "@slashtools/contracts";
 import * as Cause from "effect/Cause";
 import * as Context from "effect/Context";
 import * as DateTime from "effect/DateTime";
@@ -90,7 +90,7 @@ import {
   contextUsageForHandoff,
   historicalMessage,
   latestNativeContextUsage,
-} from "@t3tools/provider-core/server/handoffBudget";
+} from "@slashtools/provider-core/server/handoffBudget";
 import {
   deliverContextHandoffs,
   isSlashCommandMessage,
@@ -98,19 +98,19 @@ import {
   withInlineContext,
 } from "./ContextHandoffDelivery.ts";
 import { isProviderCommand, outputInstructions } from "./runOutput.ts";
-import { canSuggestPrompt } from "@t3tools/provider-core/server/promptSuggestion";
-import * as ProviderAdapter from "@t3tools/provider-core/server/ProviderAdapter";
-import * as IdAllocator from "@t3tools/provider-core/server/IdAllocator";
+import { canSuggestPrompt } from "@slashtools/provider-core/server/promptSuggestion";
+import * as ProviderAdapter from "@slashtools/provider-core/server/ProviderAdapter";
+import * as IdAllocator from "@slashtools/provider-core/server/IdAllocator";
 import { restartSteerPrompt } from "./restartSteerPrompt.ts";
 import * as ProjectStore from "./ProjectStore.ts";
 import * as ProjectionStore from "./ProjectionStore.ts";
-import { unsentManualContinuationSource } from "@t3tools/shared/orchestrationV2ManualContinuation";
+import { unsentManualContinuationSource } from "@slashtools/shared/orchestrationV2ManualContinuation";
 import * as ProviderSessionManager from "./ProviderSessionManager.ts";
 import {
   ContextHandoffBackgroundWorkError,
   knownProviderFailureMessage,
   makeProviderFailure,
-} from "@t3tools/provider-core/server/failure";
+} from "@slashtools/provider-core/server/failure";
 import * as RunExecutionService from "./RunExecutionService.ts";
 import * as RuntimePolicy from "./RuntimePolicy.ts";
 import * as TurnItemPositionStore from "./TurnItemPositionStore.ts";
@@ -454,7 +454,7 @@ export interface ProviderTurnStartServiceV2Shape {
 export class ProviderTurnStartServiceV2 extends Context.Service<
   ProviderTurnStartServiceV2,
   ProviderTurnStartServiceV2Shape
->()("t3/orchestration-v2/ProviderTurnStartService/ProviderTurnStartServiceV2") {}
+>()("slash/orchestration-v2/ProviderTurnStartService/ProviderTurnStartServiceV2") {}
 
 export const layer: Layer.Layer<
   ProviderTurnStartServiceV2,
@@ -599,7 +599,7 @@ export const layer: Layer.Layer<
                 (candidate.providerTurnId === null ||
                   candidate.providerTurnId === providerTurnId) &&
                 candidate.toolNonExecutionKind !== "declined" &&
-                resolveT3McpToolId(candidate.toolName) === "t3_worktree_handoff" &&
+                resolveSlashMcpToolId(candidate.toolName) === "slash_worktree_handoff" &&
                 (!Predicate.hasProperty(candidate.input, "branch") ||
                   candidate.input.branch === thread.branch),
             );

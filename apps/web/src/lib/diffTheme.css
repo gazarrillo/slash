@@ -61,7 +61,7 @@
     var(--diff-addition)
   );
   /* Pierre resolves emphasis on the host, before the diff's overrides can inherit. */
-  /* Light emphasis stays above t3-light's readable syntax luminance floor. */
+  /* Light emphasis stays above slash-light's readable syntax luminance floor. */
   --diffs-bg-addition-emphasis: light-dark(
     rgb(from var(--diffs-addition-base) r g b / 15%),
     rgb(

@@ -20,7 +20,7 @@ import {
   type ProviderReplayTranscript,
   type ProviderUserInputAnswers,
   type RuntimeMode,
-} from "@t3tools/contracts";
+} from "@slashtools/contracts";
 import type * as Duration from "effect/Duration";
 import * as Effect from "effect/Effect";
 import * as Predicate from "effect/Predicate";
@@ -29,7 +29,7 @@ import type {
   OrchestratorV2ScenarioResult,
   OrchestratorV2ScenarioStep,
 } from "../OrchestratorScenario.ts";
-import * as IdAllocator from "@t3tools/provider-core/server/IdAllocator";
+import * as IdAllocator from "@slashtools/provider-core/server/IdAllocator";
 import type { RuntimePolicyV2Override } from "../../src/orchestration-v2/RuntimePolicy.ts";
 
 export const SIMPLE_PROMPT = "Respond with the following text: fixture simple ok";
@@ -1489,7 +1489,7 @@ export function assertNoAcpClientFileOrTerminalRequests(transcript: ProviderRepl
         : [],
     ),
     [],
-    "the agent must not route file or terminal work through T3",
+    "the agent must not route file or terminal work through Slash",
   );
 }
 

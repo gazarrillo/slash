@@ -4,7 +4,7 @@ import * as NodeServices from "@effect/platform-node/NodeServices";
 import * as FileSystem from "effect/FileSystem";
 import * as Path from "effect/Path";
 import { assert, expect, it } from "@effect/vitest";
-import * as HostProcess from "@t3tools/shared/HostProcess";
+import * as HostProcess from "@slashtools/shared/HostProcess";
 import * as Effect from "effect/Effect";
 import * as Deferred from "effect/Deferred";
 import * as Fiber from "effect/Fiber";
@@ -77,7 +77,7 @@ it.effect.each([
     Effect.gen(function* () {
       const fs = yield* FileSystem.FileSystem;
       const path = yield* Path.Path;
-      const root = yield* fs.makeTempDirectoryScoped({ prefix: "t3-trial-" });
+      const root = yield* fs.makeTempDirectoryScoped({ prefix: "slash-trial-" });
       const baseDir = path.join(root, ".slash");
       const exe = (version: string) => path.join(baseDir, "runtime/versions", version, "slash");
       const installed = path.join(root, ".local/bin/slash");
@@ -90,7 +90,7 @@ it.effect.each([
       yield* fs.makeDirectory(path.dirname(installed), { recursive: true });
       yield* fs.symlink(exe("1.0.0"), installed);
       yield* fs.makeDirectory(path.dirname(recordedLauncher), { recursive: true });
-      const alias = path.join(root, "t3-home");
+      const alias = path.join(root, "slash-home");
       yield* fs.symlink(baseDir, alias);
       const launcherTarget =
         launcherHome === "service spelling"
@@ -290,7 +290,7 @@ it.layer(NodeServices.layer)("self-update launchers", (it) => {
       Effect.gen(function* () {
         const fs = yield* FileSystem.FileSystem;
         const path = yield* Path.Path;
-        const root = yield* fs.makeTempDirectoryScoped({ prefix: "t3-update-" });
+        const root = yield* fs.makeTempDirectoryScoped({ prefix: "slash-update-" });
         const baseDir = path.join(root, ".slash");
         const exe = (version: string) => path.join(baseDir, "runtime/versions", version, "slash");
         const installed = path.join(root, "custom/bin/slash");
@@ -307,7 +307,7 @@ it.layer(NodeServices.layer)("self-update launchers", (it) => {
         yield* ServiceLauncherClient.repointLaunchers({ baseDir, targetVersion: "2.0.0" }).pipe(
           Effect.provideService(HostProcess.Environment, {
             HOME: root,
-            T3CODE_INSTALL_BIN_DIR: path.dirname(installed),
+            SLASHCODE_INSTALL_BIN_DIR: path.dirname(installed),
             PATH: path.dirname(onPath),
           }),
         );
@@ -352,7 +352,7 @@ it.layer(NodeServices.layer)("self-update launchers", (it) => {
     Effect.gen(function* () {
       const fs = yield* FileSystem.FileSystem;
       const path = yield* Path.Path;
-      const root = yield* fs.makeTempDirectoryScoped({ prefix: "t3-update-" });
+      const root = yield* fs.makeTempDirectoryScoped({ prefix: "slash-update-" });
       const baseDir = path.join(root, ".slash");
       const exe = (version: string) => path.join(baseDir, "runtime/versions", version, "slash.exe");
       const shim = path.join(root, ".local/bin/slash.cmd");
@@ -367,7 +367,7 @@ it.layer(NodeServices.layer)("self-update launchers", (it) => {
       yield* ServiceLauncherClient.repointLaunchers({ baseDir, targetVersion: "2.0.0" }).pipe(
         Effect.provideService(HostProcess.Environment, {
           USERPROFILE: root,
-          T3CODE_INSTALL_BIN_DIR: path.dirname(shim),
+          SLASHCODE_INSTALL_BIN_DIR: path.dirname(shim),
           PATH: path.dirname(shim),
         }),
       );
@@ -380,7 +380,7 @@ it.layer(NodeServices.layer)("self-update launchers", (it) => {
     Effect.gen(function* () {
       const fs = yield* FileSystem.FileSystem;
       const path = yield* Path.Path;
-      const root = yield* fs.makeTempDirectoryScoped({ prefix: "t3-update-" });
+      const root = yield* fs.makeTempDirectoryScoped({ prefix: "slash-update-" });
       const baseDir = path.join(root, ".slash");
       const installed = path.join(root, ".local/bin/slash");
       const onPath = path.join(root, "bin/slash");
@@ -412,7 +412,7 @@ it.layer(NodeServices.layer)("legacy launcher log", (it) => {
     Effect.gen(function* () {
       const fs = yield* FileSystem.FileSystem;
       const path = yield* Path.Path;
-      const root = yield* fs.makeTempDirectoryScoped({ prefix: "t3-legacy-log-" });
+      const root = yield* fs.makeTempDirectoryScoped({ prefix: "slash-legacy-log-" });
       const log = path.join(root, "logs/boot-service.log");
       const plist = path.join(root, "Library/LaunchAgents", BOOT_SERVICE_PLIST_FILE);
       yield* fs.makeDirectory(path.dirname(log), { recursive: true });

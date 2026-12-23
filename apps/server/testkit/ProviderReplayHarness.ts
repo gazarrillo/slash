@@ -1,5 +1,5 @@
-import * as OtelEnvironment from "@t3tools/shared/otelEnvironment";
-import { DEFAULT_SIGNAL_EXPORT } from "@t3tools/shared/observability";
+import * as OtelEnvironment from "@slashtools/shared/otelEnvironment";
+import { DEFAULT_SIGNAL_EXPORT } from "@slashtools/shared/observability";
 import * as NodeCrypto from "@effect/platform-node/NodeCrypto";
 import * as NodeServices from "@effect/platform-node/NodeServices";
 import type {
@@ -8,7 +8,7 @@ import type {
   ProviderInstanceId,
   ProviderReplayTranscript,
   ResponseStreamingMode,
-} from "@t3tools/contracts";
+} from "@slashtools/contracts";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
 import * as FetchHttpClient from "effect/http/FetchHttpClient";
@@ -20,10 +20,10 @@ import type * as SqlClient from "effect/sql/SqlClient";
 import type { MigrationError } from "effect/sql/Migrator";
 import type { SqlError } from "effect/sql/SqlError";
 
-import { checkpointWorkspace } from "@t3tools/provider-testing/replayWorkspace";
-import * as McpProviderSessions from "@t3tools/provider-core/server/McpProviderSessions";
-import * as ProviderContinuationRequests from "@t3tools/provider-core/server/ProviderContinuationRequests";
-import * as TestSourceControlHost from "@t3tools/source-control-testing/TestSourceControlHost";
+import { checkpointWorkspace } from "@slashtools/provider-testing/replayWorkspace";
+import * as McpProviderSessions from "@slashtools/provider-core/server/McpProviderSessions";
+import * as ProviderContinuationRequests from "@slashtools/provider-core/server/ProviderContinuationRequests";
+import * as TestSourceControlHost from "@slashtools/source-control-testing/TestSourceControlHost";
 import * as CheckpointStore from "../src/checkpointing/CheckpointStore.ts";
 import * as ServerConfig from "../src/config.ts";
 import * as McpSessionRegistryTestkit from "../src/mcp/McpSessionRegistry.testkit.ts";
@@ -65,7 +65,7 @@ import {
 import {
   makeProviderReplayGate,
   type ProviderReplayGate,
-} from "@t3tools/provider-testing/replayGate";
+} from "@slashtools/provider-testing/replayGate";
 
 export function makeReplayServerConfig(
   scenario: string,
@@ -79,7 +79,7 @@ export function makeReplayServerConfig(
     const fs = yield* FileSystem.FileSystem;
     const path = yield* Path.Path;
     const baseDir = yield* fs.makeTempDirectoryScoped({
-      prefix: `t3-orchestration-v2-replay-${safeScenario}-`,
+      prefix: `slash-orchestration-v2-replay-${safeScenario}-`,
     });
     const stateDir = path.join(baseDir, "userdata");
     const logsDir = path.join(stateDir, "logs");

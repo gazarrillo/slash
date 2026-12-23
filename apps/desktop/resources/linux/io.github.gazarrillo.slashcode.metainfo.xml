@@ -5,8 +5,8 @@
   <project_license>MIT</project_license>
   <name>Slash</name>
   <summary>Desktop GUI for coding agents</summary>
-  <developer id="com.t3tools">
-    <name>T3 Tools Inc.</name>
+  <developer id="com.slashtools">
+    <name>Slash</name>
   </developer>
   <description>
     <p>
@@ -26,7 +26,7 @@
   <categories>
     <category>Development</category>
   </categories>
-  <url type="homepage">https://t3.codes</url>
-  <url type="bugtracker">https://github.com/gazarrillo/slash-code/issues</url>
-  <url type="vcs-browser">https://github.com/gazarrillo/slash-code</url>
+  <url type="homepage">https://slash-code.invalid</url>
+  <url type="bugtracker">https://github.com/gazarrillo/slash/issues</url>
+  <url type="vcs-browser">https://github.com/gazarrillo/slash</url>
 </component>

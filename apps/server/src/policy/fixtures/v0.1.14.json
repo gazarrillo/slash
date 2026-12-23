@@ -13,7 +13,7 @@
     },
     "backgroundActivityProfile": { "value": "balanced", "locked": true },
     "branchNameInstructions": { "value": "", "locked": true },
-    "branchNamePrefix": { "value": "t3", "locked": false },
+    "branchNamePrefix": { "value": "slash", "locked": false },
     "branchNamingMode": { "value": "static", "locked": true },
     "cloudSpeechCredentials": {
       "value": { "openai": "", "xai": "", "openrouter": "" },

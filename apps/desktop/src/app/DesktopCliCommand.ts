@@ -1,8 +1,8 @@
 // oxlint-disable-next-line effecttsgo/node-builtin-import -- FileSystem.access has no execute check.
 import * as NodeFSP from "node:fs/promises";
 
-import type { DesktopCliCommandState } from "@t3tools/contracts";
-import * as HostProcess from "@t3tools/shared/HostProcess";
+import type { DesktopCliCommandState } from "@slashtools/contracts";
+import * as HostProcess from "@slashtools/shared/HostProcess";
 import * as Context from "effect/Context";
 import * as Duration from "effect/Duration";
 import * as Effect from "effect/Effect";
@@ -16,7 +16,7 @@ import * as Stream from "effect/Stream";
 import * as ChildProcess from "effect/process/ChildProcess";
 import * as ChildProcessSpawner from "effect/process/ChildProcessSpawner";
 
-import { pathSetup, readUserLoginShell } from "@t3tools/shared/shell";
+import { pathSetup, readUserLoginShell } from "@slashtools/shared/shell";
 
 import * as DesktopAppSettings from "../settings/DesktopAppSettings.ts";
 import * as DesktopWslEnvironment from "../wsl/DesktopWslEnvironment.ts";
@@ -223,7 +223,7 @@ export function makeWindowsUserPathStore(
 
 /** Native `HKCU\Environment\Path` access, provided by the Electron entry point. */
 export const WindowsUserPathStore = Context.Reference<WindowsUserPathStoreService | undefined>(
-  "@t3tools/desktop/app/DesktopCliCommand/WindowsUserPathStore",
+  "@slashtools/desktop/app/DesktopCliCommand/WindowsUserPathStore",
   { defaultValue: () => undefined },
 );
 
@@ -231,16 +231,16 @@ export const WindowsUserPathStore = Context.Reference<WindowsUserPathStoreServic
 // Failed reads must exit nonzero to prevent replacing PATH wholesale.
 const WINDOWS_USER_PATH_SCRIPT = `
 $ErrorActionPreference = 'Stop'
-if ($env:T3_SET -eq '1') {
+if ($env:SLASH_SET -eq '1') {
   $key = [Microsoft.Win32.Registry]::CurrentUser.CreateSubKey('Environment')
   $kind = [Microsoft.Win32.RegistryValueKind]::ExpandString
   if ($key.GetValueNames() -contains 'Path' -and $key.GetValueKind('Path') -eq 'String') {
     $kind = [Microsoft.Win32.RegistryValueKind]::String
   }
-  $key.SetValue('Path', $env:T3_PATH, $kind)
-  Add-Type -Namespace T3 -Name Env -MemberDefinition '[DllImport("user32.dll", CharSet = CharSet.Unicode)] public static extern System.IntPtr SendMessageTimeout(System.IntPtr hWnd, uint Msg, System.UIntPtr wParam, string lParam, uint fuFlags, uint uTimeout, out System.UIntPtr lpdwResult);'
+  $key.SetValue('Path', $env:SLASH_PATH, $kind)
+  Add-Type -Namespace Slash -Name Env -MemberDefinition '[DllImport("user32.dll", CharSet = CharSet.Unicode)] public static extern System.IntPtr SendMessageTimeout(System.IntPtr hWnd, uint Msg, System.UIntPtr wParam, string lParam, uint fuFlags, uint uTimeout, out System.UIntPtr lpdwResult);'
   $result = [System.UIntPtr]::Zero
-  [void][T3.Env]::SendMessageTimeout([System.IntPtr]0xffff, 0x1A, [System.UIntPtr]::Zero, 'Environment', 2, 5000, [ref]$result)
+  [void][Slash.Env]::SendMessageTimeout([System.IntPtr]0xffff, 0x1A, [System.UIntPtr]::Zero, 'Environment', 2, 5000, [ref]$result)
 } else {
   $key = [Microsoft.Win32.Registry]::CurrentUser.OpenSubKey('Environment')
   $value = if ($key) { $key.GetValue('Path', '', 'DoNotExpandEnvironmentNames') } else { '' }
@@ -259,7 +259,7 @@ export class DesktopCliCommand extends Context.Service<
     /** Installs the command on a fresh install's first launch; removing it in Settings sticks. */
     readonly installOnFirstLaunch: Effect.Effect<void>;
   }
->()("@t3tools/desktop/app/DesktopCliCommand") {}
+>()("@slashtools/desktop/app/DesktopCliCommand") {}
 
 export const make = Effect.gen(function* () {
   const environment = yield* DesktopEnvironment.DesktopEnvironment;
@@ -345,10 +345,10 @@ export const make = Effect.gen(function* () {
           : call(userPathStore),
       catch: () => "NativeFailed" as const,
     });
-  // Explicit, so an inherited T3_SET=1 can never turn a read into a PATH write.
+  // Explicit, so an inherited SLASH_SET=1 can never turn a read into a PATH write.
   const readUserPath = native((store) => store.read()).pipe(
     Effect.catch(() =>
-      powershell({ T3_SET: "0" }).pipe(
+      powershell({ SLASH_SET: "0" }).pipe(
         Effect.map((encoded) => Buffer.from(encoded.trim(), "base64").toString("utf8")),
       ),
     ),
@@ -356,7 +356,7 @@ export const make = Effect.gen(function* () {
   );
   const writeUserPath = (value: string) =>
     native((store) => store.write(value)).pipe(
-      Effect.catch(() => powershell({ T3_SET: "1", T3_PATH: value })),
+      Effect.catch(() => powershell({ SLASH_SET: "1", SLASH_PATH: value })),
       Effect.asVoid,
       Effect.mapError(() => fail("Could not update your PATH.")),
     );

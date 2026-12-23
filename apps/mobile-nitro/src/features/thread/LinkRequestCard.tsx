@@ -16,19 +16,19 @@ import {
   type LinkRequestItem,
   linkRequestTarget,
   rankMachinesByHint,
-} from "@t3tools/client-runtime/link-request";
+} from "@slashtools/client-runtime/link-request";
 import {
   isAtomCommandInterrupted,
   runAtomCommand,
   squashAtomCommandFailure,
-} from "@t3tools/client-runtime/state/runtime";
+} from "@slashtools/client-runtime/state/runtime";
 import {
   AuthAccessWriteScope,
   type AuthMcpClientAccess,
   type EnvironmentId,
   type OrchestrationV2ProjectedTurnItem,
-} from "@t3tools/contracts";
-import { T3UIKit } from "app-t3uikit";
+} from "@slashtools/contracts";
+import { SlashUIKit } from "app-slashuikit";
 import { msg } from "gt-i18n";
 import * as Option from "effect/Option";
 import { Atom } from "effect/reactivity";
@@ -218,9 +218,9 @@ const sheetTargetAtom = Atom.make<(SheetTarget & { readonly session: number }) |
   Atom.keepAlive,
 );
 let sheet: ViewController | undefined;
-let native: T3UIKit | undefined;
+let native: SlashUIKit | undefined;
 let sessions = 0;
-const uikit = () => (native ??= new T3UIKit());
+const uikit = () => (native ??= new SlashUIKit());
 
 function openLinkRequestSheet(target: SheetTarget) {
   const session = ++sessions;

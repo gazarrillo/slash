@@ -1441,7 +1441,7 @@
   "27c4ea0622dd8d08": "Nenhum ambiente conectado ainda.",
   "20fb17df3ae85930": "Toque em + para adicionar um.",
   "30744965b7824336": "Desativado",
-  "0cabd8ce163621bb": "Os agentes não enviam feedback para a equipe do T3.",
+  "0cabd8ce163621bb": "Os agentes não enviam feedback para a equipe do Slash.",
   "67b629d0f2dcabdb": "Quando eu pedir",
   "0c642bfe7530bfda": "Quando você pede, vê um breve relatório e o envia se aprovar.",
   "7649181bd2173f19": "Automático",
@@ -1472,7 +1472,7 @@
   "bfe8496c33b2169d": "Compactação em segundo plano",
   "889c35cc22f62748": "Gateway MCP",
   "d622eca4929b966c": "O Slash gerencia o login nos servidores MCP HTTP. Se você entrou em outro lugar, entre novamente aqui. Assim que o Slash identifica as ferramentas, o Claude inicia os servidores de comandos no primeiro uso. Para iniciar um servidor em todas as sessões, acesse Configurações → Ferramentas. As alterações entram em vigor quando o agente é reiniciado.",
-  "7c2ae7ad745ef3fa": "Os relatórios vão para a equipe do T3. Um relatório que você pede é mostrado primeiro para você em um cartão, com um resumo dos turnos recentes. Ative \"Incluir a conversa\" nele para adicionar as mensagens dos turnos de que o relatório trata.",
+  "7c2ae7ad745ef3fa": "Os relatórios vão para a equipe do Slash. Um relatório que você pede é mostrado primeiro para você em um cartão, com um resumo dos turnos recentes. Ative \"Incluir a conversa\" nele para adicionar as mensagens dos turnos de que o relatório trata.",
   "e16a9dad2a2b646f": "Conecte um ambiente para experimentar os betas dele.",
   "fdfc9f786879bc15": "Estes recursos são EXPERIMENTAIS.",
   "97937b2b9801dbbe": "O que está aqui pode parar de funcionar, mudar ou desaparecer a qualquer momento",
@@ -1729,7 +1729,7 @@
   "643ce90b70e3e880": "Worktrees",
   "bc8eac5a8919c85d": "Manutenção",
   "e6535d88f90039cc": "Herdar",
-  "750644884d474a34": "Usa o t3.json do repositório ou o checkout atual.",
+  "59b674c53d847349": "Usa o slash.json do repositório ou o checkout atual.",
   "5d846b3658d199c0": "Inicia novas threads no workspace existente.",
   "8026905e4e0749c4": "Dá a cada nova thread um checkout separado.",
   "112aa42155af0019": "Pergunta antes de comandos e alterações de arquivos.",
@@ -1740,7 +1740,7 @@
   "5289ecdc32c9f73d": "Mostra a resposta quando o agente termina.",
   "edb858c509e59378": "Parágrafos concluídos",
   "4049cded13bd35e9": "Mostra cada parágrafo ou bloco de código assim que é concluído.",
-  "daf7725a67ee91fe": "Usa o t3.json do repositório ou inicializa recursivamente.",
+  "f63c022e4c12eeb6": "Usa o slash.json do repositório ou inicializa recursivamente.",
   "4f2415e4e64f745b": "Recursivo",
   "ce56f2b3158d3b23": "Inicializa também os submódulos aninhados.",
   "6da640c1bb806b85": "Só o nível superior",
@@ -1815,7 +1815,7 @@
   "ed2b58aa84b4ca1c": "Manter ativo enquanto os agentes trabalham",
   "6422aaf10e826a7a": "Impede que o computador entre em repouso enquanto os agentes trabalham. Fechar a tampa do notebook ainda o coloca em repouso.",
   "b35682794f0edef1": "Conexões",
-  "b323b40a2e67b185": "Conta T3",
+  "b323b40a2e67b185": "Conta Slash",
   "d29aa6295b2ed960": "entrar",
   "15368ca423bc9cd5": "sair",
   "d84e696bb1658803": "login",
@@ -2272,8 +2272,8 @@
   "334d39ccc4da3883": "Inserir valores com segurança",
   "60bdf5a1798475b3": "Inserir com segurança",
   "11635de46626cc0f": "Recusar",
-  "e2ecb3880b1e71f1": "Feedback para a equipe do T3",
-  "e9d51a72769056f8": "Enviar este relatório para a equipe do T3?",
+  "e2ecb3880b1e71f1": "Feedback para a equipe do Slash",
+  "e9d51a72769056f8": "Enviar este relatório para a equipe do Slash?",
   "b8cf226928423636": "Isto é tudo o que sai da sua máquina. Nada é enviado até você tocar em Enviar.",
   "840a2c62208b6191": "Incluir a conversa",
   "3edaf4f782a485b3": "Somente quem pode executar agentes nesta máquina pode enviar ou recusar o relatório.",
@@ -3971,12 +3971,12 @@
   "bc5b3e98befaf0e5": ["O ambiente ", ["environmentId"], " está offline."],
   "a73d2c3ed489108b": ["O ambiente ", ["environmentId"], " está bloqueado."],
   "c1600e511e771dce": ["O ambiente ", ["environmentId"], " não está conectado."],
-  "90164b8a5bf68c9f": ["Não foi possível confirmar que o servidor voltou em t3@", ["version"], ". Reconecte para verificar o resultado da atualização."],
-  "0c081aa150cccda2": ["A atualização t3@", ["version"], " terminou antes de o servidor aceitar a reinicialização."],
+  "d11ffe7e12751004": ["Não foi possível confirmar que o servidor voltou em slash@", ["version"], ". Reconecte para verificar o resultado da atualização."],
+  "53827e58ee986f8c": ["A atualização slash@", ["version"], " terminou antes de o servidor aceitar a reinicialização."],
   "a21dc78925a16ea3": "O app para desktop voltou sem instalar a atualização preparada.",
-  "a39fc2719a7760d6": ["A atualização t3@", ["version"], " foi aplicada."],
-  "94a4108f41bb9fa7": ["A atualização t3@", ["version"], " foi revertida."],
-  "b0e78051d0f50f7d": ["A atualização t3@", ["version"], " falhou."],
+  "d8f6a7beec453c62": ["A atualização slash@", ["version"], " foi aplicada."],
+  "44dcc1b51841ed5b": ["A atualização slash@", ["version"], " foi revertida."],
+  "0a692efe13039656": ["A atualização slash@", ["version"], " falhou."],
   "271334d88b8554f9": "Falha ao atualizar o servidor.",
   "65a0c52354e19a48": [
     "Esta build ",
@@ -4421,21 +4421,21 @@
     ]
   ],
   "ff6c7578d7672602": [["status", "select", { "completed": "Pediu um segredo", "declined": "Recusou-se a pedir um segredo", "failed": "Falha ao pedir um segredo", "inProgress": "Pedindo um segredo", "other": "Pedindo um segredo", "stopped": "Parou de pedir um segredo" }]],
-  "1a1853b974702a3a": [["status", "select", { "completed": "Criou threads do T3", "declined": "Recusou-se a criar threads do T3", "failed": "Falha ao criar threads do T3", "inProgress": "Criando threads do T3", "other": "Criando threads do T3", "stopped": "Parou de criar threads do T3" }]],
+  "1a1853b974702a3a": [["status", "select", { "completed": "Criou threads do Slash", "declined": "Recusou-se a criar threads do Slash", "failed": "Falha ao criar threads do Slash", "inProgress": "Criando threads do Slash", "other": "Criando threads do Slash", "stopped": "Parou de criar threads do Slash" }]],
   "c37a75f1a83a61f6": [
-    ["status", "select", { "completed": "Iniciou uma thread do T3", "declined": "Recusou-se a iniciar uma thread do T3", "failed": "Falha ao iniciar uma thread do T3", "inProgress": "Iniciando uma thread do T3", "other": "Iniciando uma thread do T3", "stopped": "Parou de iniciar uma thread do T3" }]
+    ["status", "select", { "completed": "Iniciou uma thread do Slash", "declined": "Recusou-se a iniciar uma thread do Slash", "failed": "Falha ao iniciar uma thread do Slash", "inProgress": "Iniciando uma thread do Slash", "other": "Iniciando uma thread do Slash", "stopped": "Parou de iniciar uma thread do Slash" }]
   ],
-  "c36f5c306f744586": [["status", "select", { "completed": "Listou threads do T3", "declined": "Recusou-se a listar threads do T3", "failed": "Falha ao listar threads do T3", "inProgress": "Listando threads do T3", "other": "Listando threads do T3", "stopped": "Parou de listar threads do T3" }]],
-  "047c0e16a56cb61a": [["status", "select", { "completed": "Leu uma thread do T3", "declined": "Recusou-se a ler uma thread do T3", "failed": "Falha ao ler uma thread do T3", "inProgress": "Lendo uma thread do T3", "other": "Lendo uma thread do T3", "stopped": "Parou de ler uma thread do T3" }]],
+  "c36f5c306f744586": [["status", "select", { "completed": "Listou threads do Slash", "declined": "Recusou-se a listar threads do Slash", "failed": "Falha ao listar threads do Slash", "inProgress": "Listando threads do Slash", "other": "Listando threads do Slash", "stopped": "Parou de listar threads do Slash" }]],
+  "047c0e16a56cb61a": [["status", "select", { "completed": "Leu uma thread do Slash", "declined": "Recusou-se a ler uma thread do Slash", "failed": "Falha ao ler uma thread do Slash", "inProgress": "Lendo uma thread do Slash", "other": "Lendo uma thread do Slash", "stopped": "Parou de ler uma thread do Slash" }]],
   "842c7237b706df94": [
     [
       "status",
       "select",
-      { "completed": "Enviou para uma thread do T3", "declined": "Recusou-se a enviar para uma thread do T3", "failed": "Falha ao enviar para uma thread do T3", "inProgress": "Enviando para uma thread do T3", "other": "Enviando para uma thread do T3", "stopped": "Parou de enviar para uma thread do T3" }
+      { "completed": "Enviou para uma thread do Slash", "declined": "Recusou-se a enviar para uma thread do Slash", "failed": "Falha ao enviar para uma thread do Slash", "inProgress": "Enviando para uma thread do Slash", "other": "Enviando para uma thread do Slash", "stopped": "Parou de enviar para uma thread do Slash" }
     ]
   ],
   "4f692fdf2c2b4bf4": [
-    ["status", "select", { "completed": "Aguardou uma thread do T3", "declined": "Recusou-se a aguardar uma thread do T3", "failed": "Falha ao aguardar uma thread do T3", "inProgress": "Aguardando uma thread do T3", "other": "Aguardando uma thread do T3", "stopped": "Parou de aguardar uma thread do T3" }]
+    ["status", "select", { "completed": "Aguardou uma thread do Slash", "declined": "Recusou-se a aguardar uma thread do Slash", "failed": "Falha ao aguardar uma thread do Slash", "inProgress": "Aguardando uma thread do Slash", "other": "Aguardando uma thread do Slash", "stopped": "Parou de aguardar uma thread do Slash" }]
   ],
   "f4dc2a76137673b2": [["status", "select", { "completed": "Pediu a parada de um workflow", "declined": "Recusou-se a parar um workflow", "failed": "Falha ao parar um workflow", "inProgress": "Parando um workflow", "other": "Parando um workflow", "stopped": "Desistiu de parar um workflow" }]],
   "9570b80e9d58c1e2": [
@@ -4456,7 +4456,7 @@
     [
       "status",
       "select",
-      { "completed": "Pediu a interrupção de uma thread do T3", "declined": "Recusou-se a interromper uma thread do T3", "failed": "Falha ao interromper uma thread do T3", "inProgress": "Interrompendo uma thread do T3", "other": "Interrompendo uma thread do T3", "stopped": "Parou de interromper uma thread do T3" }
+      { "completed": "Pediu a interrupção de uma thread do Slash", "declined": "Recusou-se a interromper uma thread do Slash", "failed": "Falha ao interromper uma thread do Slash", "inProgress": "Interrompendo uma thread do Slash", "other": "Interrompendo uma thread do Slash", "stopped": "Parou de interromper uma thread do Slash" }
     ]
   ],
   "71f02ff85485981b": [
@@ -4941,12 +4941,12 @@
       "status",
       "select",
       {
-        "completed": "Atualizou os metadados da thread do T3",
-        "declined": "Recusou-se a atualizar os metadados da thread do T3",
-        "failed": "Falha ao atualizar os metadados da thread do T3",
-        "inProgress": "Atualizando os metadados da thread do T3",
-        "other": "Atualizando os metadados da thread do T3",
-        "stopped": "Parou de atualizar os metadados da thread do T3"
+        "completed": "Atualizou os metadados da thread do Slash",
+        "declined": "Recusou-se a atualizar os metadados da thread do Slash",
+        "failed": "Falha ao atualizar os metadados da thread do Slash",
+        "inProgress": "Atualizando os metadados da thread do Slash",
+        "other": "Atualizando os metadados da thread do Slash",
+        "stopped": "Parou de atualizar os metadados da thread do Slash"
       }
     ]
   ],
@@ -5296,15 +5296,15 @@
   "40c8e225eed10ca7": "Atualizar uma tarefa agendada",
   "0e50139ae52e8574": "Excluir uma tarefa agendada",
   "426e688beafeafb5": "Pedir um segredo",
-  "f71a111f42140039": "Criar threads do T3",
-  "1f39b2224fc18f5a": "Iniciar uma thread do T3",
-  "985b7e88d08bf4df": "Listar threads do T3",
-  "2def31c0f4837ef1": "Ler uma thread do T3",
-  "c2863252b00b0e0f": "Enviar para uma thread do T3",
-  "9168fd2f8e0a2562": "Aguardar uma thread do T3",
+  "f71a111f42140039": "Criar threads do Slash",
+  "1f39b2224fc18f5a": "Iniciar uma thread do Slash",
+  "985b7e88d08bf4df": "Listar threads do Slash",
+  "2def31c0f4837ef1": "Ler uma thread do Slash",
+  "c2863252b00b0e0f": "Enviar para uma thread do Slash",
+  "9168fd2f8e0a2562": "Aguardar uma thread do Slash",
   "6c0f36e93d8e8707": "Parar um workflow",
   "ad9eee7524568002": "Atualizar esperas em segundo plano",
-  "86a739b19da32c3b": "Interromper uma thread do T3",
+  "86a739b19da32c3b": "Interromper uma thread do Slash",
   "c2df5bdda884d8bc": "Transferir a thread para um worktree do git",
   "d27ed5407327d529": "Obter o status do worktree da thread",
   "fc504215ae399b8d": "Obter o status do navegador de pré-visualização",
@@ -5351,7 +5351,7 @@
   "b8f026420851a65e": "Pesquisar o conteúdo das threads",
   "5f92fd5ae0997594": "Ler transferências de threads",
   "51dba0dc3fafe4af": "Organizar uma thread",
-  "34cac3e47c4fcccc": "Atualizar os metadados da thread do T3",
+  "34cac3e47c4fcccc": "Atualizar os metadados da thread do Slash",
   "bfe15d7f26aa7012": "Listar os branches do workspace",
   "509b376752a0aaac": "Listar as abas de pré-visualização",
   "289a225a6b746ff3": "Fechar uma aba de pré-visualização",
@@ -6481,7 +6481,7 @@
   "c8c52fccfab3ed12": "Dias inativos",
   "bd1801b4c1402c9f": "Os padrões de conclusão automática diferem",
   "a39859173ceced06": "Agrupa as threads em andamento e em monitoramento em uma seção Trabalhando. Elas voltam ao topo da lista quando precisam de você. Enquanto isso estiver ativado, as threads ativas são ordenadas por tempo e não podem ser movidas.",
-  "a0e171f4af666288": "Os relatórios vão para a equipe do T3. Um relatório que você pede é mostrado primeiro para você em um cartão, com um resumo dos turnos recentes. Ative \"Incluir a conversa\" nele para adicionar as mensagens dos turnos de que o relatório trata.",
+  "a0e171f4af666288": "Os relatórios vão para a equipe do Slash. Um relatório que você pede é mostrado primeiro para você em um cartão, com um resumo dos turnos recentes. Ative \"Incluir a conversa\" nele para adicionar as mensagens dos turnos de que o relatório trata.",
   "dd96626316161779": ["Baixar ", ["model"], "?"],
   "99efdf5c165f63db": [["environment"], " vai baixar ", ["size"], " e usá-lo como modelo de transcrição."],
   "75aebd806f505fd2": "Não foi possível baixar o modelo",
@@ -6592,7 +6592,7 @@
   "df5fdc7a4d8c2be3": ["em ", { "i": 1, "v": "v" }],
   "cd33167e7c49cac0": "Esta ação precisa de uma thread salva.",
   "bd011a70a5d3a000": "Não foi possível fazer pull",
-  "3b81b472d81211ab": "Enviar este relatório para a equipe do T3?",
+  "3b81b472d81211ab": "Enviar este relatório para a equipe do Slash?",
   "bddfc683c21e1362": "Isto é tudo o que sai da sua máquina. Nada é enviado até você tocar em Enviar.",
   "bf19826f81484328": "Incluir a conversa",
   "ddb7e6f8ce99e657": "Somente quem pode executar agentes nesta máquina pode enviar ou recusar o relatório.",
@@ -7490,13 +7490,13 @@
   "3b2d9ef9d4799c03": "Abrir conversas",
   "a4b4399b75cd2179": "Mostra sua última mensagem no topo com a resposta abaixo, em vez de pular para o fim.",
   "b7a6a8d6c37949f6": ["Mover ", ["name"], " para outra máquina"],
-  "69e716fec8e8edfc": [["count", "plural", { "one": ["Escreveu ", ["count"], " relatório de feedback do T3"], "other": ["Escreveu ", ["count"], " relatórios de feedback do T3"] }]],
-  "7a104f56045fd5b5": [["count", "plural", { "one": ["Tentou escrever ", ["count"], " relatório de feedback do T3"], "other": ["Tentou escrever ", ["count"], " relatórios de feedback do T3"] }]],
-  "3244f27c628d43eb": [["status", "select", { "completed": "Escreveu feedback do T3", "declined": "Recusou-se a escrever feedback do T3", "failed": "Falha ao escrever feedback do T3", "inProgress": "Escrevendo feedback do T3", "other": "Escrevendo feedback do T3", "stopped": "Parou de escrever feedback do T3" }]],
-  "02b9d1f2c85ff979": [["count", "plural", { "one": ["Pesquisou ferramentas do T3 ", ["count"], " vez"], "other": ["Pesquisou ferramentas do T3 ", ["count"], " vezes"] }]],
-  "a036ccd051b84c6b": [["count", "plural", { "one": ["Tentou pesquisar ferramentas do T3 ", ["count"], " vez"], "other": ["Tentou pesquisar ferramentas do T3 ", ["count"], " vezes"] }]],
+  "69e716fec8e8edfc": [["count", "plural", { "one": ["Escreveu ", ["count"], " relatório de feedback do Slash"], "other": ["Escreveu ", ["count"], " relatórios de feedback do Slash"] }]],
+  "7a104f56045fd5b5": [["count", "plural", { "one": ["Tentou escrever ", ["count"], " relatório de feedback do Slash"], "other": ["Tentou escrever ", ["count"], " relatórios de feedback do Slash"] }]],
+  "3244f27c628d43eb": [["status", "select", { "completed": "Escreveu feedback do Slash", "declined": "Recusou-se a escrever feedback do Slash", "failed": "Falha ao escrever feedback do Slash", "inProgress": "Escrevendo feedback do Slash", "other": "Escrevendo feedback do Slash", "stopped": "Parou de escrever feedback do Slash" }]],
+  "02b9d1f2c85ff979": [["count", "plural", { "one": ["Pesquisou ferramentas do Slash ", ["count"], " vez"], "other": ["Pesquisou ferramentas do Slash ", ["count"], " vezes"] }]],
+  "a036ccd051b84c6b": [["count", "plural", { "one": ["Tentou pesquisar ferramentas do Slash ", ["count"], " vez"], "other": ["Tentou pesquisar ferramentas do Slash ", ["count"], " vezes"] }]],
   "715896491e566863": [
-    ["status", "select", { "completed": "Pesquisou ferramentas do T3", "declined": "Recusou-se a pesquisar ferramentas do T3", "failed": "Falha ao pesquisar ferramentas do T3", "inProgress": "Pesquisando ferramentas do T3", "other": "Pesquisando ferramentas do T3", "stopped": "Parou de pesquisar ferramentas do T3" }]
+    ["status", "select", { "completed": "Pesquisou ferramentas do Slash", "declined": "Recusou-se a pesquisar ferramentas do Slash", "failed": "Falha ao pesquisar ferramentas do Slash", "inProgress": "Pesquisando ferramentas do Slash", "other": "Pesquisando ferramentas do Slash", "stopped": "Parou de pesquisar ferramentas do Slash" }]
   ],
   "90bd450819b43397": "Peça a um agente no Slash para criar um widget",
   "16c8e9fab922a117": "Este widget foi excluído",

@@ -1,4 +1,4 @@
-import { thrownErrorMessage } from "@t3tools/client-runtime/errors";
+import { thrownErrorMessage } from "@slashtools/client-runtime/errors";
 import { msg, T, useMessages } from "gt-react";
 import { useState } from "react";
 
@@ -15,9 +15,9 @@ import { SettingsRow } from "./settingsLayout";
 import { useSearchableSetting } from "./settingsSearch";
 
 const FAILURE_TITLES = {
-  install: msg("Could not install t3"),
-  uninstall: msg("Could not remove t3"),
-  addToPath: msg("Could not add t3 to PATH"),
+  install: msg("Could not install slash"),
+  uninstall: msg("Could not remove slash"),
+  addToPath: msg("Could not add slash to PATH"),
 } as const;
 
 /** The desktop `slash` command's state, and its actions with a toast on failure. */
@@ -63,7 +63,7 @@ export function CliCommandSettingsRow() {
   const installed = state.installedPath !== null;
   const description = state.shadowedBy
     ? resolve(
-        msg`Another t3 at ${{ path: state.shadowedBy }} runs first in a new terminal. Remove it to use Slash's.`,
+        msg`Another slash at ${{ path: state.shadowedBy }} runs first in a new terminal. Remove it to use Slash's.`,
       )
     : state.wslDistro !== undefined
       ? !installed

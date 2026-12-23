@@ -5,7 +5,7 @@ import {
   ProjectId,
   ProviderInstanceId,
   type ServerConfig,
-} from "@t3tools/contracts";
+} from "@slashtools/contracts";
 
 import { scheduledTaskDefaultModel } from "./scheduledTaskModel.ts";
 

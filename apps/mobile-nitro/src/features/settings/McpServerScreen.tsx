@@ -7,7 +7,7 @@ import {
   VARIABLE_REFERENCE_HINT,
   type McpServerDraft,
   type McpVariableDraft,
-} from "@t3tools/client-runtime/mcp-server-form";
+} from "@slashtools/client-runtime/mcp-server-form";
 import { msg } from "gt-i18n";
 import { useNavigation, useRoute } from "nitro-ui-navigation";
 import type { StackNavigationProp } from "nitro-ui-navigation";
@@ -375,7 +375,7 @@ function VariableForm(props: { readonly editor: Editor; readonly variable: McpVa
             label={m(msg("Name"))}
             defaultValue={variable.name}
             verbatim
-            // oxlint-disable-next-line t3code/no-untranslated-copy -- example names, which stay English
+            // oxlint-disable-next-line slashcode/no-untranslated-copy -- example names, which stay English
             placeholder={http ? "Authorization" : "API_KEY"}
             onChange={(name) => change({ name })}
           />

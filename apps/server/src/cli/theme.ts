@@ -8,10 +8,10 @@ import {
   EnvironmentThemeFile,
   EnvironmentThemeId,
   environmentThemeFileHasColors,
-} from "@t3tools/contracts";
-import { fromJsonStringPretty, fromLenientJson } from "@t3tools/shared/schemaJson";
-import { themeCssLoadsRemoteFiles } from "@t3tools/shared/themeCss";
-import { BUILT_IN_THEME_IDS, UNPUBLISHABLE_THEME_IDS } from "@t3tools/shared/themePalettes";
+} from "@slashtools/contracts";
+import { fromJsonStringPretty, fromLenientJson } from "@slashtools/shared/schemaJson";
+import { themeCssLoadsRemoteFiles } from "@slashtools/shared/themeCss";
+import { BUILT_IN_THEME_IDS, UNPUBLISHABLE_THEME_IDS } from "@slashtools/shared/themePalettes";
 import * as Config from "effect/Config";
 import * as Console from "effect/Console";
 import * as DateTime from "effect/DateTime";
@@ -23,9 +23,9 @@ import * as Schema from "effect/Schema";
 import { Argument, Command, Flag } from "effect/cli";
 import { lock } from "proper-lockfile";
 
-import { writeFileStringAtomically } from "@t3tools/shared/atomicWrite";
-import { resolveSymlinkTarget } from "@t3tools/shared/symlink";
-import * as HostProcess from "@t3tools/shared/HostProcess";
+import { writeFileStringAtomically } from "@slashtools/shared/atomicWrite";
+import { resolveSymlinkTarget } from "@slashtools/shared/symlink";
+import * as HostProcess from "@slashtools/shared/HostProcess";
 import * as ServerConfig from "../config.ts";
 import {
   acquireThemePublishLock,
@@ -189,7 +189,7 @@ export class ThemeTargetMissingError extends Schema.TaggedError<ThemeTargetMissi
   }
 }
 
-const envT3Home = Config.String("T3CODE_HOME").pipe(Config.option);
+const envSlashHome = Config.String("SLASHCODE_HOME").pipe(Config.option);
 const DEV_STATE_PLACEHOLDER_URL = new URL("http://localhost");
 
 const hasLiveServer = (statePath: string) =>
@@ -199,7 +199,7 @@ const hasLiveServer = (statePath: string) =>
   );
 
 export const resolveSettingsPaths = Effect.fn(function* (explicitBaseDir: Option.Option<string>) {
-  const envHome = Option.filter(yield* envT3Home, (value) => value.trim().length > 0);
+  const envHome = Option.filter(yield* envSlashHome, (value) => value.trim().length > 0);
   const configuredBaseDir = Option.orElse(explicitBaseDir, () => envHome);
   const baseDir = yield* resolveBaseDir(Option.getOrUndefined(configuredBaseDir));
   const userdataPaths = yield* ServerConfig.deriveServerPaths(baseDir, undefined, {

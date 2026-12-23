@@ -1,6 +1,6 @@
 {
   "955738d15f0fe4dc": "Slash 启动失败",
-  "6f0c8bdc67e2f2c9": "此 T3 主目录不可用",
+  "6f0c8bdc67e2f2c9": "此 Slash 主目录不可用",
   "a296e790f9a214aa": ["切换到 ", ["requestedApp"], "？"],
   "0ce4afa127b42905": ["切换将关闭 ", ["runningApp"], "。本地终端中的命令将停止，正在运行的智能体可能会被中断。"],
   "ca6445ddae9080f7": ["切换到 ", ["requestedApp"]],
@@ -30,29 +30,29 @@
   "10fc55c2db990ad7": "本次启动 Slash 将使用 Windows 后端，并在下次启动应用时重试 WSL。",
   "1d2cdba7f33a334f": "WSL 后端无法启动",
   "f11b32ac7732bbda": "正在回退到 Windows 后端，以便打开 Slash。修复 WSL 发行版后，请在“设置 > 共享与访问”中重新启用 WSL 后端。",
-  "e1029ac9f5c38d54": "另一个 Slash 服务器（例如后台服务）正在使用此数据目录，或此目录已配置旧版后台服务。请停止该服务器，或尝试 `slash update`。如果旧版启动器无法更新，请运行 `slash service uninstall`，并可使用当前 CLI 运行 `slash service install` 重新安装。如果 `slash` 缺失或过旧，请使用 `npx t3@latest`，并在每条命令中通过 `--base-dir` 指定该服务的 T3 主目录。然后重新打开 Slash。你也可以设置单独的 T3CODE_HOME，并与正在运行的服务器配对。",
-  "e3d9eae64fef946e": [
-    "另一个 Slash 服务器（例如后台服务）正在使用此数据目录，或此目录已配置旧版后台服务。请停止该服务器，或尝试 `slash update`。如果旧版启动器无法更新，请运行 `slash service uninstall`，并可使用当前 CLI 运行 `slash service install` 重新安装。如果 `slash` 缺失或过旧，请使用 `npx t3@latest`，并在每条命令中传入 `",
+  "f685234d1d61d618": "另一个 Slash 服务器（例如后台服务）正在使用此数据目录，或此目录已配置旧版后台服务。请停止该服务器，或尝试 `slash update`。如果旧版启动器无法更新，请运行 `slash service uninstall`，并可使用当前 CLI 运行 `slash service install` 重新安装。如果 `slash` 缺失或过旧，请使用 `npx slash@latest`，并在每条命令中通过 `--base-dir` 指定该服务的 Slash 主目录。然后重新打开 Slash。你也可以设置单独的 SLASHCODE_HOME，并与正在运行的服务器配对。",
+  "9f28ae8fc3eacbf5": [
+    "另一个 Slash 服务器（例如后台服务）正在使用此数据目录，或此目录已配置旧版后台服务。请停止该服务器，或尝试 `slash update`。如果旧版启动器无法更新，请运行 `slash service uninstall`，并可使用当前 CLI 运行 `slash service install` 重新安装。如果 `slash` 缺失或过旧，请使用 `npx slash@latest`，并在每条命令中传入 `",
     ["flag"],
-    "`。然后重新打开 Slash。你也可以设置单独的 T3CODE_HOME，并与正在运行的服务器配对。"
+    "`。然后重新打开 Slash。你也可以设置单独的 SLASHCODE_HOME，并与正在运行的服务器配对。"
   ],
-  "681d1f0f49e64d34": ["Slash 后台服务正在使用此 T3 主目录（PID ", ["pid"], "，端口 ", ["port"], "，版本 ", ["version"], "）。请使用 `", ["command"], "` 停止它，然后重新打开 Slash。你也可以设置单独的 T3CODE_HOME 并与正在运行的服务器配对。"],
-  "b141d752d9f71502": ["Slash 后台服务正在使用此 T3 主目录（PID ", ["pid"], "，端口 ", ["port"], "）。请使用 `", ["command"], "` 停止它，然后重新打开 Slash。你也可以设置单独的 T3CODE_HOME 并与正在运行的服务器配对。"],
-  "04813f1d14730858": [
-    "另一个 Slash 服务器（例如 `slash serve`，或通过 SSH 启动的服务器）正在使用此 T3 主目录（PID ",
+  "92d0b0d992e748da": ["Slash 后台服务正在使用此 Slash 主目录（PID ", ["pid"], "，端口 ", ["port"], "，版本 ", ["version"], "）。请使用 `", ["command"], "` 停止它，然后重新打开 Slash。你也可以设置单独的 SLASHCODE_HOME 并与正在运行的服务器配对。"],
+  "3580a870bf3ad936": ["Slash 后台服务正在使用此 Slash 主目录（PID ", ["pid"], "，端口 ", ["port"], "）。请使用 `", ["command"], "` 停止它，然后重新打开 Slash。你也可以设置单独的 SLASHCODE_HOME 并与正在运行的服务器配对。"],
+  "819689c05df0f74d": [
+    "另一个 Slash 服务器（例如 `slash serve`，或通过 SSH 启动的服务器）正在使用此 Slash 主目录（PID ",
     ["pid"],
     "，端口 ",
     ["port"],
     "，版本 ",
     ["version"],
-    "）。如果是另一台机器上的 Slash 应用通过 SSH 启动了它，该应用会重新启动它：请在那里移除或断开该 SSH 环境，或退出该应用。然后停止该服务器，并重新打开 Slash。你也可以设置单独的 T3CODE_HOME 并与正在运行的服务器配对。"
+    "）。如果是另一台机器上的 Slash 应用通过 SSH 启动了它，该应用会重新启动它：请在那里移除或断开该 SSH 环境，或退出该应用。然后停止该服务器，并重新打开 Slash。你也可以设置单独的 SLASHCODE_HOME 并与正在运行的服务器配对。"
   ],
-  "e65a6940cc4da5bf": [
-    "另一个 Slash 服务器（例如 `slash serve`，或通过 SSH 启动的服务器）正在使用此 T3 主目录（PID ",
+  "fb9f4b69e4cc2619": [
+    "另一个 Slash 服务器（例如 `slash serve`，或通过 SSH 启动的服务器）正在使用此 Slash 主目录（PID ",
     ["pid"],
     "，端口 ",
     ["port"],
-    "）。如果是另一台机器上的 Slash 应用通过 SSH 启动了它，该应用会重新启动它：请在那里移除或断开该 SSH 环境，或退出该应用。然后停止该服务器，并重新打开 Slash。你也可以设置单独的 T3CODE_HOME 并与正在运行的服务器配对。"
+    "）。如果是另一台机器上的 Slash 应用通过 SSH 启动了它，该应用会重新启动它：请在那里移除或断开该 SSH 环境，或退出该应用。然后停止该服务器，并重新打开 Slash。你也可以设置单独的 SLASHCODE_HOME 并与正在运行的服务器配对。"
   ],
   "8d0e24a49eef1cd1": "请检查开发服务器，然后重试。",
   "84da4a267b180590": "将 Web 应用构建到此文件夹。出现 index.html 后窗口会重新加载。",
@@ -173,7 +173,7 @@
   "d0e24bc088b596e9": "浏览…",
   "823f1de841139edb": "请仅使用你信任的代码。",
   "bcc8af7701664bbc": "此前端及其后续修改可以访问已连接的环境，并以你的权限执行命令。",
-  "48401140c977ce04": "使用风险由你自行承担。T3 Tools 的责任有限。",
+  "48401140c977ce04": "使用风险由你自行承担。Slash 的责任有限。",
   "5b9857a9cd0e7a6f": "服务条款",
   "da5fddb339325f89": "自定义前端指南",
   "cb27bf7770f47446": "信任并使用",

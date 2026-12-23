@@ -64,18 +64,18 @@ function SubscriptionUsage(
     percentLeft: "{remaining}% left",
     windowPercentLeft: "{window} · {remaining}% left",
     notApplicable: "N/A",
-    openApp: "Open T3",
+    openApp: "Open Slash",
     noLimits: "No subscription limits available.",
     asOf: "As of {time}",
-    tapToConnect: "Tap to connect in T3",
+    tapToConnect: "Tap to connect in Slash",
     providerAccessibility: "{provider}. {detail}.",
     windowAccessibility: "{provider}, {window}, {remaining} percent remaining. {reset}. {detail}.",
     moreInApp: {} as Record<string, string>,
   };
   const providers = props.providers ?? [
-    // oxlint-disable-next-line t3code/no-untranslated-copy -- widget fallback until the app publishes translated text
+    // oxlint-disable-next-line slashcode/no-untranslated-copy -- widget fallback until the app publishes translated text
     { name: "Codex", detail: "Open Slash to connect", windows: [], expiresAt: 0 },
-    // oxlint-disable-next-line t3code/no-untranslated-copy -- widget fallback until the app publishes translated text
+    // oxlint-disable-next-line slashcode/no-untranslated-copy -- widget fallback until the app publishes translated text
     { name: "Claude", detail: "Open Slash to connect", windows: [], expiresAt: 0 },
   ];
   const columns = providers.map((provider) => {
@@ -262,8 +262,8 @@ function SubscriptionUsage(
           <Text
             modifiers={[font({ textStyle: "caption2" }), foregroundStyle(secondary), lineLimit(1)]}
           >
-            {/* oxlint-disable-next-line t3code/no-untranslated-copy -- widget fallback until the app publishes translated text */}
-            {text.moreInApp[String(hiddenCount)] ?? `${hiddenCount} more in T3`}
+            {/* oxlint-disable-next-line slashcode/no-untranslated-copy -- widget fallback until the app publishes translated text */}
+            {text.moreInApp[String(hiddenCount)] ?? `${hiddenCount} more in Slash`}
           </Text>
         ) : null}
       </VStack>

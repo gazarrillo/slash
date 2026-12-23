@@ -1,6 +1,6 @@
 import * as NodeServices from "@effect/platform-node/NodeServices";
 import { expect, it } from "@effect/vitest";
-import * as HostProcess from "@t3tools/shared/HostProcess";
+import * as HostProcess from "@slashtools/shared/HostProcess";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
 import * as Path from "effect/Path";
@@ -26,7 +26,7 @@ it.layer(NodeServices.layer)("root CLI commands", (it) => {
       Effect.provideService(HostProcess.Environment, { PATH: input.path ?? "", ...input.env }),
     );
 
-  const pathWithT3 = Effect.gen(function* () {
+  const pathWithSlash = Effect.gen(function* () {
     const fs = yield* FileSystem.FileSystem;
     const path = yield* Path.Path;
     const bin = yield* fs.makeTempDirectoryScoped();
@@ -47,7 +47,7 @@ it.layer(NodeServices.layer)("root CLI commands", (it) => {
         yield* rootCommand({
           node: "/home/theo/.local/node/bin/node",
           entry: "/home/theo/.local/lib/node_modules/slash-code/dist/bin.mjs",
-          path: yield* pathWithT3,
+          path: yield* pathWithSlash,
         }),
       ).toBe('sudo env "PATH=$PATH" slash browser setup');
     }),
@@ -62,15 +62,15 @@ it.layer(NodeServices.layer)("root CLI commands", (it) => {
       yield* fs.makeDirectory(path.dirname(shim), { recursive: true });
       yield* fs.writeFileString(shim, "#!/bin/sh\n", { mode: 0o755 });
       const desktop = {
-        node: "/tmp/.mount_T3abc/slash-code",
-        entry: "/tmp/.mount_T3abc/resources/app.asar/apps/server/dist/bin.mjs",
-        env: { T3CODE_CLI_PATH: shim },
+        node: "/tmp/.mount_Slashabc/slashcode",
+        entry: "/tmp/.mount_Slashabc/resources/app.asar/apps/server/dist/bin.mjs",
+        env: { SLASHCODE_CLI_PATH: shim },
       };
 
       expect(yield* rootCommand(desktop)).toBe(`sudo '${shim}' browser setup`);
 
       // An unrelated `slash` on PATH, such as an older npm global, is another install's CLI.
-      expect(yield* rootCommand({ ...desktop, path: yield* pathWithT3 })).toBe(
+      expect(yield* rootCommand({ ...desktop, path: yield* pathWithSlash })).toBe(
         `sudo '${shim}' browser setup`,
       );
 
@@ -83,21 +83,21 @@ it.layer(NodeServices.layer)("root CLI commands", (it) => {
 
       expect(
         yield* rootCommand({
-          node: "/opt/t3/slash",
-          entry: "/opt/t3/slash",
+          node: "/opt/slash/slash",
+          entry: "/opt/slash/slash",
           executable: true,
         }),
-      ).toBe("sudo /opt/t3/slash browser setup");
+      ).toBe("sudo /opt/slash/slash browser setup");
 
       // A standalone executable started directly (systemd, no launcher) is still this install.
       expect(
         yield* rootCommand({
-          node: "/opt/t3/slash",
-          entry: "/opt/t3/slash",
+          node: "/opt/slash/slash",
+          entry: "/opt/slash/slash",
           executable: true,
-          path: yield* pathWithT3,
+          path: yield* pathWithSlash,
         }),
-      ).toBe("sudo /opt/t3/slash browser setup");
+      ).toBe("sudo /opt/slash/slash browser setup");
 
       // The POSIX install script execs the versioned runtime instead of symlinking it.
       const runtime = path.join(home, "data/runtime/versions/1.0.0/slash");
@@ -131,7 +131,7 @@ it.layer(NodeServices.layer)("root CLI commands", (it) => {
 
       // A global npm launcher runs the downloaded executable; PATH's `slash` is that launcher.
       const prefix = path.join(home, "npm");
-      const npmLauncher = path.join(prefix, "lib/node_modules/slash-code/bin/t3.mjs");
+      const npmLauncher = path.join(prefix, "lib/node_modules/slash-code/bin/slash.mjs");
       yield* fs.makeDirectory(path.dirname(npmLauncher), { recursive: true });
       yield* fs.makeDirectory(path.join(prefix, "bin"));
       yield* fs.writeFileString(npmLauncher, "", { mode: 0o755 });
@@ -146,12 +146,12 @@ it.layer(NodeServices.layer)("root CLI commands", (it) => {
           entry: "/home/theo/.slash/runtime/versions/1.0.0/slash",
           executable: true,
           path: path.join(prefix, "bin"),
-          env: { T3CODE_NPM_LAUNCHER_PATH: npmLauncher },
+          env: { SLASHCODE_NPM_LAUNCHER_PATH: npmLauncher },
         }),
       ).toBe('sudo env "PATH=$PATH" slash browser setup');
 
       expect(
-        yield* rootCommand({ ...desktop, env: { T3CODE_CLI_PATH: path.join(home, "gone") } }),
+        yield* rootCommand({ ...desktop, env: { SLASHCODE_CLI_PATH: path.join(home, "gone") } }),
       ).toBe('sudo env "PATH=$PATH" slash browser setup');
     }),
   );
@@ -168,25 +168,25 @@ it.layer(NodeServices.layer)("manual server installation ownership", (it) => {
       yield* fs.writeFileString(executable, "");
       for (const [relative, kind] of [
         ["npm/_npx/hash/node_modules/slash-code/dist/bin.mjs", "npx"],
-        ["npm/_npx/hash/node_modules/slash-code/bin/t3.mjs", "npx"],
+        ["npm/_npx/hash/node_modules/slash-code/bin/slash.mjs", "npx"],
         ["pnpm/dlx/hash/node_modules/slash-code/dist/bin.mjs", "pnpm-dlx"],
-        [".bun/install/cache/t3/dist/bin.mjs", "bunx"],
+        [".bun/install/cache/slash/dist/bin.mjs", "bunx"],
       ] as const) {
         const entry = path.join(root, relative);
         yield* fs.makeDirectory(path.dirname(entry), { recursive: true });
         yield* fs.writeFileString(entry, "");
         yield* fs.writeFileString(
           path.join(path.dirname(entry), "../package.json"),
-          `{"name":"slash","version":"${packageJson.version}","bin":{"slash":"./bin/t3.mjs"}}`,
+          `{"name":"slash","version":"${packageJson.version}","bin":{"slash":"./bin/slash.mjs"}}`,
         );
-        const launchedBy = entry.endsWith("t3.mjs");
+        const launchedBy = entry.endsWith("slash.mjs");
         const installation = yield* resolveServerInstallation.pipe(
           Effect.provideService(HostProcess.Arguments, [launchedBy ? executable : "node", entry]),
           Effect.provideService(HostProcess.ExecutablePath, executable),
           Effect.provideService(HostProcess.IsExecutable, launchedBy),
           Effect.provideService(
             HostProcess.Environment,
-            launchedBy ? { T3CODE_NPM_LAUNCHER_PATH: entry } : {},
+            launchedBy ? { SLASHCODE_NPM_LAUNCHER_PATH: entry } : {},
           ),
         );
         expect(installation).toEqual({ kind });
@@ -231,9 +231,9 @@ it.layer(NodeServices.layer)("manual server installation ownership", (it) => {
       const path = yield* Path.Path;
       const root = yield* fs.realPath(yield* fs.makeTempDirectoryScoped());
       // The install script's launcher names ~/.slash, which here links to a home elsewhere.
-      const executable = path.join(root, "data/t3/runtime/versions/1.0.0/slash");
+      const executable = path.join(root, "data/slash/runtime/versions/1.0.0/slash");
       const launcher = path.join(root, "bin/slash");
-      const copy = path.join(root, "bin/t3-copy");
+      const copy = path.join(root, "bin/slash-copy");
       yield* fs.makeDirectory(path.dirname(executable), { recursive: true });
       yield* fs.makeDirectory(path.dirname(launcher), { recursive: true });
       yield* fs.writeFileString(executable, "", { mode: 0o755 });
@@ -256,8 +256,8 @@ it.layer(NodeServices.layer)("manual server installation ownership", (it) => {
         );
       const baseDir = path.join(root, ".slash");
 
-      expect(yield* resolve("slash")).toEqual({ kind: "t3-launcher", launcher, baseDir });
-      expect(yield* resolve(launcher)).toEqual({ kind: "t3-launcher", launcher, baseDir });
+      expect(yield* resolve("slash")).toEqual({ kind: "slash-launcher", launcher, baseDir });
+      expect(yield* resolve(launcher)).toEqual({ kind: "slash-launcher", launcher, baseDir });
       expect(yield* resolve(executable)).toBeNull();
       expect(yield* resolve(copy)).toBeNull();
 
@@ -269,7 +269,7 @@ it.layer(NodeServices.layer)("manual server installation ownership", (it) => {
         { mode: 0o755 },
       );
       expect(yield* resolve(executable, path.join(root, "bin"))).toEqual({
-        kind: "t3-launcher",
+        kind: "slash-launcher",
         launcher,
         baseDir,
       });
@@ -282,7 +282,7 @@ it.layer(NodeServices.layer)("manual server installation ownership", (it) => {
       const path = yield* Path.Path;
       const root = yield* fs.realPath(yield* fs.makeTempDirectoryScoped());
       const baseDir = path.join(root, ".slash");
-      const executable = path.join(root, "data/t3/runtime/versions/1.0.0/slash");
+      const executable = path.join(root, "data/slash/runtime/versions/1.0.0/slash");
       const launcher = path.join(root, "real/bin/slash");
       yield* fs.makeDirectory(path.dirname(executable), { recursive: true });
       yield* fs.makeDirectory(path.dirname(launcher), { recursive: true });
@@ -307,7 +307,7 @@ it.layer(NodeServices.layer)("manual server installation ownership", (it) => {
           Effect.provideService(HostProcess.Platform, "linux"),
         );
 
-      expect(yield* resolve("slash")).toEqual({ kind: "t3-launcher", launcher, baseDir });
+      expect(yield* resolve("slash")).toEqual({ kind: "slash-launcher", launcher, baseDir });
       expect(yield* resolve(path.join(root, "loop/a"))).toBeNull();
     }),
   );

@@ -1,11 +1,11 @@
-import { isProviderCheckPending } from "@t3tools/client-runtime/state/provider-instance-display";
+import { isProviderCheckPending } from "@slashtools/client-runtime/state/provider-instance-display";
 import {
   AuthProvidersManageScope,
   type EnvironmentId,
   isManagedDriverAllowed,
   type ProviderInstanceId,
   type ServerProvider,
-} from "@t3tools/contracts";
+} from "@slashtools/contracts";
 import { useAtomValue } from "@effect/atom-react";
 import { useNavigate } from "@tanstack/react-router";
 import { mSource, msg, T, useGT, useMessages } from "gt-react";

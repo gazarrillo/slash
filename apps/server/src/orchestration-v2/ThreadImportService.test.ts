@@ -8,8 +8,8 @@ import {
   ProviderInstanceId,
   ThreadId,
   threadMoveMessageId,
-} from "@t3tools/contracts";
-import type * as ProviderAdapter from "@t3tools/provider-core/server/ProviderAdapter";
+} from "@slashtools/contracts";
+import type * as ProviderAdapter from "@slashtools/provider-core/server/ProviderAdapter";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
 import * as Ref from "effect/Ref";

@@ -1,6 +1,6 @@
-import { thrownErrorMessage } from "@t3tools/client-runtime/errors";
-import type { DesktopBridge, DesktopUpdateChannel, DesktopUpdateState } from "@t3tools/contracts";
-import { acceptsTrackSwitchRelease } from "@t3tools/shared/cliRelease";
+import { thrownErrorMessage } from "@slashtools/client-runtime/errors";
+import type { DesktopBridge, DesktopUpdateChannel, DesktopUpdateState } from "@slashtools/contracts";
+import { acceptsTrackSwitchRelease } from "@slashtools/shared/cliRelease";
 import { mSource, getMessages, msg } from "gt-react";
 
 import type { MessageResolver } from "../../i18n/messages";

@@ -5,11 +5,11 @@ import {
   RelayHostRequestStatus,
   RelayProtectedError,
   type RelayHostRequestReported,
-} from "@t3tools/contracts/relay";
-import { hostKeyThumbprint, maskHostRequestAddress } from "@t3tools/shared/hostRequest";
-import { normalizeRelayIssuer, RELAY_HOST_REQUEST_TYP } from "@t3tools/shared/relayJwt";
-import { withRelayClientTracing } from "@t3tools/shared/relayTracing";
-import * as HostProcess from "@t3tools/shared/HostProcess";
+} from "@slashtools/contracts/relay";
+import { hostKeyThumbprint, maskHostRequestAddress } from "@slashtools/shared/hostRequest";
+import { normalizeRelayIssuer, RELAY_HOST_REQUEST_TYP } from "@slashtools/shared/relayJwt";
+import { withRelayClientTracing } from "@slashtools/shared/relayTracing";
+import * as HostProcess from "@slashtools/shared/HostProcess";
 import * as Cause from "effect/Cause";
 import * as Clock from "effect/Clock";
 import * as SecureRandom from "effect/crypto/SecureRandom";
@@ -29,7 +29,7 @@ import { acquireServiceSelectionLock } from "./serviceSelectionLock.ts";
 /**
  * `slash connect --for`: the CLI files a request and exits. The background server polls it with
  * proofs signed by the environment key and, once a signed-in device approves, links through the
- * normal link flow exactly once. See docs/internals/06_t3-connect.md.
+ * normal link flow exactly once. See docs/internals/06_slash-connect.md.
  */
 
 const RETRY_HINT = "Run `slash connect --for <email>` to ask again.";
@@ -213,7 +213,7 @@ const signHostProof = Effect.fn("cloud.host_enrollment.sign_proof")(function* (
     .sign({
       typ: RELAY_HOST_REQUEST_TYP,
       payload: {
-        iss: `t3-env:${environmentId}`,
+        iss: `slash-env:${environmentId}`,
         aud: normalizeRelayIssuer(relayUrl),
         sub: environmentId,
         jti: yield* random.uuidV4(),

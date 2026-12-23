@@ -1,12 +1,12 @@
-import * as ClientState from "@t3tools/client-runtime/state/client-state";
-import { Connection } from "@t3tools/client-runtime/connection";
-import { layerRemoteHttpClient } from "@t3tools/client-runtime/rpc";
-import { PullRequestDiffLoader } from "@t3tools/client-runtime/state/pull-requests";
-import { ShellSnapshotLoader } from "@t3tools/client-runtime/state/shell";
+import * as ClientState from "@slashtools/client-runtime/state/client-state";
+import { Connection } from "@slashtools/client-runtime/connection";
+import { layerRemoteHttpClient } from "@slashtools/client-runtime/rpc";
+import { PullRequestDiffLoader } from "@slashtools/client-runtime/state/pull-requests";
+import { ShellSnapshotLoader } from "@slashtools/client-runtime/state/shell";
 import {
   BoundedThreadSnapshotLoader,
   ThreadHistoryController,
-} from "@t3tools/client-runtime/state/threads";
+} from "@slashtools/client-runtime/state/threads";
 import * as Layer from "effect/Layer";
 import { Atom } from "effect/reactivity";
 import { Platform } from "nitro-ui-core";
@@ -14,7 +14,7 @@ import { Platform } from "nitro-ui-core";
 import { RELAY_URL } from "../cloud/config.ts";
 import * as Crypto from "../platform/crypto.ts";
 import { platformFetch } from "../platform/globals.ts";
-import { t3Platform } from "../platform/native.ts";
+import { slashPlatform } from "../platform/native.ts";
 import { markStartupPhase, startupTraceIsActive } from "../platform/startupTrace.ts";
 import * as NitroWebSocket from "../platform/webSocket.ts";
 import * as BackgroundActivity from "./backgroundActivity.ts";
@@ -23,7 +23,7 @@ import * as Relay from "./relay.ts";
 import * as ConnectionStorage from "./storage.ts";
 
 const tracedConnectionRequests = new Map([
-  ["/.well-known/t3/environment", "Environment descriptor"],
+  ["/.well-known/slash/environment", "Environment descriptor"],
   ["/api/auth/session", "Auth session"],
   ["/api/auth/websocket-ticket", "WebSocket ticket"],
   ["/api/auth/websocket-ticket/rpc", "WebSocket ticket"],
@@ -97,11 +97,11 @@ const traceStartupFetch: typeof platformFetch = (input, init) => {
   const method = (init?.method ?? (input instanceof Request ? input.method : "GET")).toUpperCase();
   const pending = (() => {
     if (request === "Environment descriptor" && method === "GET") {
-      const ready = t3Platform().takePrefetchedGetSync(endpoint.href);
+      const ready = slashPlatform().takePrefetchedGetSync(endpoint.href);
       if (ready !== undefined) {
         return Promise.resolve(makePrefetchedResponse(endpoint.href, ready));
       }
-      return t3Platform()
+      return slashPlatform()
         .takePrefetchedGet(endpoint.href)
         .then((prefetched) =>
           prefetched === undefined

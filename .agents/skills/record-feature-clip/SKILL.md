@@ -9,7 +9,7 @@ A clip is one feature in under 12 seconds and 1.5 MB: real app, fictional data,
 the agent cursor gliding to each target and ringing each click.
 
 1. Stage isolated dev state with fictional projects and threads, as in
-   [test-t3-app](../test-t3-app/SKILL.md). Never record `~/.slash/userdata`, real
+   [test-slash-app](../test-slash-app/SKILL.md). Never record `~/.slash/userdata`, real
    repositories, names, tokens, or anything from the user's own account.
 2. Open a background tab with `preview_open` (`open: false`,
    `reuseExistingTab: false`) and pass its `tabId` on every call. Size it with

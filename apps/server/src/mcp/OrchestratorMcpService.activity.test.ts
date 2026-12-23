@@ -18,11 +18,11 @@ import {
   ThreadId,
   type ThreadPullRequestLink,
   TurnItemId,
-} from "@t3tools/contracts";
+} from "@slashtools/contracts";
 import {
   expandAssistantCitationsForProvider,
   serializeAssistantCitation,
-} from "@t3tools/shared/assistantCitations";
+} from "@slashtools/shared/assistantCitations";
 import * as DateTime from "effect/DateTime";
 import * as Effect from "effect/Effect";
 import * as Fiber from "effect/Fiber";
@@ -73,7 +73,7 @@ const emptyDispatchResult: Orchestrator.OrchestratorV2DispatchResult = {
 };
 
 const layerBase = McpToolkitSupport.makeMcpTestBaseLayer({
-  prefix: "t3-mcp-activity-test-",
+  prefix: "slash-mcp-activity-test-",
   name: "mcp-activity-test",
   environmentDescriptor,
 });
@@ -784,7 +784,7 @@ it.layer(layerBase)("OrchestratorMcpService activity", (it) => {
         const read = { threadId: parentThreadId, itemId: replyId, maxCharsPerItem: 1_500 };
         const page = (yield* service.readThread(makeScope(), read)).items[0]!;
         expect(page.text).toContain("冬も追加してください。\n\n<assistant_citations>");
-        expect(page.text).not.toContain("t3-citation://");
+        expect(page.text).not.toContain("slash-citation://");
         expect(page.textTruncated).toBe(true);
         const rest = yield* service.readThread(makeScope(), {
           ...read,
@@ -899,7 +899,7 @@ it.layer(layerBase)("OrchestratorMcpService activity", (it) => {
         expect(outside.items.at(-1)?.position).toBe(99);
         expect(outside.earlierPosition).toBe(outside.items[0]?.position);
         expect(outside.hasMore).toBe(false);
-        // The t3 thread CLI pages forward from here, following only hasMore.
+        // The slash thread CLI pages forward from here, following only hasMore.
         expect(fromStart.items[0]?.position).toBe(0);
         expect(fromStart.hasMore).toBe(true);
         expect(fromStart.nextPosition).toBe(fromStart.items.at(-1)?.position);

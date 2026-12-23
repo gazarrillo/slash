@@ -1,15 +1,15 @@
-import { pullRequestReviewerEntries } from "@t3tools/client-runtime/pull-request-reviewers";
+import { pullRequestReviewerEntries } from "@slashtools/client-runtime/pull-request-reviewers";
 import {
   allowedPullRequestMergeMethods,
   type PullRequestActionSubject,
-} from "@t3tools/client-runtime/pull-request-actions";
+} from "@slashtools/client-runtime/pull-request-actions";
 import type {
   PullRequestActivity,
   PullRequestCheck,
   PullRequestDetail,
   PullRequestListEntry,
   PullRequestMergeMethod,
-} from "@t3tools/contracts";
+} from "@slashtools/contracts";
 import { msg, plural, part, select } from "gt-i18n";
 
 import type { MessageResolver } from "../../i18n/messages.ts";

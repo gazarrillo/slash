@@ -10,21 +10,21 @@ import {
   type RunId,
   RuntimeMode,
   ThreadId,
-} from "@t3tools/contracts";
+} from "@slashtools/contracts";
 import {
   mergeSavedDraftAttachments,
   readSavedDrafts,
   UnreadableSavedDraft,
-} from "@t3tools/client-runtime/state/saved-drafts";
+} from "@slashtools/client-runtime/state/saved-drafts";
 import {
   collectComposerContextReferences,
   replaceComposerContextReferences,
-} from "@t3tools/shared/composerContextReferences";
+} from "@slashtools/shared/composerContextReferences";
 import * as Option from "effect/Option";
 import { Atom } from "effect/reactivity";
 import * as Schema from "effect/Schema";
 
-import { t3Platform } from "../platform/native.ts";
+import { slashPlatform } from "../platform/native.ts";
 import { discardAttachmentFiles, SavedDraftAttachment } from "./attachmentCache.ts";
 import { appAtomRegistry } from "./registry.ts";
 import { clearWhenEnvironmentRemoved } from "../connection/environmentOwnedData.ts";
@@ -136,7 +136,7 @@ function mergeNewChatPicks(
 }
 
 function load() {
-  loading ??= t3Platform()
+  loading ??= slashPlatform()
     .readCacheFile(DRAFTS_FILE)
     .catch(() => undefined)
     .then((raw) => {
@@ -217,7 +217,7 @@ function save() {
               ],
         ),
       );
-      return t3Platform().writeCacheFile(
+      return slashPlatform().writeCacheFile(
         DRAFTS_FILE,
         encodeDocument({
           version: 1,

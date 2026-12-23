@@ -9,10 +9,10 @@ import type {
   Todo as OpenCodeTodo,
   ToolPart,
 } from "@opencode-ai/sdk/v2";
-import * as HostProcess from "@t3tools/shared/HostProcess";
-import * as KeyedLock from "@t3tools/shared/KeyedLock";
-import { getModelSelectionStringOptionValue, trimMessageText } from "@t3tools/shared/model";
-import { causeErrorTag } from "@t3tools/shared/observability";
+import * as HostProcess from "@slashtools/shared/HostProcess";
+import * as KeyedLock from "@slashtools/shared/KeyedLock";
+import { getModelSelectionStringOptionValue, trimMessageText } from "@slashtools/shared/model";
+import { causeErrorTag } from "@slashtools/shared/observability";
 import {
   type AgentFeedbackMode,
   defaultInstanceIdForDriver,
@@ -40,7 +40,7 @@ import {
   type RuntimeRequestId,
   type ThreadId,
   settingsSecretLiteral,
-} from "@t3tools/contracts";
+} from "@slashtools/contracts";
 import type { OpenCodeSettings } from "../settings.ts";
 import * as Cause from "effect/Cause";
 import * as Digest from "effect/crypto/Digest";
@@ -60,38 +60,38 @@ import * as Semaphore from "effect/Semaphore";
 import * as Scope from "effect/Scope";
 import * as Stream from "effect/Stream";
 
-import { brokenVersionDetail } from "@t3tools/provider-core/server/compatibility";
-import * as ProviderHost from "@t3tools/provider-core/server/ProviderHost";
-import { mcpToolPresentation } from "@t3tools/provider-core/server/mcpToolPresentation";
-import * as McpProviderSessions from "@t3tools/provider-core/server/McpProviderSessions";
-import * as ProviderEventLoggers from "@t3tools/provider-core/server/ProviderEventLoggers";
+import { brokenVersionDetail } from "@slashtools/provider-core/server/compatibility";
+import * as ProviderHost from "@slashtools/provider-core/server/ProviderHost";
+import { mcpToolPresentation } from "@slashtools/provider-core/server/mcpToolPresentation";
+import * as McpProviderSessions from "@slashtools/provider-core/server/McpProviderSessions";
+import * as ProviderEventLoggers from "@slashtools/provider-core/server/ProviderEventLoggers";
 import {
   structuralProtocolMethod,
   summarizeNativeProtocolPayload,
-} from "@t3tools/provider-core/server/nativeProtocolLogging";
-import { mergeProviderInstanceEnvironment } from "@t3tools/provider-core/server/instanceEnvironment";
-import { t3OrchestrationSystemPrompt } from "@t3tools/provider-core/server/orchestrationInstructions";
-import { buildRuntimeInstructions } from "@t3tools/provider-core/server/runtimeInstructions";
+} from "@slashtools/provider-core/server/nativeProtocolLogging";
+import { mergeProviderInstanceEnvironment } from "@slashtools/provider-core/server/instanceEnvironment";
+import { slashOrchestrationSystemPrompt } from "@slashtools/provider-core/server/orchestrationInstructions";
+import { buildRuntimeInstructions } from "@slashtools/provider-core/server/runtimeInstructions";
 import * as OpenCodeRuntime from "./OpenCodeRuntime.ts";
 import { readableProviderErrorMessage } from "./providerErrorMessage.ts";
-import * as IdAllocator from "@t3tools/provider-core/server/IdAllocator";
-import * as ProviderContinuationRequests from "@t3tools/provider-core/server/ProviderContinuationRequests";
+import * as IdAllocator from "@slashtools/provider-core/server/IdAllocator";
+import * as ProviderContinuationRequests from "@slashtools/provider-core/server/ProviderContinuationRequests";
 import {
   makeProviderFailure,
   makeProviderRetryTurnItem,
-} from "@t3tools/provider-core/server/failure";
-import { turnScopedSelectionTransition } from "@t3tools/provider-core/server/selectionTransition";
-import { providerMessageTextWithAttachmentPaths } from "@t3tools/provider-core/server/attachmentPrompt";
-import * as ProviderAdapter from "@t3tools/provider-core/server/ProviderAdapter";
+} from "@slashtools/provider-core/server/failure";
+import { turnScopedSelectionTransition } from "@slashtools/provider-core/server/selectionTransition";
+import { providerMessageTextWithAttachmentPaths } from "@slashtools/provider-core/server/attachmentPrompt";
+import * as ProviderAdapter from "@slashtools/provider-core/server/ProviderAdapter";
 import {
   ProviderAdapterDriverCreateError,
   type ProviderAdapterDriver,
   type ProviderAdapterDriverCreateInput,
-} from "@t3tools/provider-core/server/adapterDriver";
+} from "@slashtools/provider-core/server/adapterDriver";
 import {
   makeSubagentChildThread,
   subagentThreadTitle,
-} from "@t3tools/provider-core/server/subagentProjection";
+} from "@slashtools/provider-core/server/subagentProjection";
 import { openCodeCommandFailed, openCodeToolOutput, openCodeToolTurnItem } from "./toolItems.ts";
 
 export const OPENCODE_PROVIDER = ProviderDriverKind.make("opencode");
@@ -404,7 +404,7 @@ function renderOpenCodeCompactionTail(messages: ReadonlyArray<OpenCodeMessageWit
 
 // Metadata on the compacted copy's tail message naming the session it was copied from; earlier
 // turns' message ids live there, since a fork gives every message a new id.
-const OPENCODE_COMPACTED_FROM = "t3CompactedFrom";
+const OPENCODE_COMPACTED_FROM = "slashCompactedFrom";
 const isCompactionSource = Schema.is(
   Schema.Struct({
     id: Schema.String,
@@ -934,7 +934,7 @@ function permissionRuleEquals(
  * has this permission, and an `ask` is neither forwarded to grandchildren nor an allow config adds.
  */
 const OPENCODE_CHILD_RULES_MARKER = {
-  permission: "t3code/child-rules",
+  permission: "slashcode/child-rules",
   pattern: "*",
   action: "ask",
 } as const;
@@ -1328,16 +1328,16 @@ export const makeOpenCodeAdapter = Effect.fn("makeOpenCodeAdapter")(function* (
         });
 
         const mcpSession = yield* mcpSessions.read(input.threadId);
-        const hasT3Mcp = mcpSession !== undefined && !connection.external;
-        const orchestrationSystemPrompt = t3OrchestrationSystemPrompt(
-          hasT3Mcp,
+        const hasSlashMcp = mcpSession !== undefined && !connection.external;
+        const orchestrationSystemPrompt = slashOrchestrationSystemPrompt(
+          hasSlashMcp,
           mcpSession?.capabilities?.has("device") === true,
           mcpSession?.capabilities?.has("preview") === true,
         );
-        if (hasT3Mcp) {
+        if (hasSlashMcp) {
           yield* OpenCodeRuntime.runOpenCodeSdk("mcp.add", () =>
             client.mcp.add({
-              name: "t3-code",
+              name: "slash-code",
               config: {
                 type: "remote",
                 url: mcpSession.endpoint,
@@ -4055,7 +4055,7 @@ export const makeOpenCodeAdapter = Effect.fn("makeOpenCodeAdapter")(function* (
               harness: "OpenCode",
               model: turn.modelSelection.model,
               reasoningEffort: variant,
-              agentFeedback: hasT3Mcp ? turn.agentFeedback : "off",
+              agentFeedback: hasSlashMcp ? turn.agentFeedback : "off",
               runtimePolicy: turn.runtimePolicy,
             }),
           ]

@@ -1,0 +1,5 @@
+{
+  "platforms": ["apple", "android"],
+  "apple": { "modules": ["SlashPreviewTunnelModule"] },
+  "android": { "modules": ["expo.modules.slashpreviewtunnel.SlashPreviewTunnelModule"] }
+}

@@ -3,7 +3,7 @@ import {
   ProviderInstanceId,
   type RepositoryIdentity,
   type ThreadPullRequestLink,
-} from "@t3tools/contracts";
+} from "@slashtools/contracts";
 import { describe, expect, it } from "vite-plus/test";
 
 import {
@@ -38,14 +38,14 @@ describe("parseNewThreadLink", () => {
   it("reads a repository by GitHub short form or by any known host's URL", () => {
     expect(
       parseNewThreadLink(
-        "?prompt=Rate+me&repo=https://github.com/gazarrillo/slash-code.git&provider=Codex&model=gpt-5",
+        "?prompt=Rate+me&repo=https://github.com/gazarrillo/slash.git&provider=Codex&model=gpt-5",
       ),
     ).toEqual({
       ok: true,
       value: {
         kind: "new",
         prompt: { text: "Rate me", hiddenCharacters: 0 },
-        repository: github("gazarrillo/slash-code"),
+        repository: github("gazarrillo/slash"),
         provider: "codex",
         model: "gpt-5",
       },
@@ -139,11 +139,11 @@ describe("parseNewThreadLink", () => {
   });
 
   it("reads a pull request by GitHub short form or by any known host's URL", () => {
-    const t3code = { repository: github("gazarrillo/slash-code"), number: 42 };
+    const slashcode = { repository: github("gazarrillo/slash"), number: 42 };
     for (const [pr, pullRequest] of [
-      ["gazarrillo/slash-code/42", t3code],
-      ["gazarrillo/slash-code#42", t3code],
-      ["https://github.com/pingdotgg/t3code/pull/42/files", t3code],
+      ["gazarrillo/slash/42", slashcode],
+      ["gazarrillo/slash#42", slashcode],
+      ["https://github.com/pingdotgg/t3code/pull/42/files", slashcode],
       [
         "https://bitbucket.org/atlassian/python-bitbucket/pull-requests/7/overview",
         {
@@ -214,21 +214,21 @@ describe("findPromptLinkProjects", () => {
     const projects = [
       {
         id: "fork",
-        repositoryIdentity: identity("github.com/gazarrillo/slash-code", "github.com/me/slash-code"),
+        repositoryIdentity: identity("github.com/gazarrillo/slash", "github.com/me/slashcode"),
       },
       { id: "none", repositoryIdentity: null },
       {
         id: "archived",
         archivedAt: "2026-12-01T00:00:00.000Z",
-        repositoryIdentity: identity("github.com/gazarrillo/slash-code"),
+        repositoryIdentity: identity("github.com/gazarrillo/slash"),
       },
-      { id: "recent", repositoryIdentity: identity("github.com/PingDotGG/T3Code") },
-      { id: "older", repositoryIdentity: identity("github.com/gazarrillo/slash-code") },
+      { id: "recent", repositoryIdentity: identity("github.com/PingDotGG/SlashCode") },
+      { id: "older", repositoryIdentity: identity("github.com/gazarrillo/slash") },
     ];
     const ids = (path: string) =>
       findPromptLinkProjects(projects, github(path)).map((project) => project.id);
-    expect(ids("gazarrillo/slash-code")).toEqual(["recent", "older"]);
-    expect(ids("me/slash-code")).toEqual(["fork"]);
+    expect(ids("gazarrillo/slash")).toEqual(["recent", "older"]);
+    expect(ids("me/slashcode")).toEqual(["fork"]);
     expect(ids("gitlab/x")).toEqual([]);
 
     expect(
@@ -237,10 +237,10 @@ describe("findPromptLinkProjects", () => {
           {
             id: "archived-only",
             archivedAt: "2026-12-01T00:00:00.000Z",
-            repositoryIdentity: identity("github.com/gazarrillo/slash-code"),
+            repositoryIdentity: identity("github.com/gazarrillo/slash"),
           },
         ],
-        github("gazarrillo/slash-code"),
+        github("gazarrillo/slash"),
       ),
     ).toEqual([]);
   });

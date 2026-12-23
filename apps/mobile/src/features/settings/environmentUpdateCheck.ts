@@ -3,8 +3,8 @@ import {
   MarkedText,
   messageFromError,
   translatableMessage,
-} from "@t3tools/client-runtime/errors";
-import type { EnvironmentId } from "@t3tools/contracts";
+} from "@slashtools/client-runtime/errors";
+import type { EnvironmentId } from "@slashtools/contracts";
 import * as Effect from "effect/Effect";
 import * as Option from "effect/Option";
 import * as Schema from "effect/Schema";

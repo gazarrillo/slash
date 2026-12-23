@@ -1,5 +1,5 @@
-import { SourceControlProviderKind } from "@t3tools/contracts";
-import { ProjectId, type VcsStatusResult } from "@t3tools/contracts";
+import { SourceControlProviderKind } from "@slashtools/contracts";
+import { ProjectId, type VcsStatusResult } from "@slashtools/contracts";
 import { describe, expect, it } from "@effect/vitest";
 
 import {
@@ -46,7 +46,7 @@ describe("resolveDisplayedThreadPr", () => {
   const mergedPr = mergedFeaturePr();
   const linkedPullRequest = {
     projectId: ProjectId.make("project-1"),
-    repository: "gazarrillo/slash-code",
+    repository: "gazarrillo/slash",
     number: 42,
     url: "https://github.com/pingdotgg/t3code/pull/42",
   };
@@ -88,7 +88,7 @@ describe("resolveDisplayedThreadPr", () => {
     const branchPr = { ...mergedPr, state: "open" as const };
     const dismissed = {
       host: "github.com",
-      repository: "gazarrillo/slash-code",
+      repository: "gazarrillo/slash",
       number: branchPr.number,
       url: branchPr.url,
       source: "stack-dismissed" as const,

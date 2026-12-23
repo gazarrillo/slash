@@ -1,7 +1,7 @@
 // oxlint-disable effecttsgo/node-builtin-import, effecttsgo/global-date, effecttsgo/global-timers -- Playwright callbacks run outside the Effect runtime.
 // Screencasts ignore emulated device scale; real 2x keeps captures sharp.
 // --disable-gpu uses cheaper software compositing while preserving SwiftShader WebGL.
-import { graphemePrefix } from "@t3tools/shared/graphemes";
+import { graphemePrefix } from "@slashtools/shared/graphemes";
 import {
   BrowserProfile,
   BrowserProfileId,
@@ -50,13 +50,13 @@ import {
   type PreviewAppearancePreference,
   PREVIEW_TITLE_MAX_LENGTH,
   truncatePreviewTitle,
-} from "@t3tools/contracts";
-import { AgentScope, agentScopeLauncherScript } from "@t3tools/shared/AgentScope";
-import { writeFileStringAtomically } from "@t3tools/shared/atomicWrite";
-import * as HostProcess from "@t3tools/shared/HostProcess";
-import { appLinkUrl } from "@t3tools/shared/appLinks";
-import { normalizePreviewUrl } from "@t3tools/shared/preview";
-import { resolvePreviewViewport } from "@t3tools/shared/previewViewport";
+} from "@slashtools/contracts";
+import { AgentScope, agentScopeLauncherScript } from "@slashtools/shared/AgentScope";
+import { writeFileStringAtomically } from "@slashtools/shared/atomicWrite";
+import * as HostProcess from "@slashtools/shared/HostProcess";
+import { appLinkUrl } from "@slashtools/shared/appLinks";
+import { normalizePreviewUrl } from "@slashtools/shared/preview";
+import { resolvePreviewViewport } from "@slashtools/shared/previewViewport";
 import * as NodeCrypto from "node:crypto";
 import * as NodeFSP from "node:fs/promises";
 import * as NodePath from "node:path";
@@ -113,7 +113,7 @@ interface ServerBrowserContextsFactory {
 }
 
 export const ServerBrowserContextsProvider = Context.Reference<ServerBrowserContextsFactory>(
-  "t3/preview/ServerBrowser/ServerBrowserContextsProvider",
+  "slash/preview/ServerBrowser/ServerBrowserContextsProvider",
   {
     defaultValue: () => ({
       create: (options) => new ServerBrowserContexts(options),
@@ -356,7 +356,7 @@ export class ServerBrowser extends Context.Service<
 
     readonly profileReporter: Effect.Effect<ProfileReporter, never, Scope.Scope>;
   }
->()("t3/preview/ServerBrowser") {}
+>()("slash/preview/ServerBrowser") {}
 
 interface ViewerState {
   readonly id: string;
@@ -381,7 +381,7 @@ interface ViewerState {
 }
 
 interface EncoderWindow {
-  __t3Recorder: {
+  __slashRecorder: {
     cursor(x: number, y: number, click: boolean): void;
     frame(data: string, width: number): Promise<boolean>;
     stop(): Promise<{ mimeType: string | null; count: number; bytes: number }>;
@@ -599,8 +599,8 @@ const editingCommand = (key: string, modifiers: number) => {
   return command ? { commands: [command] } : null;
 };
 
-const TITLE_WORLD = "t3-preview-title";
-const TITLE_BINDING = "__t3PreviewTitleChanged";
+const TITLE_WORLD = "slash-preview-title";
+const TITLE_BINDING = "__slashPreviewTitleChanged";
 const titleTemplate = rawAsset("preview/titleChange.raw.js");
 // Observe root replacement without subscribing to body subtree mutations.
 const titleChange = (reported: string) =>
@@ -609,7 +609,7 @@ const titleChange = (reported: string) =>
     .replace("__binding__", TITLE_BINDING)
     .replace("__reported__", () => JSON.stringify(reported));
 
-const CLIPBOARD_WORLD = "t3-preview-clipboard";
+const CLIPBOARD_WORLD = "slash-preview-clipboard";
 // Chromium shares its clipboard across contexts; capture real copy/cut keys in a page-inaccessible world instead.
 const CLIPBOARD_SCRIPT = rawAsset("preview/previewClipboard.raw.js");
 
@@ -973,7 +973,7 @@ const make = Effect.gen(function* () {
       const { frameTree } = await tab.cdp.send("Page.getFrameTree");
       const { executionContextId } = await tab.cdp.send("Page.createIsolatedWorld", {
         frameId: frameTree.frame.id,
-        worldName: "t3-preview-viewport",
+        worldName: "slash-preview-viewport",
       });
       const { result } = await tab.cdp.send("Runtime.evaluate", {
         expression: "({ width: innerWidth, height: innerHeight })",
@@ -1107,7 +1107,7 @@ const make = Effect.gen(function* () {
   const unloadDesktopPage = async ({ page, cdp }: ServerTab) => {
     const unloaded = Promise.withResolvers<void>();
     const timeout = setTimeout(unloaded.resolve, PAGE_CLOSE_GRACE_MS);
-    const binding = `__t3PreviewUnloaded${NodeCrypto.randomUUID().replaceAll("-", "")}`;
+    const binding = `__slashPreviewUnloaded${NodeCrypto.randomUUID().replaceAll("-", "")}`;
     const onBinding = ({ name }: { name: string }) => {
       if (name === binding) unloaded.resolve();
     };
@@ -2010,7 +2010,7 @@ const make = Effect.gen(function* () {
   const assertTabCapacity = (agentSessionId: string) => {
     if (atTabLimit(agentSessionId))
       throw new BrowserControlInterrupted({
-        message: `Too many server browser tabs are open (${AGENT_TAB_LIMIT} per agent session, ${SERVER_TAB_LIMIT} per server). Close one with t3_preview_close or reuse one from preview_status tabs.`,
+        message: `Too many server browser tabs are open (${AGENT_TAB_LIMIT} per agent session, ${SERVER_TAB_LIMIT} per server). Close one with slash_preview_close or reuse one from preview_status tabs.`,
         reason: "tabLimit",
       });
   };
@@ -2560,7 +2560,7 @@ const make = Effect.gen(function* () {
         if (firstFrame) {
           await encoder.evaluate(
             ([data, width]) =>
-              (globalThis as unknown as EncoderWindow).__t3Recorder.frame(data, width),
+              (globalThis as unknown as EncoderWindow).__slashRecorder.frame(data, width),
             firstFrame,
           );
         }
@@ -2588,7 +2588,7 @@ const make = Effect.gen(function* () {
             const accepted = await encoder
               .evaluate(
                 ([data, width]) =>
-                  (globalThis as unknown as EncoderWindow).__t3Recorder.frame(data, width),
+                  (globalThis as unknown as EncoderWindow).__slashRecorder.frame(data, width),
                 [next.data, width] as const,
               )
               .catch(() => !encoderCrashed);
@@ -2718,14 +2718,14 @@ const make = Effect.gen(function* () {
             await recording.encoder
               .evaluate(
                 ([data, width]) =>
-                  (globalThis as unknown as EncoderWindow).__t3Recorder.frame(data, width),
+                  (globalThis as unknown as EncoderWindow).__slashRecorder.frame(data, width),
                 finalFrame,
               )
               .catch(constVoid);
           }
         }
         const { mimeType, count, bytes } = await recording.encoder.evaluate(() =>
-          (globalThis as unknown as EncoderWindow).__t3Recorder.stop(),
+          (globalThis as unknown as EncoderWindow).__slashRecorder.stop(),
         );
         // Checked before the transfer so an oversized video never lands in this process.
         if (bytes > PROVIDER_SEND_TURN_MAX_FILE_BYTES) {
@@ -2752,7 +2752,7 @@ const make = Effect.gen(function* () {
                 timeout: RECORDING_DOWNLOAD_TIMEOUT_MS,
               }),
               recording.encoder.evaluate(() =>
-                (globalThis as unknown as EncoderWindow).__t3Recorder.download(),
+                (globalThis as unknown as EncoderWindow).__slashRecorder.download(),
               ),
             ]);
             await download.saveAs(stagedPath);
@@ -2768,7 +2768,7 @@ const make = Effect.gen(function* () {
           for (let index = 0; index < count; index += 1) {
             const chunk = await recording.encoder.evaluate(
               (chunkIndex) =>
-                (globalThis as unknown as EncoderWindow).__t3Recorder.chunk(chunkIndex),
+                (globalThis as unknown as EncoderWindow).__slashRecorder.chunk(chunkIndex),
               index,
             );
             chunks.push(Buffer.from(chunk, "base64"));
@@ -2834,7 +2834,7 @@ const make = Effect.gen(function* () {
         return encoder
           ?.evaluate(
             ([px, py, click]) =>
-              (globalThis as unknown as EncoderWindow).__t3Recorder?.cursor(px, py, click),
+              (globalThis as unknown as EncoderWindow).__slashRecorder?.cursor(px, py, click),
             [x, y, next === "click"] as const,
           )
           .catch(constVoid);

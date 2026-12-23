@@ -1,7 +1,7 @@
 import { useAtomValue } from "@effect/atom-react";
-import { hasRelayRoute } from "@t3tools/client-runtime/connection";
-import { runAtomCommand } from "@t3tools/client-runtime/state/runtime";
-import type { EnvironmentId } from "@t3tools/contracts";
+import { hasRelayRoute } from "@slashtools/client-runtime/connection";
+import { runAtomCommand } from "@slashtools/client-runtime/state/runtime";
+import type { EnvironmentId } from "@slashtools/contracts";
 import { Fragment, useState } from "react";
 import { useNavigation } from "nitro-ui-navigation";
 import type { StackNavigationProp } from "nitro-ui-navigation";

@@ -4,10 +4,10 @@ import {
   connectReachabilityHelpUrl,
   type EnvironmentConnectReachability,
   formatConnectReachable,
-} from "@t3tools/contracts";
-import * as HostProcess from "@t3tools/shared/HostProcess";
-import { SpawnExecutableResolution } from "@t3tools/shared/shell";
-import { readTailscaleExitNode, type TailscaleExitNode } from "@t3tools/tailscale";
+} from "@slashtools/contracts";
+import * as HostProcess from "@slashtools/shared/HostProcess";
+import { SpawnExecutableResolution } from "@slashtools/shared/shell";
+import { readTailscaleExitNode, type TailscaleExitNode } from "@slashtools/tailscale";
 import * as Clock from "effect/Clock";
 import * as Context from "effect/Context";
 import * as DateTime from "effect/DateTime";
@@ -276,7 +276,7 @@ const canOpenTcp = (host: string, port: number) =>
 
 export const TcpConnector = Context.Reference<
   (host: string, port: number) => Effect.Effect<boolean>
->("t3/cloud/ConnectReachability/TcpConnector", {
+>("slash/cloud/ConnectReachability/TcpConnector", {
   defaultValue: () => canOpenTcp,
 });
 
@@ -299,7 +299,7 @@ export class ConnectReachability extends Context.Service<
       tunnel: CheckedTunnel,
     ) => Effect.Effect<Option.Option<EnvironmentConnectReachability>>;
   }
->()("t3/cloud/ConnectReachability") {}
+>()("slash/cloud/ConnectReachability") {}
 
 const make = Effect.gen(function* () {
   const runtime = yield* ManagedEndpointRuntime.CloudManagedEndpointRuntime;
@@ -402,7 +402,7 @@ const make = Effect.gen(function* () {
       yield* awaitPublication(pid, hostname);
       // Like the relay's health check, a redirect is the endpoint's answer, never followed.
       const response = yield* httpClient
-        .get(`https://${hostname}/.well-known/t3/environment`, { acceptJson: true })
+        .get(`https://${hostname}/.well-known/slash/environment`, { acceptJson: true })
         .pipe(
           Effect.provideService(FetchHttpClient.RequestInit, { redirect: "manual" }),
           Effect.timeoutOption(ENDPOINT_REQUEST_TIMEOUT),

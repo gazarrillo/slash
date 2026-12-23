@@ -8,8 +8,8 @@ import {
   type ChatAttachment,
   type ComposerContextRecord,
   type OrchestrationMessageContext,
-} from "@t3tools/contracts";
-import { formatComposerContextReference } from "@t3tools/shared/composerContextReferences";
+} from "@slashtools/contracts";
+import { formatComposerContextReference } from "@slashtools/shared/composerContextReferences";
 import { appAtomRegistry } from "./atom-registry";
 import {
   beginQueuedRunEdit,

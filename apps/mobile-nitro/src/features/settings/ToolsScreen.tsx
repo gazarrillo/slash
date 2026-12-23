@@ -4,10 +4,10 @@ import {
   isAtomCommandInterrupted,
   runAtomCommand,
   squashAtomCommandFailure,
-} from "@t3tools/client-runtime/state/runtime";
-import { errorDisplayMessage } from "@t3tools/client-runtime/errors";
-import type { McpServerFormMode } from "@t3tools/client-runtime/mcp-server-form";
-import { writeAgentMcpServerOff } from "@t3tools/client-runtime/state/server";
+} from "@slashtools/client-runtime/state/runtime";
+import { errorDisplayMessage } from "@slashtools/client-runtime/errors";
+import type { McpServerFormMode } from "@slashtools/client-runtime/mcp-server-form";
+import { writeAgentMcpServerOff } from "@slashtools/client-runtime/state/server";
 import {
   agentMcpServerList,
   ALL_AGENTS,
@@ -17,7 +17,7 @@ import {
   GATEWAY_OFF_MESSAGES,
   gatewayOffImpact,
   groupMcpServers,
-  isAgentMcpServerInT3,
+  isAgentMcpServerInSlash,
   MCP_SERVER_GROUP_LABELS,
   mcpFailureKey,
   mcpFailureSettingPath,
@@ -34,7 +34,7 @@ import {
   type McpServerCommands,
   type McpServerFailure,
   type McpServerSource,
-} from "@t3tools/client-runtime/tools-settings";
+} from "@slashtools/client-runtime/tools-settings";
 import {
   type AgentMcpServer,
   AuthSettingsWriteScope,
@@ -46,8 +46,8 @@ import {
   type ProjectId,
   type ServerSettingsPatch,
   suggestMcpServerName,
-} from "@t3tools/contracts";
-import { isAgentMcpServerOff } from "@t3tools/shared/agentTools";
+} from "@slashtools/contracts";
+import { isAgentMcpServerOff } from "@slashtools/shared/agentTools";
 import { AsyncResult, type Atom } from "effect/reactivity";
 import { msg } from "gt-i18n";
 import { useNavigation } from "nitro-ui-navigation";
@@ -828,7 +828,7 @@ function AgentMcpServerSection(props: {
     <GroupedSection separated title={props.title} footer={footer}>
       {[
         ...servers.map((server) => {
-          const added = isAgentMcpServerInT3(server, settings.mcpServers);
+          const added = isAgentMcpServerInSlash(server, settings.mcpServers);
           const off = isAgentMcpServerOff(settings, server.name);
           return (
             <ToolRow

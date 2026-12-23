@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vite-plus/test";
-import { AuthFilesystemReadScope, AuthOrchestrationReadScope } from "@t3tools/contracts";
+import { AuthFilesystemReadScope, AuthOrchestrationReadScope } from "@slashtools/contracts";
 
 import {
   createBrowseNavigationCoordinator,
@@ -63,7 +63,7 @@ describe("filesystem browse model", () => {
     expect(getFilesystemBrowsePath("~/projects/slash")).toEqual({
       isBrowsing: true,
       directoryPath: "~/projects/",
-      filterQuery: "t3",
+      filterQuery: "slash",
       parentPath: "~/",
       canBrowseUp: true,
     });
@@ -104,7 +104,7 @@ describe("filesystem browse model", () => {
     });
     expect(getFilesystemBrowseTabCompletion([], "x")).toBeNull();
     // The list also shows substring and fuzzy matches; Tab completes only the typed name.
-    expect(getFilesystemBrowseTabCompletion([entry("slash-code"), entry("my-t3code")], "t3")).toEqual({
+    expect(getFilesystemBrowseTabCompletion([entry("slash-code"), entry("my-slashcode")], "slash")).toEqual({
       name: "slash-code",
       isComplete: true,
     });
@@ -201,7 +201,7 @@ describe("browse navigation", () => {
 });
 
 describe("browse entry filtering", () => {
-  const entries = ["my-t3code", "slash-code", "cotton", "T3Code-old", ".slash", "docs"].map((name) => ({
+  const entries = ["my-slashcode", "slash-code", "cotton", "SlashCode-old", ".slash", "docs"].map((name) => ({
     name,
     fullPath: `~/code/${name}`,
   }));
@@ -209,9 +209,9 @@ describe("browse entry filtering", () => {
     filterFilesystemBrowseEntries(entries, query).visibleEntries.map((entry) => entry.name);
 
   it("matches substrings and subsequences, best match first", () => {
-    expect(names("code")).toEqual(["slash-code", "T3Code-old", "my-t3code"]);
-    expect(names("t3c")).toEqual(["slash-code", "T3Code-old", "my-t3code"]);
-    expect(names("tcd")).toEqual(["slash-code", "T3Code-old", "my-t3code"]);
+    expect(names("code")).toEqual(["slash-code", "SlashCode-old", "my-slashcode"]);
+    expect(names("slashc")).toEqual(["slash-code", "SlashCode-old", "my-slashcode"]);
+    expect(names("tcd")).toEqual(["slash-code", "SlashCode-old", "my-slashcode"]);
     expect(names("xyz")).toEqual([]);
   });
 

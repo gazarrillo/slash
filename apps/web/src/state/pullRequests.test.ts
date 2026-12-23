@@ -1,7 +1,7 @@
-import { SourceControlProviderKind } from "@t3tools/contracts";
+import { SourceControlProviderKind } from "@slashtools/contracts";
 import { it as effectIt } from "@effect/vitest";
-import type { EnvironmentProject } from "@t3tools/client-runtime/state/shell";
-import type { PullRequestAnswerHandlers } from "@t3tools/client-runtime/state/pull-requests";
+import type { EnvironmentProject } from "@slashtools/client-runtime/state/shell";
+import type { PullRequestAnswerHandlers } from "@slashtools/client-runtime/state/pull-requests";
 import {
   EnvironmentId,
   ProjectId,
@@ -10,7 +10,7 @@ import {
   type PullRequestListInput,
   type PullRequestListResult,
   type PullRequestSummary,
-} from "@t3tools/contracts";
+} from "@slashtools/contracts";
 import * as Cause from "effect/Cause";
 import * as TestClock from "effect/testing/TestClock";
 import * as Effect from "effect/Effect";
@@ -37,9 +37,9 @@ vi.mock("@effect/atom-react", async (importOriginal) => ({
   },
 }));
 vi.mock("../rpc/atomRegistry", () => ({ appAtomRegistry: registry }));
-vi.mock("@t3tools/client-runtime/state/pull-requests", async (importOriginal) => {
+vi.mock("@slashtools/client-runtime/state/pull-requests", async (importOriginal) => {
   const actual =
-    await importOriginal<typeof import("@t3tools/client-runtime/state/pull-requests")>();
+    await importOriginal<typeof import("@slashtools/client-runtime/state/pull-requests")>();
   return {
     ...actual,
     createPullRequestEnvironmentAtoms: (
@@ -193,7 +193,7 @@ describe("pull request list answers across a reload", () => {
       host: "github.com",
       projectId: ProjectId.make("project-1"),
       projectTitle: "slash-code",
-      repository: "gazarrillo/slash-code",
+      repository: "gazarrillo/slash",
       number,
       title: `Pull request ${number}`,
       url: `https://github.com/pingdotgg/t3code/pull/${number}`,
@@ -226,7 +226,7 @@ describe("pull request list answers across a reload", () => {
       ],
       errors: [{ projectId: ProjectId.make("project-1"), projectTitle: "slash-code", message: "boom" }],
       truncated: true,
-      nextCursors: { "gazarrillo/slash-code": "cursor-1" },
+      nextCursors: { "gazarrillo/slash": "cursor-1" },
     }) as PullRequestListResult;
   const local = EnvironmentId.make("env-local");
   const remote = EnvironmentId.make("env-remote");
@@ -237,7 +237,7 @@ describe("pull request list answers across a reload", () => {
     ...listEntry(7),
     provider: SourceControlProviderKind.make("gitlab"),
     host: "gitlab.com",
-    url: "https://gitlab.com/gazarrillo/slash-code/-/merge_requests/7",
+    url: "https://gitlab.com/gazarrillo/slash/-/merge_requests/7",
     workspaceRoot: "/repo",
     body: "",
     changedFiles: 1,
@@ -283,11 +283,11 @@ describe("pull request list answers across a reload", () => {
     title: "slash-code",
     workspaceRoot: "/repo",
     repositoryIdentity: {
-      canonicalKey: "gitlab.com/gazarrillo/slash-code",
+      canonicalKey: "gitlab.com/gazarrillo/slash",
       locator: {
         source: "git-remote",
         remoteName: "origin",
-        remoteUrl: "https://gitlab.com/gazarrillo/slash-code.git",
+        remoteUrl: "https://gitlab.com/gazarrillo/slash.git",
       },
       provider: openMergeRequest.provider,
     },

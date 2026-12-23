@@ -1,17 +1,17 @@
-import { groupDraft, threadGroupEdits } from "@t3tools/client-runtime/thread-group-editor";
-import { errorDisplayMessage } from "@t3tools/client-runtime/errors";
-import { runAtomCommand } from "@t3tools/client-runtime/state/runtime";
-import type { EnvironmentThreadShell } from "@t3tools/client-runtime/state/shell";
+import { groupDraft, threadGroupEdits } from "@slashtools/client-runtime/thread-group-editor";
+import { errorDisplayMessage } from "@slashtools/client-runtime/errors";
+import { runAtomCommand } from "@slashtools/client-runtime/state/runtime";
+import type { EnvironmentThreadShell } from "@slashtools/client-runtime/state/shell";
 import {
   threadGroupEditTargets,
   threadGroupName,
-} from "@t3tools/client-runtime/state/thread-groups";
+} from "@slashtools/client-runtime/state/thread-groups";
 import {
   resolveThreadGroupHeadingAction,
   type ThreadGroupHeadingAction,
   type ThreadListGroupHeading,
-} from "@t3tools/client-runtime/state/thread-list";
-import { AuthOrchestrationOperateScope, type ThreadGroup } from "@t3tools/contracts";
+} from "@slashtools/client-runtime/state/thread-list";
+import { AuthOrchestrationOperateScope, type ThreadGroup } from "@slashtools/contracts";
 import * as Cause from "effect/Cause";
 import { msg, part, plural } from "gt-i18n";
 

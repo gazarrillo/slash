@@ -30,29 +30,29 @@
   "10fc55c2db990ad7": "Slash will use the Windows backend for this launch and retry WSL the next time the app starts.",
   "1d2cdba7f33a334f": "WSL backend couldn't start",
   "f11b32ac7732bbda": "Falling back to the Windows backend so Slash can open. Re-enable the WSL backend from Settings > Sharing & access once the WSL distro is fixed.",
-  "e1029ac9f5c38d54": "Another Slash server, such as the background service, is using this data directory, or an older background service is set up for it. Stop that server or try `slash update`. If the older launcher cannot update, run `slash service uninstall` and optionally reinstall with `slash service install` from a current CLI. Use `npx t3@latest` if `slash` is missing or outdated, and pass `--base-dir` with the service's Slash home to each command. Then reopen Slash. You can also set a separate T3CODE_HOME and pair with the running server.",
-  "e3d9eae64fef946e": [
-    "Another Slash server, such as the background service, is using this data directory, or an older background service is set up for it. Stop that server or try `slash update`. If the older launcher cannot update, run `slash service uninstall` and optionally reinstall with `slash service install` from a current CLI. Use `npx t3@latest` if `slash` is missing or outdated, and pass `",
+  "f685234d1d61d618": "Another Slash server, such as the background service, is using this data directory, or an older background service is set up for it. Stop that server or try `slash update`. If the older launcher cannot update, run `slash service uninstall` and optionally reinstall with `slash service install` from a current CLI. Use `npx slash@latest` if `slash` is missing or outdated, and pass `--base-dir` with the service's Slash home to each command. Then reopen Slash. You can also set a separate SLASHCODE_HOME and pair with the running server.",
+  "9f28ae8fc3eacbf5": [
+    "Another Slash server, such as the background service, is using this data directory, or an older background service is set up for it. Stop that server or try `slash update`. If the older launcher cannot update, run `slash service uninstall` and optionally reinstall with `slash service install` from a current CLI. Use `npx slash@latest` if `slash` is missing or outdated, and pass `",
     ["flag"],
-    "` to each command. Then reopen Slash. You can also set a separate T3CODE_HOME and pair with the running server."
+    "` to each command. Then reopen Slash. You can also set a separate SLASHCODE_HOME and pair with the running server."
   ],
-  "681d1f0f49e64d34": ["The Slash background service is using this Slash home (PID ", ["pid"], ", port ", ["port"], ", version ", ["version"], "). Stop it with `", ["command"], "` and reopen Slash. You can also set a separate T3CODE_HOME and pair with the running server."],
-  "b141d752d9f71502": ["The Slash background service is using this Slash home (PID ", ["pid"], ", port ", ["port"], "). Stop it with `", ["command"], "` and reopen Slash. You can also set a separate T3CODE_HOME and pair with the running server."],
-  "04813f1d14730858": [
+  "92d0b0d992e748da": ["The Slash background service is using this Slash home (PID ", ["pid"], ", port ", ["port"], ", version ", ["version"], "). Stop it with `", ["command"], "` and reopen Slash. You can also set a separate SLASHCODE_HOME and pair with the running server."],
+  "3580a870bf3ad936": ["The Slash background service is using this Slash home (PID ", ["pid"], ", port ", ["port"], "). Stop it with `", ["command"], "` and reopen Slash. You can also set a separate SLASHCODE_HOME and pair with the running server."],
+  "819689c05df0f74d": [
     "Another Slash server (for example `slash serve`, or one started over SSH) is using this Slash home (PID ",
     ["pid"],
     ", port ",
     ["port"],
     ", version ",
     ["version"],
-    "). If a Slash app on another machine started it over SSH, that app restarts it: remove or disconnect that SSH environment there, or quit that app. Then stop the server, and reopen Slash. You can also set a separate T3CODE_HOME and pair with the running server."
+    "). If a Slash app on another machine started it over SSH, that app restarts it: remove or disconnect that SSH environment there, or quit that app. Then stop the server, and reopen Slash. You can also set a separate SLASHCODE_HOME and pair with the running server."
   ],
-  "e65a6940cc4da5bf": [
+  "fb9f4b69e4cc2619": [
     "Another Slash server (for example `slash serve`, or one started over SSH) is using this Slash home (PID ",
     ["pid"],
     ", port ",
     ["port"],
-    "). If a Slash app on another machine started it over SSH, that app restarts it: remove or disconnect that SSH environment there, or quit that app. Then stop the server, and reopen Slash. You can also set a separate T3CODE_HOME and pair with the running server."
+    "). If a Slash app on another machine started it over SSH, that app restarts it: remove or disconnect that SSH environment there, or quit that app. Then stop the server, and reopen Slash. You can also set a separate SLASHCODE_HOME and pair with the running server."
   ],
   "8d0e24a49eef1cd1": "Check the dev server, then try again.",
   "84da4a267b180590": "Build the web app into this folder. The window reloads when index.html appears.",

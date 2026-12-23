@@ -3,7 +3,7 @@ import {
   ProjectId,
   ProviderInstanceId,
   type ServerSettingsPatch,
-} from "@t3tools/contracts";
+} from "@slashtools/contracts";
 import { AsyncResult } from "effect/reactivity";
 import type { ReactNode } from "react";
 import { act } from "react";
@@ -233,7 +233,7 @@ describe("SettingsServerControlsRouteScreen", () => {
     const approval = {
       projectId: ProjectId.make("project"),
       instanceId: ProviderInstanceId.make("codex"),
-      server: "t3-code-direct",
+      server: "slash-code-direct",
       tool: "delegate_task",
     } as const;
     const second = { ...approval, projectId: ProjectId.make("second-checkout") };
@@ -263,10 +263,10 @@ describe("SettingsServerControlsRouteScreen", () => {
     const delegate = {
       projectId: ProjectId.make("project"),
       instanceId: ProviderInstanceId.make("codex"),
-      server: "t3-code-direct",
+      server: "slash-code-direct",
       tool: "delegate_task",
     } as const;
-    const schedule = { ...delegate, server: "t3-code", tool: "schedule_task" } as const;
+    const schedule = { ...delegate, server: "slash-code", tool: "schedule_task" } as const;
     local.serverConfig.settings.codexMcpToolApprovals = [
       delegate,
       schedule,

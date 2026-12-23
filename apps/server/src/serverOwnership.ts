@@ -3,8 +3,8 @@ import * as NodeFS from "node:fs";
 import * as NodePath from "node:path";
 import * as NodeSqlite from "node:sqlite";
 
-import { SERVER_EXIT_CODE_STATE_DIR_OWNED } from "@t3tools/contracts";
-import * as HostProcess from "@t3tools/shared/HostProcess";
+import { SERVER_EXIT_CODE_STATE_DIR_OWNED } from "@slashtools/contracts";
+import * as HostProcess from "@slashtools/shared/HostProcess";
 import * as SecureRandom from "effect/crypto/SecureRandom";
 import * as Context from "effect/Context";
 import * as Duration from "effect/Duration";
@@ -307,7 +307,7 @@ export const claimServerOwnerMachine = Effect.fn("claimServerOwnerMachine")(func
 export class ServerOwnership extends Context.Service<
   ServerOwnership,
   Effect.Success<ReturnType<typeof acquireServerOwnership>>
->()("t3/serverOwnership") {}
+>()("slash/serverOwnership") {}
 
 /** Hold an exclusive lock on the state directory until the scope closes. */
 export const acquireServerOwnership = Effect.fn("acquireServerOwnership")(function* (

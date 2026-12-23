@@ -1,5 +1,5 @@
 import { RegistryContext } from "@effect/atom-react";
-import { scopeProjectRef } from "@t3tools/client-runtime/environment";
+import { scopeProjectRef } from "@slashtools/client-runtime/environment";
 import {
   AuthSourceControlWriteScope,
   EnvironmentId,
@@ -10,7 +10,7 @@ import {
   ThreadIssueLink,
   type ThreadPullRequestLink,
   type VcsRef,
-} from "@t3tools/contracts";
+} from "@slashtools/contracts";
 import * as Effect from "effect/Effect";
 import * as Schema from "effect/Schema";
 import { AsyncResult, Atom } from "effect/reactivity";
@@ -32,8 +32,8 @@ const state = vi.hoisted(() => ({
   refsAtom: null as unknown,
 }));
 
-// The read of t3.json is a cache: a re-read is the only way to see what is on disk now.
-const t3File = vi.hoisted(() => ({
+// The read of slash.json is a cache: a re-read is the only way to see what is on disk now.
+const slashFile = vi.hoisted(() => ({
   disk: "",
   cached: "",
   listeners: new Set<() => void>(),
@@ -47,17 +47,17 @@ vi.mock(import("~/components/files/projectFilesQueryState"), async (importOrigin
     useProjectFileQuery: ((_environmentId: unknown, _cwd: string, relativePath: string | null) => {
       const contents = useSyncExternalStore(
         (listener) => {
-          t3File.listeners.add(listener);
-          return () => t3File.listeners.delete(listener);
+          slashFile.listeners.add(listener);
+          return () => slashFile.listeners.delete(listener);
         },
-        () => t3File.cached,
+        () => slashFile.cached,
       );
       const refresh = () => {
-        t3File.cached = t3File.disk;
-        for (const listener of t3File.listeners) listener();
+        slashFile.cached = slashFile.disk;
+        for (const listener of slashFile.listeners) listener();
       };
       const data =
-        relativePath === "t3.json" && contents !== ""
+        relativePath === "slash.json" && contents !== ""
           ? { relativePath, contents, byteLength: contents.length, truncated: false }
           : null;
       return {
@@ -141,7 +141,7 @@ vi.mock(import("~/state/session"), async (importOriginal) => {
         policy: "remote-reachable",
         bootstrapMethods: ["one-time-token"],
         sessionMethods: ["bearer-access-token"],
-        sessionCookieName: "t3_session",
+        sessionCookieName: "slash_session",
       },
     } as const satisfies AuthSessionState),
   );
@@ -417,7 +417,7 @@ it("updates the draft base branch instead of checking out a previous worktree wh
   );
 
   const branchTrigger = page.getByRole("combobox", { name: /^Branch:/ });
-  await expect.element(branchTrigger).toHaveAccessibleName("Branch: From t3/previous");
+  await expect.element(branchTrigger).toHaveAccessibleName("Branch: From slash/previous");
   await branchTrigger.click();
   await page.getByRole("option", { name: "feature", exact: true }).click();
 

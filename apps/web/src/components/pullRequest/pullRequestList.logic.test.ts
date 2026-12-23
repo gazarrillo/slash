@@ -1,17 +1,17 @@
-import { SourceControlProviderKind } from "@t3tools/contracts";
+import { SourceControlProviderKind } from "@slashtools/contracts";
 import {
   comparePullRequestsByRecency,
   mergePullRequestLists,
   type EnvironmentPullRequestEntry,
-} from "@t3tools/client-runtime/pull-request-list-merge";
-import { toSortableTimestamp } from "@t3tools/client-runtime/state/thread-sort";
-import { pullRequestMergeReadinessTier } from "@t3tools/client-runtime/thread-pull-requests";
+} from "@slashtools/client-runtime/pull-request-list-merge";
+import { toSortableTimestamp } from "@slashtools/client-runtime/state/thread-sort";
+import { pullRequestMergeReadinessTier } from "@slashtools/client-runtime/thread-pull-requests";
 import type {
   EnvironmentId,
   ProjectId,
   PullRequestAction,
   PullRequestListEntry,
-} from "@t3tools/contracts";
+} from "@slashtools/contracts";
 import { describe, expect, it, vi } from "vite-plus/test";
 
 import {
@@ -50,7 +50,7 @@ function entry(
     host: "github.com",
     projectId: "project-1",
     projectTitle: "slash-code",
-    repository: "gazarrillo/slash-code",
+    repository: "gazarrillo/slash",
     title: "Add the pull requests page",
     url: `https://github.com/pingdotgg/t3code/pull/${overrides.number}`,
     author: { login: "octocat", name: null, avatarUrl: null },
@@ -82,7 +82,7 @@ describe("visible pull request line-count targets", () => {
       {
         environmentId: ENV_1,
         projectId: "project-1",
-        repository: "gazarrillo/slash-code",
+        repository: "gazarrillo/slash",
         number: 1,
         additions: 1,
         deletions: 1,
@@ -97,7 +97,7 @@ describe("visible pull request line-count targets", () => {
     );
     expect([...keys]).toEqual([secondKey]);
     expect(pullRequestStatsBatches(entriesByKey, keys)[0]?.input.refs).toEqual([
-      { projectId: "project-1", host: "github.com", repository: "gazarrillo/slash-code", number: 2 },
+      { projectId: "project-1", host: "github.com", repository: "gazarrillo/slash", number: 2 },
     ]);
   });
 });
@@ -561,7 +561,7 @@ describe("pull request list overrides", () => {
   const entry = (number: number, state: "open" | "closed" | "merged") =>
     ({
       host: "github.com",
-      repository: "gazarrillo/slash-code",
+      repository: "gazarrillo/slash",
       number,
       state,
       isDraft: false,

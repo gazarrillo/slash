@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from "vite-plus/test";
-import { EnvironmentId, ProjectId, ProviderInstanceId, RunId, ThreadId } from "@t3tools/contracts";
+import { EnvironmentId, ProjectId, ProviderInstanceId, RunId, ThreadId } from "@slashtools/contracts";
 import type { Thread } from "../types";
 import { makeThreadFixture } from "../test-fixtures";
 import {
@@ -362,7 +362,7 @@ it.each(["#10839", "https://github.com/pingdotgg/t3code/pull/10839"])(
           pullRequests: [
             {
               host: "github.com",
-              repository: "gazarrillo/slash-code",
+              repository: "gazarrillo/slash",
               number: 10839,
               url: "https://github.com/pingdotgg/t3code/pull/10839",
               source: "manual",

@@ -3,24 +3,24 @@ import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
 
 import { run } from "./shell.ts";
-import { runPromise, test, WEB } from "./t3.ts";
+import { runPromise, test, WEB } from "./slash.ts";
 
 test(
   "An index error after recording a commit does not reuse its message",
   WEB,
-  async ({ t3, app, screen }) => {
-    const project = await t3.project("demo");
+  async ({ slash, app, screen }) => {
+    const project = await slash.project("demo");
     const git = (...args: string[]) => runPromise(run("git", args, { cwd: project }));
     await git("config", "user.name", "Scenario");
     await git("config", "user.email", "scenario@example.invalid");
     await git("config", "core.hooksPath", ".git/hooks");
     const input = { project, title: "Partial commit", messages: ["Start"] };
     // Replay advertises only its default until discovery publishes the named recordings.
-    const thread = await t3.thread({ ...input, model: "default" }).catch((error: unknown) => {
+    const thread = await slash.thread({ ...input, model: "default" }).catch((error: unknown) => {
       if (!String(error).includes("Model default is not advertised by provider devReplay.")) {
         throw error;
       }
-      return t3.thread(input);
+      return slash.thread(input);
     });
     await runPromise(
       Effect.gen(function* () {
@@ -37,7 +37,7 @@ test(
       }),
     );
 
-    await t3.open(thread, { threadDetailsItems: { gitActions: true } });
+    await slash.open(thread, { threadDetailsItems: { gitActions: true } });
     const openCommit = async () => {
       await screen.getByRole("button", "Git action options").tap();
       await screen.getByRole("menuitem", "Commit", { exact: true }).tap();

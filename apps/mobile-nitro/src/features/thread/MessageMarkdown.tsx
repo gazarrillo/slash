@@ -5,16 +5,16 @@ import type {
   OrchestrationV2MessageMediaSizes,
   OrchestrationV2ProjectedTurnItem,
   ScopedThreadRef,
-} from "@t3tools/contracts";
-import { markdownImageSizeKey } from "@t3tools/shared/markdownLinks";
-import { offersLinkedEnvironments } from "@t3tools/client-runtime/link-request";
-import { resolveLinkedThreadOpen } from "@t3tools/client-runtime/linked-thread";
-import { formatFilePathForClipboard } from "@t3tools/client-runtime/media-actions";
+} from "@slashtools/contracts";
+import { markdownImageSizeKey } from "@slashtools/shared/markdownLinks";
+import { offersLinkedEnvironments } from "@slashtools/client-runtime/link-request";
+import { resolveLinkedThreadOpen } from "@slashtools/client-runtime/linked-thread";
+import { formatFilePathForClipboard } from "@slashtools/client-runtime/media-actions";
 import {
   findLatestTurnChangingFile,
   type ThreadCheckpointSummary,
-} from "@t3tools/client-runtime/state/thread-checkpoints";
-import { executeAtomQuery } from "@t3tools/client-runtime/state/runtime";
+} from "@slashtools/client-runtime/state/thread-checkpoints";
+import { executeAtomQuery } from "@slashtools/client-runtime/state/runtime";
 import {
   agentDelegateWorktrees,
   agentWorkingDirectories,
@@ -24,23 +24,23 @@ import {
   pickWorkspaceLinkMatch,
   WORKSPACE_BASENAME_LOOKUP_LIMIT,
   workspaceLinkLookupQuery,
-} from "@t3tools/client-runtime/workspace-basename-lookup";
-import { renderCodexInlineDirectivesAsMarkdown } from "@t3tools/shared/codexMarkdownDirectives";
-import { resolveMarkdownLinkPath, resolvePathLinkTarget } from "@t3tools/shared/fileLinks";
-import { hostPreviewMimeTypeFromExtension } from "@t3tools/shared/filePreview";
+} from "@slashtools/client-runtime/workspace-basename-lookup";
+import { renderCodexInlineDirectivesAsMarkdown } from "@slashtools/shared/codexMarkdownDirectives";
+import { resolveMarkdownLinkPath, resolvePathLinkTarget } from "@slashtools/shared/fileLinks";
+import { hostPreviewMimeTypeFromExtension } from "@slashtools/shared/filePreview";
 import {
   fileBasename,
   isAbsolutePath,
   isWindowsAbsolutePath,
   resolveWorkspaceFilePath,
   workspaceRelativeFilePath,
-} from "@t3tools/shared/path";
+} from "@slashtools/shared/path";
 import {
   hostedThreadLink,
   parseThreadLinkHref,
   type ThreadLink,
   threadLinkCandidates,
-} from "@t3tools/shared/threadLinks";
+} from "@slashtools/shared/threadLinks";
 import { msg } from "gt-i18n";
 import { memo, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Platform } from "nitro-ui-core";
@@ -765,7 +765,7 @@ function openImageInPreview(
   }
 }
 
-/** Resolves one inline/nested host image URL inside a list, blockquote, or table for T3MarkdownView. */
+/** Resolves one inline/nested host image URL inside a list, blockquote, or table for SlashMarkdownView. */
 function InlineImageAssetResolver(props: {
   readonly environmentId: EnvironmentId;
   readonly href: string;

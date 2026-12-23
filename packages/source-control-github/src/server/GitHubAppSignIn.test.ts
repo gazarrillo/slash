@@ -11,13 +11,13 @@ import { HttpClient, HttpClientResponse } from "effect/http";
 import { ChildProcessSpawner } from "effect/process";
 import * as TestClock from "effect/testing/TestClock";
 
-import { DEFAULT_SERVER_SETTINGS, ServerSettingsError } from "@t3tools/contracts";
-import * as SourceControlHost from "@t3tools/source-control-core/server/SourceControlHost";
-import * as SourceControlRateLimit from "@t3tools/source-control-core/server/SourceControlRateLimit";
-import { readSourceControlHostSettings } from "@t3tools/source-control-core/shared/definition";
-import * as FeatureFlags from "@t3tools/shared/FeatureFlags";
-import { applyServerSettingsPatch } from "@t3tools/shared/serverSettings";
-import * as TestSourceControlHost from "@t3tools/source-control-testing/TestSourceControlHost";
+import { DEFAULT_SERVER_SETTINGS, ServerSettingsError } from "@slashtools/contracts";
+import * as SourceControlHost from "@slashtools/source-control-core/server/SourceControlHost";
+import * as SourceControlRateLimit from "@slashtools/source-control-core/server/SourceControlRateLimit";
+import { readSourceControlHostSettings } from "@slashtools/source-control-core/shared/definition";
+import * as FeatureFlags from "@slashtools/shared/FeatureFlags";
+import { applyServerSettingsPatch } from "@slashtools/shared/serverSettings";
+import * as TestSourceControlHost from "@slashtools/source-control-testing/TestSourceControlHost";
 
 import * as GitHubClient from "../shared/definition.ts";
 import * as GitHubAppAccess from "./GitHubAppAccess.ts";
@@ -457,7 +457,7 @@ describe("GitHubAppAccess", () => {
     });
     return Effect.gen(function* () {
       const access = yield* GitHubAppAccess.GitHubAppAccess;
-      expect(yield* access.reach("github.com", "gazarrillo/slash-code")).toBe("covered");
+      expect(yield* access.reach("github.com", "gazarrillo/slash")).toBe("covered");
       expect(yield* access.reach("github.com", "acme/one")).toBe("covered");
       expect(yield* access.reach("github.com", "acme/two")).toBe("not-covered");
       expect(yield* access.reach("github.com", "https://github.com/Acme/One.git")).toBe("covered");
@@ -500,7 +500,7 @@ describe("GitHubAppAccess", () => {
         access
           .credentialFor("github.com", repository)
           .pipe(Effect.map((held) => Redacted.value(held.token)));
-      expect(yield* tokenFor("gazarrillo/slash-code")).toBe("ghu_current");
+      expect(yield* tokenFor("gazarrillo/slash")).toBe("ghu_current");
       expect(yield* tokenFor("someone/else")).toBe("gh-token");
     }).pipe(Effect.provide(layer));
   });

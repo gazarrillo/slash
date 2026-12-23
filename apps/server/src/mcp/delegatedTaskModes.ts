@@ -8,9 +8,9 @@ import {
   type ProviderOptionDescriptor,
   type ProviderOptionSelection,
   type RuntimeMode,
-} from "@t3tools/contracts";
-import { ACP_SESSION_MODE_OPTION_ID } from "@t3tools/provider-acp/server/sessionConfig";
-import { SLASH_COMMAND_PATTERN } from "@t3tools/shared/model";
+} from "@slashtools/contracts";
+import { ACP_SESSION_MODE_OPTION_ID } from "@slashtools/provider-acp/server/sessionConfig";
+import { SLASH_COMMAND_PATTERN } from "@slashtools/shared/model";
 import * as Effect from "effect/Effect";
 
 /** How much a runtime mode allows, narrowest first. */

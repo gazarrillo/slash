@@ -1,4 +1,4 @@
-import type { ThreadTitleMessage } from "@t3tools/provider-core/server/threadTitleContext";
+import type { ThreadTitleMessage } from "@slashtools/provider-core/server/threadTitleContext";
 
 const siteRequests = [
   "Let's go for whiter text and pull everything in. One column instead of two.",
@@ -31,7 +31,7 @@ export const threadTitleEvaluationCases = [
     messages: [
       {
         role: "user",
-        text: "[xlsx: chart data labels use the cells' number format](t3-context://v1/thread/thread_labels) why could this thread not start up? [Run chart format tests on external target](t3-context://v1/thread/thread_tests) why did i have to say it like this over here to get it working?",
+        text: "[xlsx: chart data labels use the cells' number format](slash-context://v1/thread/thread_labels) why could this thread not start up? [Run chart format tests on external target](slash-context://v1/thread/thread_tests) why did i have to say it like this over here to get it working?",
       },
     ],
     rubric:
@@ -45,7 +45,7 @@ export const threadTitleEvaluationCases = [
     messages: [
       {
         role: "user",
-        text: "Continue [xlsx: chart data labels use the cells' number format](t3-context://v1/thread/thread_labels). Make the chart labels inherit the cells' number formats.",
+        text: "Continue [xlsx: chart data labels use the cells' number format](slash-context://v1/thread/thread_labels). Make the chart labels inherit the cells' number formats.",
       },
     ],
     rubric:
@@ -285,7 +285,7 @@ export const threadTitleEvaluationCases = [
     messages: [
       {
         role: "user",
-        text: "[Voice](t3-context://v1/file/file_recording)",
+        text: "[Voice](slash-context://v1/file/file_recording)",
         attachments: [
           {
             type: "file",

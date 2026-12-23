@@ -6,17 +6,17 @@ import * as NodePath from "node:path";
 import * as NodeSqlite from "node:sqlite";
 import * as NodeURL from "node:url";
 
-import * as HostProcess from "@t3tools/shared/HostProcess";
+import * as HostProcess from "@slashtools/shared/HostProcess";
 import { describe, expect, it } from "vite-plus/test";
 
 import { renderBootServiceUnit } from "./cloud/bootService.ts";
 import { isEntrypoint } from "./entrypoint.ts";
-import { symlinksSupported } from "@t3tools/shared/testing/symlinks";
+import { symlinksSupported } from "@slashtools/shared/testing/symlinks";
 
 const binPath = NodeURL.fileURLToPath(new URL("./bin.ts", import.meta.url));
 const isLinux = HostProcess.Platform.defaultValue() === "linux";
 
-const makeTempDir = () => NodeFS.mkdtempSync(NodePath.join(NodeOS.tmpdir(), "t3-entrypoint-test-"));
+const makeTempDir = () => NodeFS.mkdtempSync(NodePath.join(NodeOS.tmpdir(), "slash-entrypoint-test-"));
 
 describe("isEntrypoint", () => {
   it("matches the entrypoint path when the runtime has no import.meta.main", () => {
@@ -65,7 +65,7 @@ describe("isEntrypoint", () => {
           'import * as NodeFS from "node:fs";',
           'process.on("exit", () => {',
           "  NodeFS.writeFileSync(",
-          "    process.env.T3_ENTRYPOINT_PROBE_OUT,",
+          "    process.env.SLASH_ENTRYPOINT_PROBE_OUT,",
           "    JSON.stringify({",
           '      comm: NodeFS.readFileSync(`/proc/${process.pid}/comm`, "utf8").trim(),',
           '      cmdline: NodeFS.readFileSync(`/proc/${process.pid}/cmdline`, "utf8")',
@@ -85,7 +85,7 @@ describe("isEntrypoint", () => {
           encoding: "utf8",
           env: {
             ...process.env,
-            T3_ENTRYPOINT_PROBE_OUT: outputPath,
+            SLASH_ENTRYPOINT_PROBE_OUT: outputPath,
           },
         },
       );
@@ -109,7 +109,7 @@ describe("slash CLI", () => {
   it.skipIf(!isLinux)("doctor restarts the service when its terminal hangs up", () => {
     const dir = makeTempDir();
     try {
-      const baseDir = NodePath.join(dir, "t3-home");
+      const baseDir = NodePath.join(dir, "slash-home");
       const stateDir = NodePath.join(baseDir, "userdata");
       const binDir = NodePath.join(dir, "bin");
       const unitPath = NodePath.join(dir, ".config", "systemd", "user", "slash-code.service");

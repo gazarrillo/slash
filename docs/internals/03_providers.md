@@ -21,7 +21,7 @@ clients read declared capabilities, never provider names.
   `ProviderAdapter` adapters are only for non-ACP protocols.
 - **Package boundaries.** Providers live in `packages/provider-<name>` (see
   [Pi](../../packages/provider-pi) as reference). Server code imports only
-  `@t3tools/provider-core/server/*`, contracts, and shared, reaching host capabilities through
+  `@slashtools/provider-core/server/*`, contracts, and shared, reaching host capabilities through
   `ProviderHost` rather than `apps/server`. Client definitions (`./client`) must stay browser- and
   React Native-safe.
 
@@ -45,7 +45,7 @@ and permission claims match what the protocol can enforce.
   subagent capabilities the provider lacks so orchestration degrades cleanly (for example, portable
   context handoff for forks). A capability left enabled that fails at runtime is a bug.
 - **Never emulate missing permission modes.** Expose only modes the provider enforces natively; do
-  not fake a mode by auto-answering approvals in T3. Unoffered stored modes fall back to Supervised.
+  not fake a mode by auto-answering approvals in Slash. Unoffered stored modes fall back to Supervised.
   Pass native approval and question option IDs through unchanged, and ensure every request can be
   declined.
 - **Hide plan mode unless it produces proposed-plan cards.**
@@ -89,9 +89,9 @@ in tests.
 Prove adapter behavior with replay fixtures recorded from the real provider and replayed through the
 real orchestrator, adapter, and projections. Hand-written protocol frames guess at wire behavior; use
 unit tests for pure logic and failure paths a real provider cannot trigger on demand. Drive new
-adapter tests through `@t3tools/provider-testing/adapterHarness`, wire every `ProviderAdapter`
-into `@t3tools/provider-testing/adapterContract` for shared lifecycle and fault conformance, and
-reuse `@t3tools/provider-acp/testing` (`makeAcpContractDriver`, `AcpScript`) across ACP flavors
+adapter tests through `@slashtools/provider-testing/adapterHarness`, wire every `ProviderAdapter`
+into `@slashtools/provider-testing/adapterContract` for shared lifecycle and fault conformance, and
+reuse `@slashtools/provider-acp/testing` (`makeAcpContractDriver`, `AcpScript`) across ACP flavors
 instead of copying runtime stubs or JSON-RPC frame builders.
 
 Traps that have broken multiple adapters:

@@ -1,0 +1,12 @@
+{
+  "environment": "bare",
+  "cxxNamespace": ["app", "slashmarkdown"],
+  "apple": {
+    "moduleName": "SlashMarkdown"
+  },
+  "android": {
+    "namespace": ["app", "slashmarkdown"],
+    "cxxLibName": "SlashMarkdown"
+  },
+  "ignorePaths": ["**/node_modules", "**/.build", "**/.swiftpm", "**/vendor"]
+}

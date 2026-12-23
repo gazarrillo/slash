@@ -2,9 +2,9 @@ import {
   ProjectId,
   type ThreadPullRequestLink,
   type ThreadPullRequestSnapshot,
-} from "@t3tools/contracts";
+} from "@slashtools/contracts";
 import { beforeEach, describe, expect, it } from "vite-plus/test";
-import { threadSearchPullRequests } from "@t3tools/shared/threadPullRequests";
+import { threadSearchPullRequests } from "@slashtools/shared/threadPullRequests";
 
 import {
   applyThreadPullRequestLinkUpdate,
@@ -57,7 +57,7 @@ function link(
 ): ThreadPullRequestLink {
   return {
     host: "github.com",
-    repository: "gazarrillo/slash-code",
+    repository: "gazarrillo/slash",
     number,
     url: `https://github.com/pingdotgg/t3code/pull/${number}`,
     source: "manual",
@@ -76,11 +76,11 @@ describe("applyThreadPullRequestLinkUpdate", () => {
         repository,
         url: `https://source.tanstack.com/@${repository}/pull/49038`,
       });
-    const companion = source("gazarrillo/slash-code.private");
-    expect(threadPullRequestKeysEqual(companion, source("gazarrillo/slash-code"))).toBe(true);
-    const updated = { ...source("gazarrillo/slash-code"), snapshot: snapshot() };
+    const companion = source("gazarrillo/slash.private");
+    expect(threadPullRequestKeysEqual(companion, source("gazarrillo/slash"))).toBe(true);
+    const updated = { ...source("gazarrillo/slash"), snapshot: snapshot() };
     const thread = {
-      pullRequests: [link(1), companion, source("gazarrillo/slash-code")],
+      pullRequests: [link(1), companion, source("gazarrillo/slash")],
     } as unknown as Parameters<typeof applyThreadPullRequestLinkUpdate>[0];
     expect(applyThreadPullRequestLinkUpdate(thread, updated).pullRequests).toEqual([
       link(1),
@@ -118,7 +118,7 @@ describe("resolveThreadCurrentPullRequest", () => {
       kind: "native" as const,
       id: "s1",
       number: 1,
-      url: "https://github.com/gazarrillo/slash-code/stacks/1",
+      url: "https://github.com/gazarrillo/slash/stacks/1",
       base: "main",
       layers: [
         { number: 10, headBranch: "a", state: "open" as const },
@@ -155,7 +155,7 @@ describe("resolveThreadPullRequestChains", () => {
       kind: "native" as const,
       id: "s1",
       number: 1,
-      url: "https://github.com/gazarrillo/slash-code/stacks/1",
+      url: "https://github.com/gazarrillo/slash/stacks/1",
       base: "main",
       layers: [
         { number: 5, headBranch: "a", state: "merged" as const },
@@ -245,7 +245,7 @@ describe("chain selection and badge state", () => {
 describe("threadSearchPullRequests", () => {
   const branchPullRequest = {
     projectId: ProjectId.make("project"),
-    repository: "PingDotGG/T3Code",
+    repository: "PingDotGG/SlashCode",
     number: 42,
     url: "https://github.com/pingdotgg/t3code/pull/42",
   };
@@ -265,7 +265,7 @@ describe("threadSearchPullRequests", () => {
       {
         number: 42,
         title: "Fix login crash",
-        references: ["gazarrillo/slash-code#42", "https://github.com/pingdotgg/t3code/pull/42"],
+        references: ["gazarrillo/slash#42", "https://github.com/pingdotgg/t3code/pull/42"],
       },
     ]);
   });
@@ -320,7 +320,7 @@ describe("threadPullRequestSearchTerms", () => {
       ],
     });
     expect(terms).toContain("#12");
-    expect(terms).toContain("gazarrillo/slash-code#12");
+    expect(terms).toContain("gazarrillo/slash#12");
     expect(terms).toContain("https://github.com/pingdotgg/t3code/pull/12");
     expect(terms).toContain("Fix login");
     expect(terms).toContain("#34");

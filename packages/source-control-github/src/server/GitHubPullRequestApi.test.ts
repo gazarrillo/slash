@@ -17,8 +17,8 @@ import * as GitHubRest from "./GitHubRest.ts";
 import * as GitHubRequestPolicy from "./GitHubRequestPolicy.ts";
 import * as GitHubCredentials from "./GitHubCredentials.ts";
 import * as GitHubQuota from "./GitHubQuota.ts";
-import * as SourceControlRateLimit from "@t3tools/source-control-core/server/SourceControlRateLimit";
-import * as TestSourceControlHost from "@t3tools/source-control-testing/TestSourceControlHost";
+import * as SourceControlRateLimit from "@slashtools/source-control-core/server/SourceControlRateLimit";
+import * as TestSourceControlHost from "@slashtools/source-control-testing/TestSourceControlHost";
 import * as GitHubPullRequestApi from "./GitHubPullRequestApi.ts";
 import { KnownWorkflowRuns, makeChecksRevalidator } from "./gitHubConditionalChecks.ts";
 import * as GitHubAppAccess from "./GitHubAppAccess.ts";
@@ -231,7 +231,7 @@ const layer = it.layer(
         get: (host) =>
           mockedCredential(host).pipe(
             Effect.map((held) => ({ source: "gh" as const, ...held, host })),
-            // oxlint-disable-next-line t3code/require-error-cause -- test stub; any failed mocked credential stands for a missing gh
+            // oxlint-disable-next-line slashcode/require-error-cause -- test stub; any failed mocked credential stands for a missing gh
             Effect.mapError(() => new GitHubCredentials.GitHubCliMissingError({ host })),
           ),
         saved: () => Effect.succeedNone,
@@ -1488,7 +1488,7 @@ layer("GitHubPullRequestApi.layer", (it) => {
       yield* cli.searchPullRequests({
         cwd: "/w",
         host: "github.com",
-        repositories: ["acme/web", "gazarrillo/slash-code"],
+        repositories: ["acme/web", "gazarrillo/slash"],
         state: "closed",
         involvement: "reviewing",
         viewer: "bilal",
@@ -1501,7 +1501,7 @@ layer("GitHubPullRequestApi.layer", (it) => {
       assert.strictEqual(
         searchQueryOfCall(0),
         'is:pr is:closed is:unmerged review-requested:bilal "pull requests page" ' +
-          "updated:<=2026-07-02T00:00:00Z sort:updated-desc repo:acme/web repo:gazarrillo/slash-code",
+          "updated:<=2026-07-02T00:00:00Z sort:updated-desc repo:acme/web repo:gazarrillo/slash",
       );
     }),
   );
@@ -1627,7 +1627,7 @@ layer("GitHubPullRequestApi.layer", (it) => {
               stack: { number: 3, size: 2, baseRefName: "main" },
               stackEntry: { position: 2 },
             },
-            searchItem(9, "gazarrillo/slash-code", "2026-07-02T00:00:00Z"),
+            searchItem(9, "gazarrillo/slash", "2026-07-02T00:00:00Z"),
             {},
           ]),
         ),
@@ -1637,7 +1637,7 @@ layer("GitHubPullRequestApi.layer", (it) => {
       const batch = yield* cli.searchPullRequests({
         cwd: "/w",
         host: "github.com",
-        repositories: ["acme/web", "gazarrillo/slash-code"],
+        repositories: ["acme/web", "gazarrillo/slash"],
         state: "open",
         involvement: "all",
         viewer: "bilal",
@@ -1648,7 +1648,7 @@ layer("GitHubPullRequestApi.layer", (it) => {
         batch.items.map((item) => [item.repository, item.number, item.author?.avatarUrl]),
         [
           ["acme/web", 7, "https://avatars/octocat"],
-          ["gazarrillo/slash-code", 9, "https://avatars/octocat"],
+          ["gazarrillo/slash", 9, "https://avatars/octocat"],
         ],
       );
       assert.deepStrictEqual(

@@ -11,17 +11,17 @@ import {
   type OrchestrationV2UserMessageInputIntent,
   type ReviewCommentContextRecord,
   ScheduledTaskId,
-} from "@t3tools/contracts";
+} from "@slashtools/contracts";
 import {
   collectComposerContextReferences,
   isAttachmentOnlyBootstrapPrompt,
   replaceComposerContextReferences,
-} from "@t3tools/shared/composerContextReferences";
-import { filePreviewKind } from "@t3tools/shared/filePreview";
-import { imageMimeType } from "@t3tools/shared/image";
-import { isFileQuoteReviewComment } from "@t3tools/shared/reviewCommentFormat";
-import { voiceMessageDuration } from "@t3tools/shared/speech";
-import { videoMimeType } from "@t3tools/shared/video";
+} from "@slashtools/shared/composerContextReferences";
+import { filePreviewKind } from "@slashtools/shared/filePreview";
+import { imageMimeType } from "@slashtools/shared/image";
+import { isFileQuoteReviewComment } from "@slashtools/shared/reviewCommentFormat";
+import { voiceMessageDuration } from "@slashtools/shared/speech";
+import { videoMimeType } from "@slashtools/shared/video";
 import { msg } from "gt-i18n";
 
 /** The working row while Slash's own compaction runs. */

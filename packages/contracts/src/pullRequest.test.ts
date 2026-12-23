@@ -47,7 +47,7 @@ const LIST_RESULT: PullRequestListResult = {
       host: "github.com",
       projectId: "project-1" as PullRequestListResult["entries"][number]["projectId"],
       projectTitle: "slash-code",
-      repository: "gazarrillo/slash-code",
+      repository: "gazarrillo/slash",
       number: 1,
       title: "Add a pull requests page",
       url: "https://github.com/pingdotgg/t3code/pull/1",
@@ -67,7 +67,7 @@ const LIST_RESULT: PullRequestListResult = {
   ],
   errors: [],
   truncated: false,
-  nextCursors: { "github.com gazarrillo/slash-code": "2026-07-02T00:00:00Z|1|1" },
+  nextCursors: { "github.com gazarrillo/slash": "2026-07-02T00:00:00Z|1|1" },
 };
 
 describe("PullRequestListResult", () => {
@@ -104,7 +104,7 @@ describe("PullRequestCapabilities", () => {
     };
     const detail = {
       ...LIST_RESULT.entries[0],
-      workspaceRoot: "/workspace/slash-code",
+      workspaceRoot: "/workspace/slashcode",
       body: "",
       changedFiles: 1,
       mergedAt: null,

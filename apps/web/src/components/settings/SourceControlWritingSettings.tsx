@@ -5,13 +5,13 @@ import {
   type ProviderInstanceId,
   type ServerSettings,
   type SourceControlWritingStyleMode,
-} from "@t3tools/contracts";
-import { DEFAULT_UNIFIED_SETTINGS } from "@t3tools/contracts/settings";
-import { createModelSelection, pickModelSelection } from "@t3tools/shared/model";
+} from "@slashtools/contracts";
+import { DEFAULT_UNIFIED_SETTINGS } from "@slashtools/contracts/settings";
+import { createModelSelection, pickModelSelection } from "@slashtools/shared/model";
 import {
   resolveReviewGuideModelSelection,
   resolveSourceControlWriterModelSelection,
-} from "@t3tools/shared/serverSettings";
+} from "@slashtools/shared/serverSettings";
 import { msg, T, useGT, useMessages } from "gt-react";
 
 import {

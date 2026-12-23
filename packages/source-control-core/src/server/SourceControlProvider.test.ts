@@ -15,16 +15,16 @@ it("removes URL credentials, query parameters, and fragments from error transpor
 });
 
 it.each([
-  ["git@github.com:T3Tools/t3code.git", "T3Tools/slash-code"],
-  ["gitlab.com:T3Tools/platform/slash-code", "T3Tools/platform/slash-code"],
-  ["https://github.com/T3Tools/t3code.git", "T3Tools/slash-code"],
+  ["git@github.com:SlashTools/slashcode.git", "SlashTools/slashcode"],
+  ["gitlab.com:SlashTools/platform/slashcode", "SlashTools/platform/slashcode"],
+  ["https://github.com/SlashTools/slashcode.git", "SlashTools/slashcode"],
   ["https://dev.azure.com/Acme/My Project/_git/My Repo", "Acme/My Project/_git/My Repo"],
   ["ssh://git@git.example.test/Team Repos/My App.git", "Team Repos/My App"],
   ["https://dev azure.com/Acme/Repo", null],
   ["https://dev.azure.com/Acme/My\tProject/_git/My Repo", null],
   ["https://dev.azure.com/Acme/ /My Repo", null],
-  ["C:/repos/slash-code", null],
-  ["file:///tmp/T3Tools/t3code.git", null],
+  ["C:/repos/slashcode", null],
+  ["file:///tmp/SlashTools/slashcode.git", null],
 ])("reads the repository path of %s", (remoteUrl, expected) => {
   assert.strictEqual(repositoryPathFromRemoteUrl(remoteUrl), expected);
 });

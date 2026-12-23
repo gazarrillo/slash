@@ -235,8 +235,8 @@ describe("scoreThreadSearch", () => {
       ])[0],
     ).toBe("Slash Connect Tunnel Lifecycle Review");
     expect(
-      rankTitles("slash-code", [
-        thread("Fix sidebar lag", { ...busy, projectTitle: "slash-code", branch: "t3code/sidebar" }),
+      rankTitles("slash", [
+        thread("Fix sidebar lag", { ...busy, projectTitle: "slash-code", branch: "slashcode/sidebar" }),
         thread("Slash vs Gemini Token Volume", { projectTitle: "slophouse" }),
       ])[0],
     ).toBe("Slash vs Gemini Token Volume");
@@ -265,8 +265,8 @@ describe("scoreThreadSearch", () => {
       [],
     );
     // Words with digits still forgive one.
-    expect(rankTitles("t3coed", [thread("t3code perf audit"), thread("Other")])).toEqual([
-      "t3code perf audit",
+    expect(rankTitles("slashcoed", [thread("slashcode perf audit"), thread("Other")])).toEqual([
+      "slashcode perf audit",
     ]);
     expect(rankTitles("oath2", [thread("Fix oauth2 redirect")])).toEqual(["Fix oauth2 redirect"]);
     // A typo beats a mid-word accident: "ilde" is "idle", not the middle of "Builder".
@@ -523,7 +523,7 @@ describe("scoreThreadSearch with heavy use and loose input", () => {
       pullRequests: [
         {
           number: 22889,
-          references: ["gazarrillo/slash-code#22889", "https://github.com/pingdotgg/t3code/pull/22889"],
+          references: ["gazarrillo/slash#22889", "https://github.com/pingdotgg/t3code/pull/22889"],
         },
       ],
     });
@@ -557,17 +557,17 @@ describe("scoreThreadSearch with heavy use and loose input", () => {
     const issue = (displayKey: string, url: string) => ({
       displayKey,
       title: "Crash on start",
-      scope: "gazarrillo/slash-code",
+      scope: "gazarrillo/slash",
       url,
     });
     const linked = [
       thread("Shipped it", {
-        pullRequests: [pullRequest("gazarrillo/slash-code", 22889, `${url}/files`)],
+        pullRequests: [pullRequest("gazarrillo/slash", 22889, `${url}/files`)],
       }),
       thread("Crash report", { issues: [issue("#22889", `${issueUrl}#top`)] }),
     ];
     const others = [
-      thread("Longer number", { ...busy, pullRequests: [pullRequest("gazarrillo/slash-code", 228890)] }),
+      thread("Longer number", { ...busy, pullRequests: [pullRequest("gazarrillo/slash", 228890)] }),
       thread("Repo named issues", { pullRequests: [pullRequest("acme/issues", 7)] }),
       thread("Linear work", {
         issues: [issue("ENG-41", "https://linear.app/acme/issue/ENG-41/x")],
@@ -587,7 +587,7 @@ describe("scoreThreadSearch with heavy use and loose input", () => {
         ...linked,
       ]);
     };
-    for (const query of ["22889", "#22889", "gazarrillo/slash-code#22889"]) {
+    for (const query of ["22889", "#22889", "gazarrillo/slash#22889"]) {
       expect(rankWith(query).slice(0, 2), query).toEqual(["Shipped it", "Crash report"]);
     }
     for (const query of ["pr 22889", url, `${url}/files?w=1`]) {
@@ -603,7 +603,7 @@ describe("scoreThreadSearch with heavy use and loose input", () => {
     const unlinked = ["Shipped it", "Crash report", "Repo named issues"];
     for (const query of [
       `${url}abc`,
-      "gazarrillo/slash-code#22889 notes",
+      "gazarrillo/slash#22889 notes",
       "2288",
       "https://github.com/acme/issues/pull/8",
     ]) {
@@ -708,7 +708,7 @@ describe("lifecycle, automated-thread demotion, and project path helpers", () =>
   });
 
   it("trims home directory prefixes from project search paths without leaking usernames or dropping middle folders", () => {
-    expect(projectSearchPathTerm("/Users/theo/code/slash-code")).toBe("code/slash-code");
+    expect(projectSearchPathTerm("/Users/theo/code/slashcode")).toBe("code/slashcode");
     expect(projectSearchPathTerm("/Users/theo")).toBe("");
     expect(projectSearchPathTerm("/home/theo/slash-code")).toBe("slash-code");
     expect(projectSearchPathTerm("/home/theo")).toBe("");

@@ -30,29 +30,29 @@
   "10fc55c2db990ad7": "Slash utilisera le backend Windows pour ce lancement et réessaiera WSL au prochain démarrage de l’app.",
   "1d2cdba7f33a334f": "Le backend WSL n’a pas pu démarrer",
   "f11b32ac7732bbda": "Retour au backend Windows pour que Slash puisse s’ouvrir. Réactivez le backend WSL depuis Paramètres > Partage et accès une fois la distribution WSL réparée.",
-  "e1029ac9f5c38d54": "Un autre serveur Slash, comme le service en arrière-plan, utilise ce répertoire de données, ou un ancien service en arrière-plan est configuré pour lui. Arrêtez ce serveur ou essayez `slash update`. Si l’ancien lanceur ne peut pas se mettre à jour, exécutez `slash service uninstall` puis, si besoin, réinstallez avec `slash service install` depuis une CLI à jour. Utilisez `npx t3@latest` si `slash` est absent ou obsolète, et passez `--base-dir` avec le home Slash du service à chaque commande. Rouvrez ensuite Slash. Vous pouvez aussi définir un T3CODE_HOME distinct et vous appairer avec le serveur en cours d’exécution.",
-  "e3d9eae64fef946e": [
-    "Un autre serveur Slash, comme le service en arrière-plan, utilise ce répertoire de données, ou un ancien service en arrière-plan est configuré pour lui. Arrêtez ce serveur ou essayez `slash update`. Si l’ancien lanceur ne peut pas se mettre à jour, exécutez `slash service uninstall` puis, si besoin, réinstallez avec `slash service install` depuis une CLI à jour. Utilisez `npx t3@latest` si `slash` est absent ou obsolète, et passez `",
+  "f685234d1d61d618": "Un autre serveur Slash, comme le service en arrière-plan, utilise ce répertoire de données, ou un ancien service en arrière-plan est configuré pour lui. Arrêtez ce serveur ou essayez `slash update`. Si l’ancien lanceur ne peut pas se mettre à jour, exécutez `slash service uninstall` puis, si besoin, réinstallez avec `slash service install` depuis une CLI à jour. Utilisez `npx slash@latest` si `slash` est absent ou obsolète, et passez `--base-dir` avec le home Slash du service à chaque commande. Rouvrez ensuite Slash. Vous pouvez aussi définir un SLASHCODE_HOME distinct et vous appairer avec le serveur en cours d’exécution.",
+  "9f28ae8fc3eacbf5": [
+    "Un autre serveur Slash, comme le service en arrière-plan, utilise ce répertoire de données, ou un ancien service en arrière-plan est configuré pour lui. Arrêtez ce serveur ou essayez `slash update`. Si l’ancien lanceur ne peut pas se mettre à jour, exécutez `slash service uninstall` puis, si besoin, réinstallez avec `slash service install` depuis une CLI à jour. Utilisez `npx slash@latest` si `slash` est absent ou obsolète, et passez `",
     ["flag"],
-    "` à chaque commande. Rouvrez ensuite Slash. Vous pouvez aussi définir un T3CODE_HOME distinct et vous appairer avec le serveur en cours d’exécution."
+    "` à chaque commande. Rouvrez ensuite Slash. Vous pouvez aussi définir un SLASHCODE_HOME distinct et vous appairer avec le serveur en cours d’exécution."
   ],
-  "681d1f0f49e64d34": ["Le service en arrière-plan de Slash utilise ce home Slash (PID ", ["pid"], ", port ", ["port"], ", version ", ["version"], "). Arrêtez-le avec `", ["command"], "`, puis rouvrez Slash. Vous pouvez aussi définir un T3CODE_HOME distinct et vous appairer avec le serveur en cours d’exécution."],
-  "b141d752d9f71502": ["Le service en arrière-plan de Slash utilise ce home Slash (PID ", ["pid"], ", port ", ["port"], "). Arrêtez-le avec `", ["command"], "`, puis rouvrez Slash. Vous pouvez aussi définir un T3CODE_HOME distinct et vous appairer avec le serveur en cours d’exécution."],
-  "04813f1d14730858": [
+  "92d0b0d992e748da": ["Le service en arrière-plan de Slash utilise ce home Slash (PID ", ["pid"], ", port ", ["port"], ", version ", ["version"], "). Arrêtez-le avec `", ["command"], "`, puis rouvrez Slash. Vous pouvez aussi définir un SLASHCODE_HOME distinct et vous appairer avec le serveur en cours d’exécution."],
+  "3580a870bf3ad936": ["Le service en arrière-plan de Slash utilise ce home Slash (PID ", ["pid"], ", port ", ["port"], "). Arrêtez-le avec `", ["command"], "`, puis rouvrez Slash. Vous pouvez aussi définir un SLASHCODE_HOME distinct et vous appairer avec le serveur en cours d’exécution."],
+  "819689c05df0f74d": [
     "Un autre serveur Slash (par exemple `slash serve`, ou un serveur démarré via SSH) utilise ce home Slash (PID ",
     ["pid"],
     ", port ",
     ["port"],
     ", version ",
     ["version"],
-    "). Si une app Slash sur une autre machine l’a démarré via SSH, cette app le redémarre : supprimez ou déconnectez-y cet environnement SSH, ou quittez cette app. Arrêtez ensuite le serveur et rouvrez Slash. Vous pouvez aussi définir un T3CODE_HOME distinct et vous appairer avec le serveur en cours d’exécution."
+    "). Si une app Slash sur une autre machine l’a démarré via SSH, cette app le redémarre : supprimez ou déconnectez-y cet environnement SSH, ou quittez cette app. Arrêtez ensuite le serveur et rouvrez Slash. Vous pouvez aussi définir un SLASHCODE_HOME distinct et vous appairer avec le serveur en cours d’exécution."
   ],
-  "e65a6940cc4da5bf": [
+  "fb9f4b69e4cc2619": [
     "Un autre serveur Slash (par exemple `slash serve`, ou un serveur démarré via SSH) utilise ce home Slash (PID ",
     ["pid"],
     ", port ",
     ["port"],
-    "). Si une app Slash sur une autre machine l’a démarré via SSH, cette app le redémarre : supprimez ou déconnectez-y cet environnement SSH, ou quittez cette app. Arrêtez ensuite le serveur et rouvrez Slash. Vous pouvez aussi définir un T3CODE_HOME distinct et vous appairer avec le serveur en cours d’exécution."
+    "). Si une app Slash sur une autre machine l’a démarré via SSH, cette app le redémarre : supprimez ou déconnectez-y cet environnement SSH, ou quittez cette app. Arrêtez ensuite le serveur et rouvrez Slash. Vous pouvez aussi définir un SLASHCODE_HOME distinct et vous appairer avec le serveur en cours d’exécution."
   ],
   "8d0e24a49eef1cd1": "Vérifiez le serveur de développement et réessayez.",
   "84da4a267b180590": "Compilez l’application web dans ce dossier. La fenêtre se recharge dès que index.html apparaît.",
@@ -173,7 +173,7 @@
   "d0e24bc088b596e9": "Parcourir…",
   "823f1de841139edb": "N’utilisez que du code de confiance.",
   "bcc8af7701664bbc": "Cette interface et ses futures modifications peuvent accéder à vos environnements connectés et exécuter des commandes avec vos droits.",
-  "48401140c977ce04": "Utilisation à vos risques et périls. La responsabilité de T3 Tools est limitée.",
+  "48401140c977ce04": "Utilisation à vos risques et périls. La responsabilité de Slash est limitée.",
   "5b9857a9cd0e7a6f": "Conditions d’utilisation",
   "da5fddb339325f89": "Guide des interfaces personnalisées",
   "cb27bf7770f47446": "Faire confiance et utiliser",

@@ -1,4 +1,4 @@
-import { EnvironmentId, ProjectId, type AgentSessionProjectCandidate } from "@t3tools/contracts";
+import { EnvironmentId, ProjectId, type AgentSessionProjectCandidate } from "@slashtools/contracts";
 import { describe, expect, it } from "vite-plus/test";
 
 import {
@@ -47,18 +47,18 @@ describe("partitionOnboardingProjects", () => {
 
 describe("groupOnboardingProjects", () => {
   it("groups clones by origin, keeps local repos separate, and folds non-git folders away", () => {
-    const main = candidate("/code/slash-code", {
-      git: github("gazarrillo/slash-code"),
+    const main = candidate("/code/slashcode", {
+      git: github("gazarrillo/slash"),
       threadCount: 79,
       lastActiveAt: "2026-08-21T12:00:00.000Z",
     });
-    const clone = candidate("/code/clones/t3code-2", {
-      git: github("gazarrillo/slash-code"),
+    const clone = candidate("/code/clones/slashcode-2", {
+      git: github("gazarrillo/slash"),
       threadCount: 13,
       lastActiveAt: "2026-08-10T12:00:00.000Z",
     });
     const older = candidate("/code/fleet", {
-      git: github("t3dotgg/fleet"),
+      git: github("slashdotgg/fleet"),
       threadCount: 295,
       lastActiveAt: "2026-08-22T00:00:00.000Z",
     });
@@ -77,14 +77,14 @@ describe("groupOnboardingProjects", () => {
       })),
     ).toEqual([
       {
-        label: "t3dotgg/fleet",
+        label: "slashdotgg/fleet",
         paths: ["/code/fleet"],
         threadCount: 295,
         lastActiveAt: "2026-08-22T00:00:00.000Z",
       },
       {
-        label: "gazarrillo/slash-code",
-        paths: ["/code/slash-code", "/code/clones/t3code-2"],
+        label: "gazarrillo/slash",
+        paths: ["/code/slashcode", "/code/clones/slashcode-2"],
         threadCount: 92,
         lastActiveAt: "2026-08-21T12:00:00.000Z",
       },

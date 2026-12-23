@@ -2,7 +2,7 @@ import * as NodeSqlite from "node:sqlite";
 
 import * as NodeServices from "@effect/platform-node/NodeServices";
 import { expect, it } from "@effect/vitest";
-import * as HostProcess from "@t3tools/shared/HostProcess";
+import * as HostProcess from "@slashtools/shared/HostProcess";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
 import * as Layer from "effect/Layer";
@@ -36,7 +36,7 @@ it.each([1])("blocks legacy launcher protocol %i with exact recovery steps", (la
   const reason = result.status === "blocked" ? result.reason : "";
   expect(reason).toMatch(new RegExp(`\\b${launcherProtocol}\\b`));
   expect(reason).toMatch(new RegExp(`\\b${SERVICE_LAUNCHER_PROTOCOL}\\b`));
-  expect(reason).toContain("curl -fsSL https://raw.githubusercontent.com/gazarrillo/slash-code/main/scripts/install.sh | T3CODE_VERSION=9.8.7 sh");
+  expect(reason).toContain("curl -fsSL https://raw.githubusercontent.com/gazarrillo/slash/main/scripts/install.sh | SLASHCODE_VERSION=9.8.7 sh");
   expect(reason).toContain("~/.local/bin/slash service install");
   expect(reason).toContain("slash --version");
   expect(reason).toContain("which -a slash");
@@ -111,7 +111,7 @@ const makeDatabase = Effect.fn("makeDatabase")(function* () {
   const fs = yield* FileSystem.FileSystem;
   const path = yield* Path.Path;
   const databasePath = path.join(
-    yield* fs.makeTempDirectoryScoped({ prefix: "t3-preflight-" }),
+    yield* fs.makeTempDirectoryScoped({ prefix: "slash-preflight-" }),
     "statev2.sqlite",
   );
   const db = new NodeSqlite.DatabaseSync(databasePath);
@@ -137,7 +137,7 @@ const askPreflight = (
   }).pipe(
     Effect.provideService(HostProcess.Environment, {
       ...env,
-      ...(context === undefined ? {} : { T3_SERVICE_LAUNCHER_CONTEXT: context }),
+      ...(context === undefined ? {} : { SLASH_SERVICE_LAUNCHER_CONTEXT: context }),
     }),
     Effect.provide(Layer.fresh(TestConsole.layer)),
   );
@@ -163,7 +163,7 @@ it.layer(NodeServices.layer)("service preflight database", (it) => {
       "`slash update` in a Slash terminal, after an older launcher timed out",
       "ready",
       { ...launcher, update: timedOut },
-      { T3CODE_THREAD_ID: "thread-1" },
+      { SLASHCODE_THREAD_ID: "thread-1" },
     ],
     ["`slash update` in a plain shell", "ready", undefined, {}],
   ] as const)("an update of a small database asked for by %s is %s", ([, status, context, env]) =>
@@ -184,14 +184,14 @@ it.layer(NodeServices.layer)("service preflight database", (it) => {
       const trial = yield* trialUnderLauncher("/missing/statev2.sqlite", SERVICE_LAUNCHER_PROTOCOL);
       expect(trial !== undefined).toBe(expected);
     }).pipe(
-      Effect.provideService(HostProcess.Environment, { T3_SERVICE_LAUNCHER_CONTEXT: context }),
+      Effect.provideService(HostProcess.Environment, { SLASH_SERVICE_LAUNCHER_CONTEXT: context }),
     ),
   );
 
   // The steps must back up and update the home the service serves, not the shell's default.
   it.effect.each([
     ["a V1 server in the default home", ".slash", "state.sqlite"],
-    ["a V2 server in another home", "t3-work", "statev2.sqlite"],
+    ["a V2 server in another home", "slash-work", "statev2.sqlite"],
   ] as const)("the steps for %s name its database and home", ([, directory, file]) =>
     Effect.gen(function* () {
       const path = yield* Path.Path;
@@ -210,7 +210,7 @@ it.layer(NodeServices.layer)("service preflight database", (it) => {
   );
 
   it.effect.each([
-    ["a local update", undefined, { T3_SERVICE_LAUNCHER_CONTEXT: "" }],
+    ["a local update", undefined, { SLASH_SERVICE_LAUNCHER_CONTEXT: "" }],
     ["the server's request", SERVICE_LAUNCHER_PROTOCOL, undefined],
   ] as const)("the staged preflight of %s gets the right context", ([, protocol, expected]) =>
     Effect.gen(function* () {
@@ -236,7 +236,7 @@ it.layer(NodeServices.layer)("service preflight database", (it) => {
               };
             }),
         }),
-        runtime: { versionDir: "/slash", entryPath: "/t3/slash", sentinelPath: "/slash/.install-complete" },
+        runtime: { versionDir: "/slash", entryPath: "/slash/slash", sentinelPath: "/slash/.install-complete" },
         targetVersion: "9.8.7",
         databasePath: "/missing/statev2.sqlite",
         ...(protocol === undefined ? {} : { launcherProtocol: protocol }),
@@ -250,7 +250,7 @@ it.layer(NodeServices.layer)("service preflight database", (it) => {
       const fs = yield* FileSystem.FileSystem;
       const path = yield* Path.Path;
       const databasePath = path.join(
-        yield* fs.makeTempDirectoryScoped({ prefix: "t3-preflight-" }),
+        yield* fs.makeTempDirectoryScoped({ prefix: "slash-preflight-" }),
         "state.sqlite",
       );
       const db = new NodeSqlite.DatabaseSync(databasePath);

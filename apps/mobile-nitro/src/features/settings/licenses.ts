@@ -1,4 +1,4 @@
-import { foldSearchText } from "@t3tools/shared/path";
+import { foldSearchText } from "@slashtools/shared/path";
 import { msg, type Msg } from "gt-i18n";
 
 import type { MessageResolver } from "../../i18n/messages.ts";
@@ -114,9 +114,9 @@ export const NITRO_LICENSES: ReadonlyArray<LicenseEntry> = [
     noticeText: mitNotice("Copyright (c) Max Brunsfeld and tree-sitter contributors"),
   },
   {
-    key: "apple-speech-t3voice",
+    key: "apple-speech-slashvoice",
     name: "Apple Speech engine (adapted from @react-native-ai/apple)",
-    version: msg`vendored in ${{ module: "T3Voice" }}`,
+    version: msg`vendored in ${{ module: "SlashVoice" }}`,
     license: "MIT",
     source: "https://github.com/callstackincubator/ai",
     noticeText: mitNotice("Copyright (c) Callstack"),

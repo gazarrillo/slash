@@ -56,7 +56,7 @@ describe("Spec: Account Deletion and Mobile Telemetry", () => {
       });
 
       return story(
-        Story.External.setT3ChatLink(doomed, { email: "doomed@t3.chat", plan: "pro" }),
+        Story.External.setSlashChatLink(doomed, { email: "doomed@t3.chat", plan: "pro" }),
         Story.User.link(doomed, doomedBox),
         Story.User.listHostRequests(doomed),
         Story.ok(),
@@ -140,7 +140,7 @@ describe("Spec: Account Deletion and Mobile Telemetry", () => {
               const tunnelId = state.getLinkedHost(doomedBox).tunnelId!;
               expect(state.ctx.cloudflare.tunnels.get(tunnelId)?.deletedAt).not.toBeNull();
               expect(state.ctx.hookInbox.clearedEndpoints.length).toBeGreaterThanOrEqual(1);
-              expect(state.ctx.http.t3ChatUnlinks).toContain(doomed.userId);
+              expect(state.ctx.http.slashChatUnlinks).toContain(doomed.userId);
 
               const emptyChecks = yield* Effect.promise(() =>
                 Promise.all([

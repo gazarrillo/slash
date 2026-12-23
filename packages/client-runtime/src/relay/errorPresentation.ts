@@ -1,9 +1,9 @@
-import type { DpopFailureReason } from "@t3tools/contracts";
+import type { DpopFailureReason } from "@slashtools/contracts";
 import {
-  T3CHAT_PLAN_TUNNEL_LIMITS,
+  SlashCHAT_PLAN_TUNNEL_LIMITS,
   type RelayEnvironmentStatusResponse,
   type RelayProtectedError,
-} from "@t3tools/contracts/relay";
+} from "@slashtools/contracts/relay";
 import { mSource, msg } from "gt-i18n";
 import type { M } from "gt-i18n";
 
@@ -87,9 +87,9 @@ export function relayProtectedErrorText(error: RelayProtectedError): MarkedText 
           ]
         : [msg`Relay cannot provision the managed endpoint (${{ reason: error.reason }}).`];
     case "RelayEnvironmentLinkLimitExceededError":
-      return error.maxTunnels < T3CHAT_PLAN_TUNNEL_LIMITS.premier
+      return error.maxTunnels < SlashCHAT_PLAN_TUNNEL_LIMITS.premier
         ? [
-            msg`Relay refused the link: this account already has its maximum of ${{ maxTunnels: error.maxTunnels }} managed tunnels. Unlink an environment, or link a paid T3 Chat account in your Slash Connect account settings on web or desktop. Pro raises the default limit to ${{ pro: T3CHAT_PLAN_TUNNEL_LIMITS.pro }} and Premier to ${{ premier: T3CHAT_PLAN_TUNNEL_LIMITS.premier }}.`,
+            msg`Relay refused the link: this account already has its maximum of ${{ maxTunnels: error.maxTunnels }} managed tunnels. Unlink an environment, or link a paid T3 Chat account in your Slash Connect account settings on web or desktop. Pro raises the default limit to ${{ pro: SlashCHAT_PLAN_TUNNEL_LIMITS.pro }} and Premier to ${{ premier: SlashCHAT_PLAN_TUNNEL_LIMITS.premier }}.`,
           ]
         : [
             msg`Relay refused the link: this account already has its maximum of ${{ maxTunnels: error.maxTunnels }} managed tunnels. Unlink an environment to free one up.`,

@@ -2,8 +2,8 @@ import { useGT } from "gt-react-native";
 import { ScreenScrollView as ScrollView } from "../../components/ui/ScreenScrollView";
 import { useNavigation } from "@react-navigation/native";
 import { useAtomValue } from "@effect/atom-react";
-import { managedRelaySessionAtom } from "@t3tools/client-runtime/relay";
-import type { EnvironmentId } from "@t3tools/contracts";
+import { managedRelaySessionAtom } from "@slashtools/client-runtime/relay";
+import type { EnvironmentId } from "@slashtools/contracts";
 import { useRef, useState } from "react";
 import { View } from "react-native";
 import { RefreshControl } from "../../components/ui/RefreshControl";
@@ -147,7 +147,7 @@ export function SettingsEnvironmentsRouteScreen() {
         {pinnedEnvironments.length > 0 ? (
           <View collapsable={false} className="mb-5 gap-3">
             <View className="px-1">
-              <Text className="text-sm font-t3-bold text-foreground-muted">
+              <Text className="text-sm font-slash-bold text-foreground-muted">
                 {gt({ context: "section heading for pinned environments" })`Pinned`.toUpperCase()}
               </Text>
             </View>
@@ -171,7 +171,7 @@ export function SettingsEnvironmentsRouteScreen() {
           <View collapsable={false} className={pinnedEnvironments.length > 0 ? "gap-3" : undefined}>
             {pinnedEnvironments.length > 0 ? (
               <View className="px-1">
-                <Text className="text-sm font-t3-bold text-foreground-muted">
+                <Text className="text-sm font-slash-bold text-foreground-muted">
                   {gt({
                     context: "section heading for unpinned environments",
                   })`Other environments`.toUpperCase()}

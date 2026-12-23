@@ -1,5 +1,5 @@
-import { AgentFeedbackKind, AgentFeedbackTrace } from "@t3tools/contracts";
-import { resolveT3McpToolId } from "@t3tools/shared/t3McpToolPresentation";
+import { AgentFeedbackKind, AgentFeedbackTrace } from "@slashtools/contracts";
+import { resolveSlashMcpToolId } from "@slashtools/shared/slashMcpToolPresentation";
 import * as Effect from "effect/Effect";
 import * as Schema from "effect/Schema";
 import * as Struct from "effect/Struct";
@@ -64,7 +64,7 @@ export const FeedbackSubmitResult = Schema.Struct({
 export const FEEDBACK_AWAITING_APPROVAL_NOTE =
   "The user sees this report in a card and chooses there whether to send it and whether to include the conversation. Nothing is sent until they do, and you will not learn their choice. Do not wait for it or send it another way. Call again only if the user asks to change it; that shows a new card.";
 
-/** What `t3_feedback` answers for a requested report: shown to the user, not yet sent. */
+/** What `slash_feedback` answers for a requested report: shown to the user, not yet sent. */
 export const FeedbackAwaitingApproval = Schema.Struct({
   status: Schema.Literal("awaiting_approval"),
   note: Schema.String,
@@ -134,9 +134,9 @@ export class FeedbackStorageError extends Schema.TaggedError<FeedbackStorageErro
 export const FEEDBACK_CLI_CLIENT_LABEL = "slash feedback cli";
 
 /** Listed `slash` command paths a report may name. */
-const T3_CLI_COMMANDS: ReadonlyArray<string> = [
-  "t3",
-  "t3 help",
+const SLASH_CLI_COMMANDS: ReadonlyArray<string> = [
+  "slash",
+  "slash help",
   "slash serve",
   "slash app",
   "slash pair",
@@ -167,12 +167,12 @@ const T3_CLI_COMMANDS: ReadonlyArray<string> = [
   "slash project add",
   "slash project remove",
   "slash project rename",
-  "t3 thread",
+  "slash thread",
   "slash thread list",
   "slash thread start",
   "slash thread send",
-  "t3 thread show",
-  "t3 thread configure",
+  "slash thread show",
+  "slash thread configure",
   "slash usage",
   "slash usage limits",
   "slash usage tokens",
@@ -234,15 +234,15 @@ export type FeedbackInput = typeof FeedbackInput.Type;
 export type FeedbackReport = typeof FeedbackReport.Type;
 
 // The shared resolver knows the presented tools; the prefix covers the rest, such as these.
-// Codex also registers `t3-code-direct` for Slash tools it keeps out of Code Mode.
-const T3_PREFIX = /^(?:mcp[-_]{1,2})?t3[-_]?code(?:[-_]direct)?(?:_{1,2}|[.:/])/iu;
+// Codex also registers `slash-code-direct` for Slash tools it keeps out of Code Mode.
+const SLASH_PREFIX = /^(?:mcp[-_]{1,2})?slash[-_]?code(?:[-_]direct)?(?:_{1,2}|[.:/])/iu;
 
 /** The bare name of a registered Slash tool however a provider prefixed it, else undefined. */
-export const resolveT3ToolName = (name: string, toolNames: ReadonlyArray<string>) => {
-  const tool = resolveT3McpToolId(name) ?? name.replace(T3_PREFIX, "");
+export const resolveSlashToolName = (name: string, toolNames: ReadonlyArray<string>) => {
+  const tool = resolveSlashMcpToolId(name) ?? name.replace(SLASH_PREFIX, "");
   if (toolNames.includes(tool)) return tool;
-  // OpenCode 2 prefixes tools with `t3-code-<thread>_`, underscores and all: the longest name wins.
-  if (!/^t3-code-/iu.test(name)) return undefined;
+  // OpenCode 2 prefixes tools with `slash-code-<thread>_`, underscores and all: the longest name wins.
+  if (!/^slash-code-/iu.test(name)) return undefined;
   return toolNames
     .filter((candidate) => name.endsWith(`_${candidate}`))
     .toSorted((a, b) => b.length - a.length)[0];
@@ -255,6 +255,6 @@ export const resolveT3ToolName = (name: string, toolNames: ReadonlyArray<string>
  */
 export const resolveFeedbackSubject = (value: string, toolNames: ReadonlyArray<string>) => {
   const subject = value.trim();
-  if (T3_CLI_COMMANDS.includes(subject)) return subject;
-  return resolveT3ToolName(subject, toolNames) ?? "general";
+  if (SLASH_CLI_COMMANDS.includes(subject)) return subject;
+  return resolveSlashToolName(subject, toolNames) ?? "general";
 };

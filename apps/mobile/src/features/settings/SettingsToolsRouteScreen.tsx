@@ -1,5 +1,5 @@
 import { useAtomValue } from "@effect/atom-react";
-import type { McpServerFormMode } from "@t3tools/client-runtime/mcp-server-form";
+import type { McpServerFormMode } from "@slashtools/client-runtime/mcp-server-form";
 import {
   agentMcpServerList,
   ALL_AGENTS,
@@ -8,7 +8,7 @@ import {
   GATEWAY_OFF_MESSAGES,
   gatewayOffImpact,
   groupMcpServers,
-  isAgentMcpServerInT3,
+  isAgentMcpServerInSlash,
   configOf,
   MCP_SERVER_GROUP_LABELS,
   mcpFailureKey,
@@ -25,14 +25,14 @@ import {
   removeMcpServerCopy,
   type McpServerFailure,
   type McpServerSource,
-} from "@t3tools/client-runtime/tools-settings";
-import { errorDisplayMessage } from "@t3tools/client-runtime/errors";
+} from "@slashtools/client-runtime/tools-settings";
+import { errorDisplayMessage } from "@slashtools/client-runtime/errors";
 import {
   type AtomCommandResult,
   isAtomCommandInterrupted,
   squashAtomCommandFailure,
-} from "@t3tools/client-runtime/state/runtime";
-import { writeAgentMcpServerOff } from "@t3tools/client-runtime/state/server";
+} from "@slashtools/client-runtime/state/runtime";
+import { writeAgentMcpServerOff } from "@slashtools/client-runtime/state/server";
 import {
   type AgentMcpServer,
   AuthSettingsWriteScope,
@@ -42,8 +42,8 @@ import {
   type McpServerConfig,
   type ProjectId,
   suggestMcpServerName,
-} from "@t3tools/contracts";
-import { isAgentMcpServerOff } from "@t3tools/shared/agentTools";
+} from "@slashtools/contracts";
+import { isAgentMcpServerOff } from "@slashtools/shared/agentTools";
 import { useGT, useMessages } from "gt-react-native";
 import { useNavigation } from "@react-navigation/native";
 import { useEffect, useRef, useState, type ReactNode } from "react";
@@ -466,7 +466,7 @@ function McpServerSection(props: {
   const added = query.data?.servers.find((server) => server.name === props.signInNext);
   const signInAdded = added !== undefined && canManage && offersMcpSignIn(added);
   const addedName = added?.name;
-  // oxlint-disable-next-line t3code/no-unreasoned-state-sync -- the sign-in a save asked for starts once the environment reports the new server's status
+  // oxlint-disable-next-line slashcode/no-unreasoned-state-sync -- the sign-in a save asked for starts once the environment reports the new server's status
   useEffect(() => {
     if (addedName === undefined) return;
     onSignInNextHandled?.();
@@ -836,7 +836,7 @@ function AgentMcpServerSection(props: {
           hitSlop={12}
           className="flex-row items-center gap-1 px-2 active:opacity-60"
         >
-          <Text textRole="footnote" className="font-t3-medium text-primary-text">
+          <Text textRole="footnote" className="font-slash-medium text-primary-text">
             {shownLabel}
           </Text>
           <SymbolView
@@ -857,7 +857,7 @@ function AgentMcpServerSection(props: {
         />
       ) : null}
       {servers.map((server) => {
-        const added = isAgentMcpServerInT3(server, settings.mcpServers);
+        const added = isAgentMcpServerInSlash(server, settings.mcpServers);
         const off = isOff(server.name);
         const summary =
           server.transport === undefined
@@ -1077,7 +1077,7 @@ function RowAction(props: {
       onPress={props.onPress}
     >
       <Text
-        className={`text-sm font-t3-medium ${props.tone === "danger" ? "text-danger-foreground" : "text-primary-text"}`}
+        className={`text-sm font-slash-medium ${props.tone === "danger" ? "text-danger-foreground" : "text-primary-text"}`}
       >
         {props.label}
       </Text>

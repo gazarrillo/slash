@@ -1,4 +1,4 @@
-import { SourceControlProviderKind } from "@t3tools/contracts";
+import { SourceControlProviderKind } from "@slashtools/contracts";
 import {
   ProjectId,
   type PullRequestCheck,
@@ -7,14 +7,14 @@ import {
   type PullRequestDetailView,
   type PullRequestReviewThread,
   type ThreadPullRequestLink,
-} from "@t3tools/contracts";
+} from "@slashtools/contracts";
 import * as Cause from "effect/Cause";
 import { AsyncResult } from "effect/reactivity";
 import { describe, expect, it } from "vite-plus/test";
 import {
   formatComposerContextReference,
   projectComposerContextForProvider,
-} from "@t3tools/shared/composerContextReferences";
+} from "@slashtools/shared/composerContextReferences";
 import {
   reviewCommentContextLabel,
   reviewCommentContextRecord,
@@ -819,7 +819,7 @@ describe("pull request panel context beside a thread", () => {
     overrides: Partial<ThreadPullRequestLink> = {},
   ): ThreadPullRequestLink => ({
     host: "github.com",
-    repository: "gazarrillo/slash-code",
+    repository: "gazarrillo/slash",
     number,
     url: `https://github.com/pingdotgg/t3code/pull/${number}`,
     source: "manual",
@@ -834,7 +834,7 @@ describe("pull request panel context beside a thread", () => {
   ) => ({
     projectId: "proj-a",
     host: "github.com",
-    repository: "gazarrillo/slash-code",
+    repository: "gazarrillo/slash",
     number,
     ...overrides,
   });
@@ -849,7 +849,7 @@ describe("pull request panel context beside a thread", () => {
     ],
     linkedPullRequest: {
       projectId: "proj-a",
-      repository: "gazarrillo/slash-code",
+      repository: "gazarrillo/slash",
       number: 10856,
       url: "https://github.com/pingdotgg/t3code/pull/10856",
     },
@@ -872,7 +872,7 @@ describe("pull request panel context beside a thread", () => {
   describe("the Pull request entry's target", () => {
     const legacy = (number: number) => ({
       projectId: ProjectId.make("proj-a"),
-      repository: "gazarrillo/slash-code",
+      repository: "gazarrillo/slash",
       number,
       url: `https://github.com/pingdotgg/t3code/pull/${number}`,
     });

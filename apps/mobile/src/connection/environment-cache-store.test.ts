@@ -3,7 +3,7 @@ import {
   COMPACT_THREAD_CACHE_SCHEMA_VERSION,
   type ConnectionPersistenceError,
   StoredOrchestrationThreadSnapshot,
-} from "@t3tools/client-runtime/platform";
+} from "@slashtools/client-runtime/platform";
 import {
   CommandId,
   EnvironmentId,
@@ -15,7 +15,7 @@ import {
   type OrchestrationV2ShellSnapshot,
   type OrchestrationV2ThreadDetailSnapshot,
   type ThreadPullRequestLink,
-} from "@t3tools/contracts";
+} from "@slashtools/contracts";
 import { describe, expect, it, vi } from "@effect/vitest";
 import * as DateTime from "effect/DateTime";
 import * as Effect from "effect/Effect";
@@ -307,7 +307,7 @@ function storedServerConfig(cwd: string) {
         policy: "loopback-browser",
         bootstrapMethods: [],
         sessionMethods: ["browser-session-cookie"],
-        sessionCookieName: "t3_session",
+        sessionCookieName: "slash_session",
       },
       cwd,
       keybindingsConfigPath: "/tmp/keybindings.json",
@@ -568,7 +568,7 @@ describe("mobile SQLite environment cache store", () => {
       );
       const link: ThreadPullRequestLink = {
         host: "github.com",
-        repository: "gazarrillo/slash-code",
+        repository: "gazarrillo/slash",
         number: 42,
         url: "https://github.com/pingdotgg/t3code/pull/42",
         source: "agent",

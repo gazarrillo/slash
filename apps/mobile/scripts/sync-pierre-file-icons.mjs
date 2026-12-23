@@ -14,7 +14,7 @@ const webIconSource = NodeFS.readFileSync(
   NodePath.join(repositoryRoot, "apps/web/src/pierre-icons.ts"),
   "utf8",
 );
-const customSprite = webIconSource.match(/const T3_FILE_ICON_SPRITE = `([\s\S]*?)`;/)?.[1];
+const customSprite = webIconSource.match(/const SLASH_FILE_ICON_SPRITE = `([\s\S]*?)`;/)?.[1];
 
 if (!customSprite) {
   throw new Error("Could not read the Slash Pierre icon sprite from apps/web/src/pierre-icons.ts");
@@ -87,17 +87,17 @@ const colors = {
 };
 
 const customIcons = {
-  agents: "t3-file-icon-agents",
-  csharp: "t3-file-icon-csharp",
-  elixir: "t3-file-icon-elixir",
-  javascript_test: "t3-file-icon-javascript-test",
-  kotlin: "t3-file-icon-kotlin",
-  objc: "t3-file-icon-objc",
-  pnpm: "t3-file-icon-pnpm",
-  rolldown: "t3-file-icon-rolldown",
-  typescript_test: "t3-file-icon-typescript-test",
-  video: "t3-file-icon-video",
-  vitest: "t3-file-icon-vitest",
+  agents: "slash-file-icon-agents",
+  csharp: "slash-file-icon-csharp",
+  elixir: "slash-file-icon-elixir",
+  javascript_test: "slash-file-icon-javascript-test",
+  kotlin: "slash-file-icon-kotlin",
+  objc: "slash-file-icon-objc",
+  pnpm: "slash-file-icon-pnpm",
+  rolldown: "slash-file-icon-rolldown",
+  typescript_test: "slash-file-icon-typescript-test",
+  video: "slash-file-icon-video",
+  vitest: "slash-file-icon-vitest",
 };
 
 function symbolFromSprite(sprite, id) {

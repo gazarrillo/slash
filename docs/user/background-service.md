@@ -22,27 +22,27 @@ Install the `slash` CLI first ([Command line](./install.md#command-line)), then 
 
 ## Local network access
 
-With Slash Connect on, your signed-in desktop and mobile apps connect directly over your LAN or Tailscale when they can reach the host there, and through Slash Connect otherwise. There is nothing to turn on. A Linux virtual machine opens only Tailscale by itself, because its other network can belong to a hosting provider. If it is on your own LAN, run `slash up --lan`. Direct connections use plain HTTP, so on a network you don't trust, add `T3CODE_HOST=127.0.0.1` to `service.env` to keep every connection inside Slash Connect. Hosted `app.slash-code.invalid` always uses Slash Connect.
+With Slash Connect on, your signed-in desktop and mobile apps connect directly over your LAN or Tailscale when they can reach the host there, and through Slash Connect otherwise. There is nothing to turn on. A Linux virtual machine opens only Tailscale by itself, because its other network can belong to a hosting provider. If it is on your own LAN, run `slash up --lan`. Direct connections use plain HTTP, so on a network you don't trust, add `SLASHCODE_HOST=127.0.0.1` to `service.env` to keep every connection inside Slash Connect. Hosted `app.slash-code.invalid` always uses Slash Connect.
 
-To pair devices over your LAN or tailnet without Slash Connect, run `slash up --lan` (sets `T3CODE_LAN=true` in `service.env`), or `slash up --no-lan` to stop. `T3CODE_HOST` overrides `T3CODE_LAN`.
+To pair devices over your LAN or tailnet without Slash Connect, run `slash up --lan` (sets `SLASHCODE_LAN=true` in `service.env`), or `slash up --no-lan` to stop. `SLASHCODE_HOST` overrides `SLASHCODE_LAN`.
 
 ## Configure the service environment
 
 Add `KEY=VALUE` entries to `service.env` in your Slash home directory (`~/.slash/service.env` by default). Values are literal (quote spaces or `#`; no shell expansion) and survive installs and updates.
 
 ```dotenv
-T3CODE_PORT=3773
-T3CODE_HOST=127.0.0.1
+SLASHCODE_PORT=3773
+SLASHCODE_HOST=127.0.0.1
 ```
 
-- `PATH`, `T3CODE_HOME`, `T3_BOOT_SERVICE_UNIT`, and `T3_SERVICE_LAUNCHER_CONTEXT` cannot be overridden here.
+- `PATH`, `SLASHCODE_HOME`, `SLASH_BOOT_SERVICE_UNIT`, and `SLASH_SERVICE_LAUNCHER_CONTEXT` cannot be overridden here.
 - Run `slash service restart` after editing (and `chmod 600 ~/.slash/service.env` if it holds secrets).
 
 ## Platform support
 
 - **Linux**: Requires systemd user services with lingering enabled so Slash starts at boot and survives logout.
 - **macOS**: Starts at login, stops at logout. Keep the Mac logged in and awake for unattended access. If agents can't read Desktop/Documents/Downloads, grant Full Disk Access to the `slash` path in `~/Library/LaunchAgents/io.github.gazarrillo.slashcode.service.plist`. That path stays the same across updates, so the grant carries over; a service installed by an older version moves to it on its next update and needs the grant once more.
-- **Windows**: Runs windowless via Task Scheduler (`t3code-<domain>-<user>`) while signed in and auto-restarts on exit. Lock the screen instead of signing out for unattended access.
+- **Windows**: Runs windowless via Task Scheduler (`slashcode-<domain>-<user>`) while signed in and auto-restarts on exit. Lock the screen instead of signing out for unattended access.
 
 > Note: Signing out of Slash Connect does not stop or uninstall the background service.
 
@@ -86,7 +86,7 @@ Run `slash service status` on the host to see the log path and health checks:
 | `service-disabled` / `service-stopped` | Check the log and `systemctl --user status slash-code.service`, then run `slash service install`.                                                      |
 | `restart-pending`                      | Run `slash service restart` to switch to the newly installed version.                                                                              |
 
-For Slash Connect issues, see [Slash Connect troubleshooting](./t3-connect-troubleshooting.md).
+For Slash Connect issues, see [Slash Connect troubleshooting](./slash-connect-troubleshooting.md).
 
 ## Reclaim database space
 

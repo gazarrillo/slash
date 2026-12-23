@@ -1,7 +1,7 @@
 import * as NodeCrypto from "@effect/platform-node/NodeCrypto";
 import * as NodeServices from "@effect/platform-node/NodeServices";
 import { assert, describe, it } from "@effect/vitest";
-import type { ManagedPolicyDocument, ManagedPolicyRemote } from "@t3tools/contracts";
+import type { ManagedPolicyDocument, ManagedPolicyRemote } from "@slashtools/contracts";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
 import * as HttpClient from "effect/http/HttpClient";
@@ -359,7 +359,7 @@ describe("readManagedPolicy", () => {
         const product = value("ProductName");
         assert.match(product?.type === "REG_SZ" ? product.data : "", /Windows/);
         assert.equal(value("CurrentMajorVersionNumber")?.type, "REG_DWORD");
-        assert.isUndefined(yield* registry.readMachineKey("SOFTWARE\\T3CodeNoSuchKey"));
+        assert.isUndefined(yield* registry.readMachineKey("SOFTWARE\\SlashCodeNoSuchKey"));
         const windows = yield* registry.readMachineKey(
           "SOFTWARE\\Microsoft\\Windows\\CurrentVersion",
         );
@@ -375,7 +375,7 @@ describe("readManagedPolicy", () => {
 });
 
 it.layer(Layer.mergeAll(NodeServices.layer, NodeCrypto.layer))("resolveRemotePolicy", (it) => {
-  const url = "https://it.example/t3.jwt";
+  const url = "https://it.example/slash.jwt";
   const strict: ManagedPolicyDocument = {
     schemaVersion: 1,
     organization: "Example Corp",
@@ -387,7 +387,7 @@ it.layer(Layer.mergeAll(NodeServices.layer, NodeCrypto.layer))("resolveRemotePol
     Effect.gen(function* () {
       const fs = yield* FileSystem.FileSystem;
       const path = yield* Path.Path;
-      const home = yield* fs.makeTempDirectoryScoped({ prefix: "t3-remote-policy-" });
+      const home = yield* fs.makeTempDirectoryScoped({ prefix: "slash-remote-policy-" });
       const keyPair = Effect.gen(function* () {
         const pair = yield* Jwk.generateKeyPair({ algorithm: "EdDSA" });
         return {
@@ -474,9 +474,9 @@ it.layer(Layer.mergeAll(NodeServices.layer, NodeCrypto.layer))("resolveRemotePol
       }
       assert.deepEqual(yield* resolve(yield* sign(next, draft), true), draft);
 
-      const t3Home = path.join(home, ".slash");
-      for (const name of yield* fs.readDirectory(t3Home)) {
-        yield* fs.writeFileString(path.join(t3Home, name), yield* sign(user));
+      const slashHome = path.join(home, ".slash");
+      for (const name of yield* fs.readDirectory(slashHome)) {
+        yield* fs.writeFileString(path.join(slashHome, name), yield* sign(user));
       }
       assert.equal(yield* resolve(undefined), "unrestricted");
       assert.equal(yield* resolve(undefined, true), "refused");

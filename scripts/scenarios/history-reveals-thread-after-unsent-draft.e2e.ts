@@ -2,18 +2,18 @@ import { expect } from "e2e";
 import * as Effect from "effect/Effect";
 import * as Stream from "effect/Stream";
 
-import { T3_HOME } from "../e2e.config.ts";
-import { rpcClient, runPromise, test, WEB } from "./t3.ts";
+import { SLASH_HOME } from "../e2e.config.ts";
+import { rpcClient, runPromise, test, WEB } from "./slash.ts";
 
 test(
   "Going back from an unsent draft reveals the reopened thread in the sidebar",
   WEB,
-  async ({ t3, app, browser, screen }) => {
-    const project = await t3.project("first-project");
-    await t3.project("other-project");
+  async ({ slash, app, browser, screen }) => {
+    const project = await slash.project("first-project");
+    await slash.project("other-project");
     await runPromise(
       Effect.gen(function* () {
-        const client = yield* rpcClient(T3_HOME, app.baseUrl);
+        const client = yield* rpcClient(SLASH_HOME, app.baseUrl);
         yield* client.subscribeServerConfig({}).pipe(
           Stream.filter((event) => {
             const providers =
@@ -32,12 +32,12 @@ test(
         );
       }).pipe(Effect.scoped, Effect.timeout("30 seconds")),
     );
-    const thread = await t3.thread({
+    const thread = await slash.thread({
       project,
       title: "First project conversation",
       messages: ["Resume earlier work"],
     });
-    await t3.open(thread);
+    await slash.open(thread);
 
     const threadRow = browser.locator(`[data-sidebar-row$=":${thread.threadId}"]`);
     await threadRow.waitFor({ timeout: 120_000 });

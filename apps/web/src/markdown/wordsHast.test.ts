@@ -8,7 +8,7 @@ import {
   wordsHast,
   type WordsHastOptions,
 } from "./wordsHast";
-import { splitMarkdown } from "@t3tools/shared/markdownChunks";
+import { splitMarkdown } from "@slashtools/shared/markdownChunks";
 
 const ASSISTANT: WordsHastOptions = {
   math: false,

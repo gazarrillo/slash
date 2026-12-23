@@ -1,5 +1,5 @@
-import type { VcsRef } from "@t3tools/contracts";
-import { refSearchMatches } from "@t3tools/shared/git";
+import type { VcsRef } from "@slashtools/contracts";
+import { refSearchMatches } from "@slashtools/shared/git";
 
 export interface BaseRefChoice {
   readonly id: string;

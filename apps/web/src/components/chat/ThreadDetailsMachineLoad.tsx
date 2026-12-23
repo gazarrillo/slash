@@ -3,8 +3,8 @@ import {
   type HostStorageSummary,
   percentOf,
   summarizeHostStorage,
-} from "@t3tools/client-runtime/host-storage";
-import type { EnvironmentId, HostPressureLevel, HostResourcesSnapshot } from "@t3tools/contracts";
+} from "@slashtools/client-runtime/host-storage";
+import type { EnvironmentId, HostPressureLevel, HostResourcesSnapshot } from "@slashtools/contracts";
 import { AsyncResult, Atom } from "effect/reactivity";
 import { useGT, plural, part } from "gt-react";
 import { use, useState, useSyncExternalStore } from "react";
@@ -50,7 +50,7 @@ function DiskTooltip({
   const diskCount = storage.disks.length;
   const hasWarning = diskPressure === "severe" || diskPressure === "elevated";
   const warningFreeBytes =
-    storage.primarySource === "t3"
+    storage.primarySource === "slash"
       ? pressureFreeBytes != null
         ? Math.min(storage.primary.freeBytes, pressureFreeBytes)
         : storage.primary.freeBytes
@@ -126,7 +126,7 @@ function DiskTooltip({
                 >
                   {disk.displayName}
                 </span>
-                {disk.isT3Storage ? (
+                {disk.isSlashStorage ? (
                   <span className="shrink-0 text-3xs text-muted-foreground">Slash</span>
                 ) : null}
               </span>

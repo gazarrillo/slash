@@ -1,4 +1,4 @@
-import { ScheduledTaskId } from "@t3tools/contracts";
+import { ScheduledTaskId } from "@slashtools/contracts";
 import { describe, expect, it } from "vite-plus/test";
 
 import {
@@ -26,16 +26,16 @@ function forward(position: ComposerPromptHistoryPosition | null, currentPrompt: 
 describe("recallableComposerPrompt", () => {
   it("removes canonical references without restoring dangling chips", () => {
     const sent =
-      "Look at [Terminal](t3-context://v1/terminal/term-1) please\n    indented  code\n![image](t3-context://v1/image/img-1)";
+      "Look at [Terminal](slash-context://v1/terminal/term-1) please\n    indented  code\n![image](slash-context://v1/image/img-1)";
     expect(recallableComposerPrompt(sent)).toBe("Look at please\n    indented  code");
-    expect(recallableComposerPrompt("![image](t3-context://v1/image/img-1)")).toBe("");
+    expect(recallableComposerPrompt("![image](slash-context://v1/image/img-1)")).toBe("");
   });
 
   it("keeps the first line's indentation", () => {
     const code = '    if ready:\n        print("go")';
     expect(recallableComposerPrompt(code)).toBe(code);
     expect(recallableComposerPrompt(`Ultrathink:\n${code}`)).toBe(code);
-    expect(recallableComposerPrompt(`![image](t3-context://v1/image/img-1)\n${code}`)).toBe(code);
+    expect(recallableComposerPrompt(`![image](slash-context://v1/image/img-1)\n${code}`)).toBe(code);
   });
 
   it("strips only real trailing review comments", () => {

@@ -1,14 +1,14 @@
 # CLI reference (`slash`)
 
-The `slash` command runs and manages Slash servers, background services, remote access, threads, workflows, and diagnostics. Run `slash --help` or `t3 <command> --help` for full flags.
+The `slash` command runs and manages Slash servers, background services, remote access, threads, workflows, and diagnostics. Run `slash --help` or `slash <command> --help` for full flags.
 
-See [Install Slash](./install.md#command-line) for installation (`curl -fsSL https://raw.githubusercontent.com/gazarrillo/slash-code/main/scripts/install.sh | sh`, `irm https://raw.githubusercontent.com/gazarrillo/slash-code/main/scripts/install.ps1 | iex`, or `npx slash-code@latest`).
+See [Install Slash](./install.md#command-line) for installation (`curl -fsSL https://raw.githubusercontent.com/gazarrillo/slash/main/scripts/install.sh | sh`, `irm https://raw.githubusercontent.com/gazarrillo/slash/main/scripts/install.ps1 | iex`, or `npx slash-code@latest`).
 
 ## Running and connecting
 
 | Command                  | Description                                                                                                                      |
 | ------------------------ | -------------------------------------------------------------------------------------------------------------------------------- |
-| `t3 [path]` / `slash start` | Start a foreground server and open the web app (optionally in a project directory).                                              |
+| `slash [path]` / `slash start` | Start a foreground server and open the web app (optionally in a project directory).                                              |
 | `slash serve`               | Start the server without opening a browser (`--lan`, `--tailscale-serve`, `--host`, `--port`, `--base-dir`).                     |
 | `slash app [path]`          | Open a directory as a project/thread in the running desktop app.                                                                 |
 | `slash up`                  | Interactive setup for remote access (Slash Connect and/or LAN) plus background service (`--connect`, `--lan`, `--no-lan`, `--yes`). |
@@ -29,7 +29,7 @@ See [Install Slash](./install.md#command-line) for installation (`curl -fsSL htt
 
 | Command       | Description                                                                                                                                                                                                                |
 | ------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `t3 thread`   | Script threads on the host (`start`, `send`, `show`, `configure`, `list`; supports `--wait`, `--json`, `--worktree`, `--provider`, `--model`, `--option`). See [Host scripts](./outside-agents.md#host-scripts-t3-thread). |
+| `slash thread`   | Script threads on the host (`start`, `send`, `show`, `configure`, `list`; supports `--wait`, `--json`, `--worktree`, `--provider`, `--model`, `--option`). See [Host scripts](./outside-agents.md#host-scripts-slash-thread). |
 | `slash project`  | Manage projects on the host (e.g. `slash project add <path> --track <folder>`).                                                                                                                                               |
 | `slash workflow` | Start and steer durable workflows (`start`, `list`, `show`, `resume`, `cancel`, `questions`, `signal`, `withdraw`, `hooks`, `store`). See [Workflows](./workflows.md).                                                     |
 

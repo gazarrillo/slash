@@ -1,4 +1,4 @@
-const DEFAULT_MARKETING_SITE_URL = "https://github.com/gazarrillo/slash-code";
+const DEFAULT_MARKETING_SITE_URL = "https://github.com/gazarrillo/slash";
 
 function resolveMarketingSiteUrl(override: string | undefined): URL {
   try {

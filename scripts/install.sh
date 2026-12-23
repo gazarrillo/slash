@@ -2,41 +2,41 @@
 # Installs the Slash CLI from a GitHub Release archive. Needs only sh, tar,
 # sha256sum or shasum, and curl or wget; no Node, npm, or compiler.
 #
-#   curl -fsSL https://raw.githubusercontent.com/gazarrillo/slash-code/main/scripts/install.sh | sh
+#   curl -fsSL https://raw.githubusercontent.com/gazarrillo/slash/main/scripts/install.sh | sh
 #
 # Environment:
-#   T3CODE_CHANNEL           release train to follow: stable, nightly, or preview
+#   SLASHCODE_CHANNEL           release train to follow: stable, nightly, or preview
 #                            (default: stable; preview is a maintainers' test train)
-#   T3CODE_VERSION           exact version to install (overrides T3CODE_CHANNEL)
-#   T3CODE_HOME              Slash home directory (default: ~/.slash)
-#   T3CODE_INSTALL_BIN_DIR   where the `slash` command goes (default: ~/.local/bin)
-#   T3CODE_RELEASE_BASE_URL  mirror for releases/download (default: GitHub)
+#   SLASHCODE_VERSION           exact version to install (overrides SLASHCODE_CHANNEL)
+#   SLASHCODE_HOME              Slash home directory (default: ~/.slash)
+#   SLASHCODE_INSTALL_BIN_DIR   where the `slash` command goes (default: ~/.local/bin)
+#   SLASHCODE_RELEASE_BASE_URL  mirror for releases/download (default: GitHub)
 #
-# The archive is unpacked into $T3CODE_HOME/runtime/versions/<version>, the
+# The archive is unpacked into $SLASHCODE_HOME/runtime/versions/<version>, the
 # same layout `slash service install` uses, so the service reuses this download
 # instead of fetching the release again.
 set -eu
 
-repo="gazarrillo/slash-code"
-base_url="${T3CODE_RELEASE_BASE_URL:-https://github.com/${repo}/releases/download}"
-t3_home="${T3CODE_HOME:-$HOME/.slash}"
-case "$t3_home" in
+repo="gazarrillo/slash"
+base_url="${SLASHCODE_RELEASE_BASE_URL:-https://github.com/${repo}/releases/download}"
+slash_home="${SLASHCODE_HOME:-$HOME/.slash}"
+case "$slash_home" in
   /*) ;;
   *)
     # Preserve cwd's trailing newlines; trim only pwd's newline and the sentinel.
-    t3_cwd="$(pwd -P && printf .)"
-    t3_home="${t3_cwd%??}/$t3_home"
+    slash_cwd="$(pwd -P && printf .)"
+    slash_home="${slash_cwd%??}/$slash_home"
     ;;
 esac
-bin_dir="${T3CODE_INSTALL_BIN_DIR:-$HOME/.local/bin}"
+bin_dir="${SLASHCODE_INSTALL_BIN_DIR:-$HOME/.local/bin}"
 # Trailing slashes would put `//` in the paths the slash command guard compares.
-while [ "${t3_home%/}" != "$t3_home" ] && [ "$t3_home" != / ]; do t3_home="${t3_home%/}"; done
+while [ "${slash_home%/}" != "$slash_home" ] && [ "$slash_home" != / ]; do slash_home="${slash_home%/}"; done
 while [ "${bin_dir%/}" != "$bin_dir" ] && [ "$bin_dir" != / ]; do bin_dir="${bin_dir%/}"; done
 # Absolute, so the PATH hint never adds a folder that changes with the working directory.
 case "$bin_dir" in /*) ;; *) bin_dir="$PWD/$bin_dir" ;; esac
 
 fail() {
-  printf '\nt3 install: %s\n' "$1" >&2
+  printf '\nslash install: %s\n' "$1" >&2
   exit 1
 }
 
@@ -171,7 +171,7 @@ case "$(uname -m)" in
   *) fail "unsupported architecture $(uname -m)" ;;
 esac
 if [ "${platform}-${arch}" = darwin-x64 ]; then
-  fail "there is no slash CLI for Intel Macs. Install the desktop app from https://github.com/gazarrillo/slash-code/releases, or run a server from source: https://github.com/${repo}/blob/main/docs/user/install.md#intel-macs"
+  fail "there is no slash CLI for Intel Macs. Install the desktop app from https://github.com/gazarrillo/slash/releases, or run a server from source: https://github.com/${repo}/blob/main/docs/user/install.md#intel-macs"
 fi
 command -v tar >/dev/null 2>&1 || fail "tar is required"
 if command -v sha256sum >/dev/null 2>&1; then
@@ -182,13 +182,13 @@ else
   fail "sha256sum or shasum is required"
 fi
 
-channel="${T3CODE_CHANNEL:-stable}"
-version="${T3CODE_VERSION:-}"
+channel="${SLASHCODE_CHANNEL:-stable}"
+version="${SLASHCODE_VERSION:-}"
 if [ -z "$version" ]; then
   case "$channel" in
     stable) tag_pattern='v\([0-9][0-9]*\.[0-9][0-9]*\.[0-9][0-9]*\)' ;;
     nightly | preview) tag_pattern="v\([0-9][^\"]*-${channel}\.[0-9]*\.[0-9]*\)" ;;
-    *) fail "T3CODE_CHANNEL must be stable, nightly, or preview" ;;
+    *) fail "SLASHCODE_CHANNEL must be stable, nightly, or preview" ;;
   esac
   tmp_index="$(mktemp)"
   if [ "$channel" = stable ]; then
@@ -206,7 +206,7 @@ if [ -z "$version" ]; then
     done
   fi
   rm -f "$tmp_index"
-  [ -n "$version" ] || fail "could not find a ${channel} release; set T3CODE_VERSION"
+  [ -n "$version" ] || fail "could not find a ${channel} release; set SLASHCODE_VERSION"
 fi
 case "$version" in
   *-preview.*)
@@ -214,8 +214,8 @@ case "$version" in
       "slash ${version} is a preview build." \
       "  Preview builds are cut by maintainers from unreleased branches to exercise the release" \
       "  pipeline. They can be broken, receive no fixes, and are never offered as updates." \
-      "  Set T3CODE_CHANNEL=stable (the default) for a supported build." >&2
-    if [ "$channel" != "preview" ] && [ -z "${T3CODE_VERSION:-}" ]; then
+      "  Set SLASHCODE_CHANNEL=stable (the default) for a supported build." >&2
+    if [ "$channel" != "preview" ] && [ -z "${SLASHCODE_VERSION:-}" ]; then
       fail "refusing a preview build that was not explicitly requested"
     fi
     ;;
@@ -223,7 +223,7 @@ esac
 
 stem="slash-${version}-${platform}-${arch}"
 archive="${stem}.tar.gz"
-versions_dir="${t3_home}/runtime/versions"
+versions_dir="${slash_home}/runtime/versions"
 target_dir="${versions_dir}/${version}"
 
 if [ -f "${target_dir}/slash" ] && [ -x "${target_dir}/slash" ] &&
@@ -282,7 +282,7 @@ launcher_script() {
   printf '%s%s%s' "$launcher_head" "${quoted%x}" "$launcher_tail"
 }
 # The executable an unedited launcher script at $1 runs; a user's own wrapper prints nothing.
-script_t3() {
+script_slash() {
   [ -f "$1" ] && [ ! -L "$1" ] && [ "$(wc -c < "$1")" -le 4096 ] || return 0
   contents="$(cat "$1"; printf x)"
   contents="${contents%x}"
@@ -296,7 +296,7 @@ script_t3() {
 # Replace only this home's own slash launchers: into its versions, or the desktop app's launcher.
 # Anything else (a user's script, a copied binary) belongs to someone else.
 # Exactly <versions>/<version>/slash ($1 under $2), never another program inside a version.
-version_t3() {
+version_slash() {
   case "$1" in "$2"/*) ;; *) return 1 ;; esac
   case "${1#"$2"/}" in */*/*) return 1 ;; */slash) return 0 ;; *) return 1 ;; esac
 }
@@ -309,7 +309,7 @@ if [ -e "${bin_dir}/slash" ] || [ -L "${bin_dir}/slash" ]; then
     existing="$(readlink "${bin_dir}/slash" 2>/dev/null || true)"
     case "$existing" in /*) ;; *) existing="${bin_dir}/${existing}" ;; esac
   else
-    existing="$(script_t3 "${bin_dir}/slash")"
+    existing="$(script_slash "${bin_dir}/slash")"
   fi
   if [ -n "$existing" ]; then
     # Through a symlinked Slash home the path names the alias; resolve its folder to compare.
@@ -318,11 +318,11 @@ if [ -e "${bin_dir}/slash" ] || [ -L "${bin_dir}/slash" ]; then
     case "$existing" in
       */./* | */../* | */. | */..) ;;
       *)
-        if version_t3 "$existing" "$versions_dir" || version_t3 "$existing" "$real_versions_dir" ||
-          [ "$existing" = "${t3_home}/bin/slash" ]; then owned=true; fi
+        if version_slash "$existing" "$versions_dir" || version_slash "$existing" "$real_versions_dir" ||
+          [ "$existing" = "${slash_home}/bin/slash" ]; then owned=true; fi
         ;;
     esac
-    if [ -n "$existing_dir" ] && version_t3 "${existing_dir}/${existing##*/}" "$real_versions_dir"; then
+    if [ -n "$existing_dir" ] && version_slash "${existing_dir}/${existing##*/}" "$real_versions_dir"; then
       owned=true
     fi
   fi
@@ -346,7 +346,7 @@ rm -f "$launcher_tmp"
 trap - EXIT
 # Pruning keeps what this launcher points at; a background service cannot see bin_dir otherwise.
 launcher="$(CDPATH='' cd -P -- "$bin_dir" && pwd)/slash"
-launchers="${t3_home}/runtime/launchers"
+launchers="${slash_home}/runtime/launchers"
 grep -qxF "$launcher" "$launchers" 2>/dev/null || printf '%s\n' "$launcher" >> "$launchers"
 if "$interactive"; then printf '\r\033[2K' >&2; fi
 printf '  %sInstalled Slash %s%s\n\n' "$green" "$version" "$reset" >&2
@@ -384,11 +384,11 @@ if [ -n "$path_rest" ]; then
 fi
 # A slash earlier on PATH runs instead; the PATH command adds this folder last.
 # A PATH entry with a trailing slash gives `dir//slash`.
-first_t3="$(command -v slash 2>/dev/null | tr -s / || true)"
-case "$first_t3" in "" | "${bin_dir}/slash") first_t3= ;; esac
-if [ -n "$first_t3" ]; then
+first_slash="$(command -v slash 2>/dev/null | tr -s / || true)"
+case "$first_slash" in "" | "${bin_dir}/slash") first_slash= ;; esac
+if [ -n "$first_slash" ]; then
   shown="$(printf '%sx' "${bin_dir}/slash" | sed "s/'/'\\\\''/g")"
-  printf "  Another slash at %s runs first, so run %s'%s'%s to use this one.\\n\\n" "$first_t3" "$bold" "${shown%x}" "$reset"
+  printf "  Another slash at %s runs first, so run %s'%s'%s to use this one.\\n\\n" "$first_slash" "$bold" "${shown%x}" "$reset"
 else
   case ":${PATH}:" in
     *":${bin_dir}:"* | *":${bin_dir}/:"*) printf '  Run %st3%s to use Slash here, or %st3 up%s to use it from your other devices.\n\n' "$bold" "$reset" "$bold" "$reset" ;;

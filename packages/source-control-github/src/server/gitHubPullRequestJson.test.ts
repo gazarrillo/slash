@@ -67,7 +67,7 @@ const row = (fields: Record<string, unknown>) => ({
   createdAt: "2026-07-01T00:00:00Z",
   updatedAt: "2026-07-02T00:00:00Z",
   mergedAt: null,
-  repository: { nameWithOwner: "gazarrillo/slash-code" },
+  repository: { nameWithOwner: "gazarrillo/slash" },
   reviewRequests: { nodes: [] },
   labels: { nodes: [] },
   commits: { nodes: [] },
@@ -412,7 +412,7 @@ describe("pull request detail decoding", () => {
         isCrossRepository: true,
         viewerDidAuthor: true,
         headRepositoryOwner: { __typename: "User", login: "octocat" },
-        headRepository: { nameWithOwner: "octocat/slash-code", viewerPermission: "ADMIN" },
+        headRepository: { nameWithOwner: "octocat/slashcode", viewerPermission: "ADMIN" },
         headRef: { id: "REF_7" },
         ...overrides,
       });

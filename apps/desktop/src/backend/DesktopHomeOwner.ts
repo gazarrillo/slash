@@ -3,7 +3,7 @@ import * as NodeChildProcess from "node:child_process";
 import * as NodeSqlite from "node:sqlite";
 import * as NodeUtil from "node:util";
 
-import { compareSemverVersions } from "@t3tools/shared/semver";
+import { compareSemverVersions } from "@slashtools/shared/semver";
 import * as Clock from "effect/Clock";
 import * as Duration from "effect/Duration";
 import * as Effect from "effect/Effect";
@@ -164,7 +164,7 @@ export const reclaimHomeFromSshServer = Effect.fn("DesktopHomeOwner.reclaimHomeF
     const lockPath = path.join(baseDir, "ssh-launch", ".launch.lock");
     const lockContents = `${process.pid}\n`;
     const takeLock = fs.writeFileString(lockPath, lockContents, { flag: "wx" }).pipe(
-      // oxlint-disable-next-line t3code/no-unbounded-retry -- lock wait while another launch holds the lock; the SSH_LAUNCH_LOCK_WAIT timeout where takeLock runs ends it
+      // oxlint-disable-next-line slashcode/no-unbounded-retry -- lock wait while another launch holds the lock; the SSH_LAUNCH_LOCK_WAIT timeout where takeLock runs ends it
       Effect.retry(Schedule.spaced("250 millis")),
     );
     const releaseLock = fs.readFileString(lockPath).pipe(
@@ -222,17 +222,17 @@ export const awaitHomeAvailable = Effect.fn("DesktopHomeOwner.awaitHomeAvailable
 
 /**
  * For a home whose owner is unknown. `baseDir` is the Slash home itself (not its `userdata`), or null
- * when the backend's home is not known here, as for a WSL distro without an absolute T3CODE_HOME.
+ * when the backend's home is not known here, as for a WSL distro without an absolute SLASHCODE_HOME.
  */
 export const unknownHomeOwnerMessage = (baseDir: string | null): string =>
   baseDir === null
     ? m(
         msg(
-          "Another Slash server, such as the background service, is using this data directory, or an older background service is set up for it. Stop that server or try `slash update`. If the older launcher cannot update, run `slash service uninstall` and optionally reinstall with `slash service install` from a current CLI. Use `npx slash-code@latest` if `slash` is missing or outdated, and pass `--base-dir` with the service's Slash home to each command. Then reopen Slash. You can also set a separate T3CODE_HOME and pair with the running server.",
+          "Another Slash server, such as the background service, is using this data directory, or an older background service is set up for it. Stop that server or try `slash update`. If the older launcher cannot update, run `slash service uninstall` and optionally reinstall with `slash service install` from a current CLI. Use `npx slash-code@latest` if `slash` is missing or outdated, and pass `--base-dir` with the service's Slash home to each command. Then reopen Slash. You can also set a separate SLASHCODE_HOME and pair with the running server.",
         ),
       )
     : m(
-        msg`Another Slash server, such as the background service, is using this data directory, or an older background service is set up for it. Stop that server or try \`slash update\`. If the older launcher cannot update, run \`slash service uninstall\` and optionally reinstall with \`slash service install\` from a current CLI. Use \`npx slash-code@latest\` if \`slash\` is missing or outdated, and pass \`${{ flag: `--base-dir "${baseDir}"` }}\` to each command. Then reopen Slash. You can also set a separate T3CODE_HOME and pair with the running server.`,
+        msg`Another Slash server, such as the background service, is using this data directory, or an older background service is set up for it. Stop that server or try \`slash update\`. If the older launcher cannot update, run \`slash service uninstall\` and optionally reinstall with \`slash service install\` from a current CLI. Use \`npx slash-code@latest\` if \`slash\` is missing or outdated, and pass \`${{ flag: `--base-dir "${baseDir}"` }}\` to each command. Then reopen Slash. You can also set a separate SLASHCODE_HOME and pair with the running server.`,
       );
 
 /** `baseDir` is the Slash home itself, not its `userdata` state directory. */
@@ -249,18 +249,18 @@ export const homeOwnedMessage = (owner: Option.Option<HomeOwner>, baseDir: strin
       if (owner.serviceManaged) {
         return owner.serverVersion
           ? m(
-              msg`The Slash background service is using this Slash home (PID ${{ pid: variables.pid }}, port ${{ port: variables.port }}, version ${{ version: variables.version }}). Stop it with \`${{ command: uninstallCommand }}\` and reopen Slash. You can also set a separate T3CODE_HOME and pair with the running server.`,
+              msg`The Slash background service is using this Slash home (PID ${{ pid: variables.pid }}, port ${{ port: variables.port }}, version ${{ version: variables.version }}). Stop it with \`${{ command: uninstallCommand }}\` and reopen Slash. You can also set a separate SLASHCODE_HOME and pair with the running server.`,
             )
           : m(
-              msg`The Slash background service is using this Slash home (PID ${{ pid: variables.pid }}, port ${{ port: variables.port }}). Stop it with \`${{ command: uninstallCommand }}\` and reopen Slash. You can also set a separate T3CODE_HOME and pair with the running server.`,
+              msg`The Slash background service is using this Slash home (PID ${{ pid: variables.pid }}, port ${{ port: variables.port }}). Stop it with \`${{ command: uninstallCommand }}\` and reopen Slash. You can also set a separate SLASHCODE_HOME and pair with the running server.`,
             );
       }
       return owner.serverVersion
         ? m(
-            msg`Another Slash server (for example \`slash serve\`, or one started over SSH) is using this Slash home (PID ${{ pid: variables.pid }}, port ${{ port: variables.port }}, version ${{ version: variables.version }}). If a Slash app on another machine started it over SSH, that app restarts it: remove or disconnect that SSH environment there, or quit that app. Then stop the server, and reopen Slash. You can also set a separate T3CODE_HOME and pair with the running server.`,
+            msg`Another Slash server (for example \`slash serve\`, or one started over SSH) is using this Slash home (PID ${{ pid: variables.pid }}, port ${{ port: variables.port }}, version ${{ version: variables.version }}). If a Slash app on another machine started it over SSH, that app restarts it: remove or disconnect that SSH environment there, or quit that app. Then stop the server, and reopen Slash. You can also set a separate SLASHCODE_HOME and pair with the running server.`,
           )
         : m(
-            msg`Another Slash server (for example \`slash serve\`, or one started over SSH) is using this Slash home (PID ${{ pid: variables.pid }}, port ${{ port: variables.port }}). If a Slash app on another machine started it over SSH, that app restarts it: remove or disconnect that SSH environment there, or quit that app. Then stop the server, and reopen Slash. You can also set a separate T3CODE_HOME and pair with the running server.`,
+            msg`Another Slash server (for example \`slash serve\`, or one started over SSH) is using this Slash home (PID ${{ pid: variables.pid }}, port ${{ port: variables.port }}). If a Slash app on another machine started it over SSH, that app restarts it: remove or disconnect that SSH environment there, or quit that app. Then stop the server, and reopen Slash. You can also set a separate SLASHCODE_HOME and pair with the running server.`,
           );
     },
   });

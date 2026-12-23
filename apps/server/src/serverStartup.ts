@@ -1,5 +1,5 @@
-import * as HostProcess from "@t3tools/shared/HostProcess";
-import { PosixProbeTimeoutStart } from "@t3tools/shared/shell";
+import * as HostProcess from "@slashtools/shared/HostProcess";
+import { PosixProbeTimeoutStart } from "@slashtools/shared/shell";
 import * as Deferred from "effect/Deferred";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";

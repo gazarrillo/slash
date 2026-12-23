@@ -1,11 +1,11 @@
 import { useAtomValue } from "@effect/atom-react";
-import { errorDisplayMessage } from "@t3tools/client-runtime/errors";
+import { errorDisplayMessage } from "@slashtools/client-runtime/errors";
 import {
   isAtomCommandInterrupted,
   runAtomCommand,
   atomCommandFailureMessage,
-} from "@t3tools/client-runtime/state/runtime";
-import { AuthOrchestrationOperateScope, type HomeWidget } from "@t3tools/contracts";
+} from "@slashtools/client-runtime/state/runtime";
+import { AuthOrchestrationOperateScope, type HomeWidget } from "@slashtools/contracts";
 import * as Cause from "effect/Cause";
 import { AsyncResult } from "effect/reactivity";
 import { msg } from "gt-i18n";

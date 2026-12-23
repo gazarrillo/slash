@@ -4,7 +4,7 @@ import {
   HomeWidgetId,
   ThreadId,
   type HomeWidget,
-} from "@t3tools/contracts";
+} from "@slashtools/contracts";
 import * as Schema from "effect/Schema";
 
 import { msg } from "gt-i18n";

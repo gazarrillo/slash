@@ -1,5 +1,5 @@
-import * as HostProcess from "@t3tools/shared/HostProcess";
-import { pathSetupCommand, resolveCommandPath } from "@t3tools/shared/shell";
+import * as HostProcess from "@slashtools/shared/HostProcess";
+import { pathSetupCommand, resolveCommandPath } from "@slashtools/shared/shell";
 import * as Console from "effect/Console";
 import * as Duration from "effect/Duration";
 import * as Effect from "effect/Effect";
@@ -59,8 +59,8 @@ export const installCli = Effect.fn("cli.install.install")(function* () {
   const windows = platform === "win32";
   if (Option.isNone(runtime)) {
     const script = windows
-      ? "irm https://raw.githubusercontent.com/gazarrillo/slash-code/main/scripts/install.ps1 | iex"
-      : "curl -fsSL https://raw.githubusercontent.com/gazarrillo/slash-code/main/scripts/install.sh | sh";
+      ? "irm https://raw.githubusercontent.com/gazarrillo/slash/main/scripts/install.ps1 | iex"
+      : "curl -fsSL https://raw.githubusercontent.com/gazarrillo/slash/main/scripts/install.sh | sh";
     return yield* new CliInstallError({
       reason: `Only the standalone slash can install itself. Use \`${script}\`, or Settings in the desktop app.`,
     });
@@ -74,7 +74,7 @@ export const installCli = Effect.fn("cli.install.install")(function* () {
   }
   // Absolute, so the PATH hint never adds a folder that changes with the working directory.
   const binDir = path.resolve(
-    environment.T3CODE_INSTALL_BIN_DIR?.trim() || path.join(home, ".local", "bin"),
+    environment.SLASHCODE_INSTALL_BIN_DIR?.trim() || path.join(home, ".local", "bin"),
   );
   const name = windows ? "slash.cmd" : "slash";
   const link = path.join(binDir, name);

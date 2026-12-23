@@ -33,4 +33,4 @@ slash trace summary --since 30m        # Spans ended in the last 30 minutes
 slash trace summary --since 2h --limit 50
 ```
 
-Pass `--base-dir <path>` (or set `T3CODE_HOME`) for a non-default data directory.
+Pass `--base-dir <path>` (or set `SLASHCODE_HOME`) for a non-default data directory.

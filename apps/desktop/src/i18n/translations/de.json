@@ -1,6 +1,6 @@
 {
   "955738d15f0fe4dc": "Slash konnte nicht gestartet werden",
-  "6f0c8bdc67e2f2c9": "Dieses T3-Home ist nicht verfügbar",
+  "6f0c8bdc67e2f2c9": "Dieses Slash-Home ist nicht verfügbar",
   "a296e790f9a214aa": ["Zu ", ["requestedApp"], " wechseln?"],
   "0ce4afa127b42905": ["Beim Wechsel wird ", ["runningApp"], " geschlossen. Befehle in lokalen Terminals werden beendet, und laufende Agenten können unterbrochen werden."],
   "ca6445ddae9080f7": ["Zu ", ["requestedApp"], " wechseln"],
@@ -30,29 +30,29 @@
   "10fc55c2db990ad7": "Slash verwendet für diesen Start das Windows-Backend und versucht es beim nächsten App-Start erneut mit WSL.",
   "1d2cdba7f33a334f": "Das WSL-Backend konnte nicht starten",
   "f11b32ac7732bbda": "Es wird auf das Windows-Backend ausgewichen, damit Slash sich öffnen kann. Aktiviere das WSL-Backend unter Einstellungen > Freigabe & Zugriff wieder, sobald die WSL-Distribution repariert ist.",
-  "e1029ac9f5c38d54": "Ein anderer Slash-Server, etwa der Hintergrunddienst, verwendet dieses Datenverzeichnis, oder ein älterer Hintergrunddienst ist dafür eingerichtet. Stoppe diesen Server oder versuche `slash update`. Wenn der ältere Launcher sich nicht aktualisieren kann, führe `slash service uninstall` aus und installiere ihn optional mit `slash service install` aus einer aktuellen CLI neu. Verwende `npx t3@latest`, wenn `slash` fehlt oder veraltet ist, und übergib jedem Befehl `--base-dir` mit dem T3-Home des Dienstes. Öffne Slash dann erneut. Du kannst auch ein separates T3CODE_HOME setzen und mit dem laufenden Server koppeln.",
-  "e3d9eae64fef946e": [
-    "Ein anderer Slash-Server, etwa der Hintergrunddienst, verwendet dieses Datenverzeichnis, oder ein älterer Hintergrunddienst ist dafür eingerichtet. Stoppe diesen Server oder versuche `slash update`. Wenn der ältere Launcher sich nicht aktualisieren kann, führe `slash service uninstall` aus und installiere ihn optional mit `slash service install` aus einer aktuellen CLI neu. Verwende `npx t3@latest`, wenn `slash` fehlt oder veraltet ist, und übergib jedem Befehl `",
+  "f685234d1d61d618": "Ein anderer Slash-Server, etwa der Hintergrunddienst, verwendet dieses Datenverzeichnis, oder ein älterer Hintergrunddienst ist dafür eingerichtet. Stoppe diesen Server oder versuche `slash update`. Wenn der ältere Launcher sich nicht aktualisieren kann, führe `slash service uninstall` aus und installiere ihn optional mit `slash service install` aus einer aktuellen CLI neu. Verwende `npx slash@latest`, wenn `slash` fehlt oder veraltet ist, und übergib jedem Befehl `--base-dir` mit dem Slash-Home des Dienstes. Öffne Slash dann erneut. Du kannst auch ein separates SLASHCODE_HOME setzen und mit dem laufenden Server koppeln.",
+  "9f28ae8fc3eacbf5": [
+    "Ein anderer Slash-Server, etwa der Hintergrunddienst, verwendet dieses Datenverzeichnis, oder ein älterer Hintergrunddienst ist dafür eingerichtet. Stoppe diesen Server oder versuche `slash update`. Wenn der ältere Launcher sich nicht aktualisieren kann, führe `slash service uninstall` aus und installiere ihn optional mit `slash service install` aus einer aktuellen CLI neu. Verwende `npx slash@latest`, wenn `slash` fehlt oder veraltet ist, und übergib jedem Befehl `",
     ["flag"],
-    "`. Öffne Slash dann erneut. Du kannst auch ein separates T3CODE_HOME setzen und mit dem laufenden Server koppeln."
+    "`. Öffne Slash dann erneut. Du kannst auch ein separates SLASHCODE_HOME setzen und mit dem laufenden Server koppeln."
   ],
-  "681d1f0f49e64d34": ["Der Slash-Hintergrunddienst verwendet dieses T3-Home (PID ", ["pid"], ", Port ", ["port"], ", Version ", ["version"], "). Stoppe ihn mit `", ["command"], "` und öffne Slash dann erneut. Du kannst auch ein separates T3CODE_HOME setzen und mit dem laufenden Server koppeln."],
-  "b141d752d9f71502": ["Der Slash-Hintergrunddienst verwendet dieses T3-Home (PID ", ["pid"], ", Port ", ["port"], "). Stoppe ihn mit `", ["command"], "` und öffne Slash dann erneut. Du kannst auch ein separates T3CODE_HOME setzen und mit dem laufenden Server koppeln."],
-  "04813f1d14730858": [
-    "Ein anderer Slash-Server (zum Beispiel `slash serve` oder einer, der über SSH gestartet wurde) verwendet dieses T3-Home (PID ",
+  "92d0b0d992e748da": ["Der Slash-Hintergrunddienst verwendet dieses Slash-Home (PID ", ["pid"], ", Port ", ["port"], ", Version ", ["version"], "). Stoppe ihn mit `", ["command"], "` und öffne Slash dann erneut. Du kannst auch ein separates SLASHCODE_HOME setzen und mit dem laufenden Server koppeln."],
+  "3580a870bf3ad936": ["Der Slash-Hintergrunddienst verwendet dieses Slash-Home (PID ", ["pid"], ", Port ", ["port"], "). Stoppe ihn mit `", ["command"], "` und öffne Slash dann erneut. Du kannst auch ein separates SLASHCODE_HOME setzen und mit dem laufenden Server koppeln."],
+  "819689c05df0f74d": [
+    "Ein anderer Slash-Server (zum Beispiel `slash serve` oder einer, der über SSH gestartet wurde) verwendet dieses Slash-Home (PID ",
     ["pid"],
     ", Port ",
     ["port"],
     ", Version ",
     ["version"],
-    "). Wenn eine Slash-App auf einem anderen Rechner ihn über SSH gestartet hat, startet diese App ihn neu: Entferne oder trenne dort diese SSH-Umgebung oder beende diese App. Stoppe dann den Server und öffne Slash erneut. Du kannst auch ein separates T3CODE_HOME setzen und mit dem laufenden Server koppeln."
+    "). Wenn eine Slash-App auf einem anderen Rechner ihn über SSH gestartet hat, startet diese App ihn neu: Entferne oder trenne dort diese SSH-Umgebung oder beende diese App. Stoppe dann den Server und öffne Slash erneut. Du kannst auch ein separates SLASHCODE_HOME setzen und mit dem laufenden Server koppeln."
   ],
-  "e65a6940cc4da5bf": [
-    "Ein anderer Slash-Server (zum Beispiel `slash serve` oder einer, der über SSH gestartet wurde) verwendet dieses T3-Home (PID ",
+  "fb9f4b69e4cc2619": [
+    "Ein anderer Slash-Server (zum Beispiel `slash serve` oder einer, der über SSH gestartet wurde) verwendet dieses Slash-Home (PID ",
     ["pid"],
     ", Port ",
     ["port"],
-    "). Wenn eine Slash-App auf einem anderen Rechner ihn über SSH gestartet hat, startet diese App ihn neu: Entferne oder trenne dort diese SSH-Umgebung oder beende diese App. Stoppe dann den Server und öffne Slash erneut. Du kannst auch ein separates T3CODE_HOME setzen und mit dem laufenden Server koppeln."
+    "). Wenn eine Slash-App auf einem anderen Rechner ihn über SSH gestartet hat, startet diese App ihn neu: Entferne oder trenne dort diese SSH-Umgebung oder beende diese App. Stoppe dann den Server und öffne Slash erneut. Du kannst auch ein separates SLASHCODE_HOME setzen und mit dem laufenden Server koppeln."
   ],
   "8d0e24a49eef1cd1": "Prüfe den Entwicklungsserver und versuche es erneut.",
   "84da4a267b180590": "Baue die Web-App in diesen Ordner. Das Fenster lädt neu, sobald index.html erscheint.",
@@ -173,7 +173,7 @@
   "d0e24bc088b596e9": "Durchsuchen…",
   "823f1de841139edb": "Verwende nur Code, dem du vertraust.",
   "bcc8af7701664bbc": "Dieses Frontend und künftige Änderungen können auf deine verbundenen Umgebungen zugreifen und Befehle mit deinen Berechtigungen ausführen.",
-  "48401140c977ce04": "Nutzung auf eigene Gefahr. Die Haftung von T3 Tools ist beschränkt.",
+  "48401140c977ce04": "Nutzung auf eigene Gefahr. Die Haftung von Slash ist beschränkt.",
   "5b9857a9cd0e7a6f": "Nutzungsbedingungen",
   "da5fddb339325f89": "Anleitung für eigene Frontends",
   "cb27bf7770f47446": "Vertrauen und verwenden",

@@ -2,8 +2,8 @@ import {
   type ModelCapabilities,
   ProviderDriverKind,
   type ProviderOptionDescriptor,
-} from "@t3tools/contracts";
-import { type CustomModelDefinition, createModelCapabilities } from "@t3tools/shared/model";
+} from "@slashtools/contracts";
+import { type CustomModelDefinition, createModelCapabilities } from "@slashtools/shared/model";
 import { mSource, msg, type M, type Msg } from "gt-react";
 
 import type { MessageResolver } from "../../i18n/messages";

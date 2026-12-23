@@ -9,8 +9,8 @@ import * as Path from "effect/Path";
 import * as ChildProcessSpawner from "effect/process/ChildProcessSpawner";
 import * as TestConsole from "effect/testing/TestConsole";
 import { Command } from "effect/cli";
-import * as HostProcess from "@t3tools/shared/HostProcess";
-import * as NetService from "@t3tools/shared/Net";
+import * as HostProcess from "@slashtools/shared/HostProcess";
+import * as NetService from "@slashtools/shared/Net";
 
 import packageJson from "../../package.json" with { type: "json" };
 import * as BootService from "../cloud/bootService.ts";
@@ -45,8 +45,8 @@ it.layer(layerTest)("slash uninstall command", (it) => {
     Effect.gen(function* () {
       const fs = yield* FileSystem.FileSystem;
       const path = yield* Path.Path;
-      const baseDir = yield* fs.makeTempDirectoryScoped({ prefix: "t3-uninstall-cli-test-" });
-      const home = yield* fs.makeTempDirectoryScoped({ prefix: "t3-uninstall-service-home-" });
+      const baseDir = yield* fs.makeTempDirectoryScoped({ prefix: "slash-uninstall-cli-test-" });
+      const home = yield* fs.makeTempDirectoryScoped({ prefix: "slash-uninstall-service-home-" });
       const unitPath = path.join(
         home,
         ".config",
@@ -106,7 +106,7 @@ it.layer(layerTest)("slash uninstall command", (it) => {
       Effect.gen(function* () {
         const fs = yield* FileSystem.FileSystem;
         const path = yield* Path.Path;
-        const home = yield* fs.makeTempDirectoryScoped({ prefix: "t3-uninstall-cli-test-" });
+        const home = yield* fs.makeTempDirectoryScoped({ prefix: "slash-uninstall-cli-test-" });
         const baseDir = path.join(home, ".slash");
         const entry = (version: string) => path.join(baseDir, "runtime/versions", version, "slash");
         const installed = entry("0.1.0");
@@ -160,7 +160,7 @@ it.layer(NodeServices.layer)("slash uninstall launcher", (it) => {
       const path = yield* Path.Path;
       // macOS spells the temp folder /var but resolves it to /private/var.
       const root = yield* fs
-        .makeTempDirectoryScoped({ prefix: "t3-uninstall-" })
+        .makeTempDirectoryScoped({ prefix: "slash-uninstall-" })
         .pipe(Effect.flatMap(fs.realPath));
       const versionsDir = path.join(root, "runtime/versions");
       const exe = path.join(versionsDir, "1.0.0/slash");
@@ -192,7 +192,7 @@ it.layer(NodeServices.layer)("slash uninstall launcher", (it) => {
         ),
         script,
       );
-      const editedScript = path.join(scriptDir, "t3-edited");
+      const editedScript = path.join(scriptDir, "slash-edited");
       yield* fs.writeFileString(editedScript, `${posixLauncherScript(exe)}# mine\n`);
 
       // On Windows, only the shim exactly as written is ours; a user's wrapper stays.
@@ -212,10 +212,10 @@ it.layer(NodeServices.layer)("slash uninstall launcher", (it) => {
 
       // npx can run another version than the installed one, so uninstall also reads the
       // recorded launchers: through a symlinked home, and dangling after a prune.
-      const throughAlias = path.join(root, "bin/t3-alias");
-      const pruned = path.join(root, "bin/t3-pruned");
-      const scriptThroughAlias = path.join(scriptDir, "t3-alias");
-      const prunedScript = path.join(scriptDir, "t3-pruned");
+      const throughAlias = path.join(root, "bin/slash-alias");
+      const pruned = path.join(root, "bin/slash-pruned");
+      const scriptThroughAlias = path.join(scriptDir, "slash-alias");
+      const prunedScript = path.join(scriptDir, "slash-pruned");
       yield* fs.symlink(root, path.join(root, "alias"));
       yield* fs.symlink(path.join(root, "alias/runtime/versions/1.0.0/slash"), throughAlias);
       yield* fs.symlink(path.join(versionsDir, "0.9.0/slash"), pruned);
@@ -230,7 +230,7 @@ it.layer(NodeServices.layer)("slash uninstall launcher", (it) => {
         { mode: 0o755 },
       );
       // Another program inside a version is not a launcher.
-      const sibling = path.join(root, "bin/t3-sibling");
+      const sibling = path.join(root, "bin/slash-sibling");
       yield* fs.symlink(path.join(versionsDir, "1.0.0/node"), sibling);
       yield* fs.writeFileString(
         path.join(root, "runtime/launchers"),
@@ -263,10 +263,10 @@ it.layer(NodeServices.layer)("slash uninstall launcher", (it) => {
       const cmd = path.join(root, "bin/slash.cmd");
       const edited = path.join(root, "bin/edited.cmd");
       // A shim written through a junctioned home names the junction, not the real path.
-      const cmdThroughAlias = path.join(root, "bin/t3-alias.cmd");
+      const cmdThroughAlias = path.join(root, "bin/slash-alias.cmd");
       const aliasExe = path.join(root, "alias/runtime/versions/1.0.0/slash");
       yield* fs.writeFileString(cmd, `@echo off\r\n"${exe}" %*`);
-      yield* fs.writeFileString(edited, `@echo off\r\nset "T3CODE_HOME=D:\\other"\r\n"${exe}" %*`);
+      yield* fs.writeFileString(edited, `@echo off\r\nset "SLASHCODE_HOME=D:\\other"\r\n"${exe}" %*`);
       yield* fs.writeFileString(cmdThroughAlias, `@echo off\r\n"${aliasExe}" %*`);
       yield* fs.writeFileString(
         path.join(root, "runtime/launchers"),
@@ -298,7 +298,7 @@ it.live.runIf(HostProcess.Platform.defaultValue() === "win32")(
     Effect.gen(function* () {
       const fs = yield* FileSystem.FileSystem;
       const path = yield* Path.Path;
-      const root = yield* fs.makeTempDirectoryScoped({ prefix: "t3-uninstall-" });
+      const root = yield* fs.makeTempDirectoryScoped({ prefix: "slash-uninstall-" });
       const runtimeDir = path.join(root, "slash home %COMSPEC% !COMSPEC! & data", "runtime");
       yield* fs.makeDirectory(path.join(runtimeDir, "versions", "1.0.0"), { recursive: true });
       yield* fs.writeFileString(path.join(runtimeDir, "versions", "1.0.0", "slash.exe"), "");

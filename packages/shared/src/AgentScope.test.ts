@@ -38,7 +38,7 @@ describe.skipIf(HostProcess.Platform.defaultValue() !== "linux")("agentScopeComm
     expect(Number(score)).toBe(AGENT_OOM_SCORE_ADJ);
     expect(args).toEqual(["a b", "$HOME"]);
 
-    const directory = NodeFS.mkdtempSync(NodePath.join(NodeOS.tmpdir(), "t3-agent-launcher-"));
+    const directory = NodeFS.mkdtempSync(NodePath.join(NodeOS.tmpdir(), "slash-agent-launcher-"));
     try {
       const launcher = NodePath.join(directory, "launch's");
       NodeFS.writeFileSync(launcher, agentScopeLauncherScript(launch), { mode: 0o700 });
@@ -71,7 +71,7 @@ describe("createScopeStopper", () => {
           }),
       };
 
-      const exited = createScopeStopper(scope, "t3code-a.scope");
+      const exited = createScopeStopper(scope, "slashcode-a.scope");
       const onExit = exited.stop(true);
       exited.beginTeardown();
       const observer = yield* Effect.forkChild(onExit);
@@ -82,7 +82,7 @@ describe("createScopeStopper", () => {
       yield* Fiber.join(closing);
       expect(calls).toEqual([true]);
 
-      const closed = createScopeStopper(scope, "t3code-b.scope");
+      const closed = createScopeStopper(scope, "slashcode-b.scope");
       closed.beginTeardown();
       yield* closed.stop(true);
       expect(calls).toEqual([true, false]);

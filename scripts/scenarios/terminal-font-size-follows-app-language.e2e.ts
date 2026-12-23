@@ -1,16 +1,16 @@
 import { expect } from "e2e";
 
-import { IOS, test } from "./t3-mobile.ts";
+import { IOS, test } from "./slash-mobile.ts";
 
 test(
   "The terminal font size uses the German decimal separator",
   IOS,
-  async ({ t3, app, screen, device }) => {
-    const project = await t3.project("demo");
-    await t3.thread({ project, title: "Terminal work", messages: ["hello"] });
+  async ({ slash, app, screen, device }) => {
+    const project = await slash.project("demo");
+    await slash.thread({ project, title: "Terminal work", messages: ["hello"] });
     // A local simulator keeps the last run's language and pairing.
     await app.clearState().catch(() => {});
-    await t3.open();
+    await slash.open();
     await screen.getByText("Terminal work", { exact: false }).first().waitFor({ timeout: 120_000 });
 
     const openSettings = async (page: string) => {

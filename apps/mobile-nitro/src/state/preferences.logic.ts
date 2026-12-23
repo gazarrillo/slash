@@ -1,14 +1,14 @@
 import {
   DEFAULT_THREAD_SWIPES,
   ThreadSwipePreferences,
-} from "@t3tools/client-runtime/state/thread-list";
-import { HostPressureDismissal } from "@t3tools/client-runtime/host-pressure-dismissals";
+} from "@slashtools/client-runtime/state/thread-list";
+import { HostPressureDismissal } from "@slashtools/client-runtime/host-pressure-dismissals";
 import {
   PullRequestListControls,
   PullRequestSavedView,
-} from "@t3tools/client-runtime/pull-request-list";
-import { SavedViewIdentity } from "@t3tools/client-runtime/saved-views";
-import { readSearchQueryHistory } from "@t3tools/client-runtime/search-query-history";
+} from "@slashtools/client-runtime/pull-request-list";
+import { SavedViewIdentity } from "@slashtools/client-runtime/saved-views";
+import { readSearchQueryHistory } from "@slashtools/client-runtime/search-query-history";
 import {
   EnvironmentId,
   IssueInvolvement,
@@ -17,11 +17,11 @@ import {
   ProjectId,
   PullRequestMergeMethod,
   SidebarProjectGroupingMode,
-} from "@t3tools/contracts";
-import { ToolCallVisibility } from "@t3tools/contracts/settings";
+} from "@slashtools/contracts";
+import { ToolCallVisibility } from "@slashtools/contracts/settings";
 import * as Option from "effect/Option";
 import * as Schema from "effect/Schema";
-import { MOBILE_THEME_IDS, type MobileThemeId } from "@t3tools/shared/mobileTheme";
+import { MOBILE_THEME_IDS, type MobileThemeId } from "@slashtools/shared/mobileTheme";
 
 import { NAVIGATION_TAB_ORDER, type NavigationTab } from "../navigation/navigationTabs.ts";
 
@@ -318,8 +318,8 @@ export type Preferences = typeof Preferences.Type;
 export const DEFAULT_PREFERENCES: Preferences = {
   language: "en",
   theme: "auto",
-  lightThemeId: "t3-code",
-  darkThemeId: "t3-code",
+  lightThemeId: "slash-code",
+  darkThemeId: "slash-code",
   toolCallVisibility: "showAll",
   fontId: null,
   monoFontId: "system",

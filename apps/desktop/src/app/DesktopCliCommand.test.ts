@@ -3,7 +3,7 @@ import * as NodeChildProcess from "node:child_process";
 
 import * as NodeServices from "@effect/platform-node/NodeServices";
 import { expect, it } from "@effect/vitest";
-import * as HostProcess from "@t3tools/shared/HostProcess";
+import * as HostProcess from "@slashtools/shared/HostProcess";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
 import * as Layer from "effect/Layer";
@@ -98,11 +98,11 @@ const fakePowerShell = (initial: string, inherited: Record<string, string> = {})
       const env = { ...(options.extendEnv ? inherited : {}), ...options.env };
       let exitCode = 0;
       let stdout = "";
-      if (env.T3_SET === "1" && registry.failWrites) {
+      if (env.SLASH_SET === "1" && registry.failWrites) {
         exitCode = 1;
         registry.failReads = true;
-      } else if (env.T3_SET === "1") {
-        registry.path = env.T3_PATH ?? "";
+      } else if (env.SLASH_SET === "1") {
+        registry.path = env.SLASH_PATH ?? "";
         registry.writes += 1;
         if (registry.failAfterWrite) exitCode = 1;
       } else if (registry.failReads) {
@@ -271,14 +271,14 @@ it.layer(NodeServices.layer)("DesktopCliCommand", (it) => {
       // A `;` in the folder would split it into two PATH entries, so nothing is written.
       const split = fakePowerShell(userPath);
       const semicolon = yield* commandIn(
-        { home, baseDir: `${home}\\T3;Home`, platform: "win32" },
+        { home, baseDir: `${home}\\Slash;Home`, platform: "win32" },
         split.spawner,
       );
       expect((yield* Effect.flip(semicolon.install)).message).toContain('has a ";"');
       expect(split.registry).toMatchObject({ path: userPath, writes: 0 });
 
-      // An inherited T3_SET=1 never turns a read into a write of the whole PATH.
-      const inherited = fakePowerShell(userPath, { T3_SET: "1", T3_PATH: "C:\\other" });
+      // An inherited SLASH_SET=1 never turns a read into a write of the whole PATH.
+      const inherited = fakePowerShell(userPath, { SLASH_SET: "1", SLASH_PATH: "C:\\other" });
       const reader = yield* commandIn({ home, platform: "win32" }, inherited.spawner);
       yield* reader.install;
       expect(inherited.registry).toMatchObject({ path: `${userPath};${launcherDir}`, writes: 1 });
@@ -324,7 +324,7 @@ it.layer(NodeServices.layer)("DesktopCliCommand", (it) => {
     Effect.gen(function* () {
       if ((yield* HostProcess.Platform) !== "win32") return;
       // A throwaway HKCU subkey, never the real HKCU\Environment.
-      const subKey = `Software\\T3CodeCliPathTest_${yield* Random.nextIntBetween(0, 0xffffff)}`;
+      const subKey = `Software\\SlashCodeCliPathTest_${yield* Random.nextIntBetween(0, 0xffffff)}`;
       const koffi = yield* Effect.promise(() => import("koffi"));
       const deleteKey = koffi
         .load("advapi32.dll")
@@ -363,7 +363,7 @@ it.layer(NodeServices.layer)("DesktopCliCommand", (it) => {
         });
         const command = yield* commandIn({ home, platform: "win32", wslOnly: "Ubuntu" }, spawner);
         const installed = `${linuxHome}/.local/bin/slash`;
-        const runT3 = () =>
+        const runSlash = () =>
           NodeChildProcess.spawnSync(installed, ["--version"], {
             env: distroEnv,
             encoding: "utf8",
@@ -378,7 +378,7 @@ it.layer(NodeServices.layer)("DesktopCliCommand", (it) => {
         });
         expect(yield* command.install).toMatchObject({ installedPath: installed, onPath: true });
         expect(wslArgs[0]).toEqual(["-d", "Ubuntu", "--exec", "sh", "-s"]);
-        expect(runT3()).toMatchObject({ status: 127 });
+        expect(runSlash()).toMatchObject({ status: 127 });
 
         // A link to the launcher earlier on PATH is the launcher, not another slash.
         yield* fs.makeDirectory(aliasDir);
@@ -393,7 +393,7 @@ it.layer(NodeServices.layer)("DesktopCliCommand", (it) => {
           yield* fs.makeDirectory(path.join(runtimes, id), { recursive: true });
           yield* fs.writeFileString(
             path.join(runtimes, id, "slash"),
-            `#!/bin/sh\necho "$0 $* via $T3CODE_CLI_PATH"\n`,
+            `#!/bin/sh\necho "$0 $* via $SLASHCODE_CLI_PATH"\n`,
             { mode: 0o755 },
           );
           yield* fs.remove(path.join(runtimes, "current")).pipe(Effect.ignore);
@@ -401,7 +401,7 @@ it.layer(NodeServices.layer)("DesktopCliCommand", (it) => {
         }
         yield* fs.remove(path.join(runtimes, "sha256-old"), { recursive: true });
         // Pruning spares a runtime only while a process names its real folder.
-        expect(runT3().stdout).toBe(
+        expect(runSlash().stdout).toBe(
           `${path.join(yield* fs.realPath(runtimes), "sha256-new", "slash")} --version via ${installed}\n`,
         );
 
