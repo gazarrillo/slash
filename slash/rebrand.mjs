@@ -151,6 +151,43 @@ const [owner, repoName] = repo.split("/");
 const title = (value) => value[0].toUpperCase() + value.slice(1);
 const manifestName = [/(?<=\{"name":")slash(?=","version")/g, slug];
 const samples = {
+  "apps/desktop/src/app/DesktopAppIdentity.test.ts": [
+    [/Application Support\/slashcode-v2/, `Application Support/${slug}`],
+    [/`Slash \$\{stage\}`/, `"${name}"`],
+    [/`Slash \(\$\{stage\}\)`/, `"${name}"`],
+    [/\(\{ stage, environment \}\)/, "({ environment })"],
+  ],
+  "apps/desktop/src/app/DesktopClerk.test.ts": [
+    [/app-data\/slashcode-v2/g, `app-data/${slug}`],
+    [/app-data\/slashcode-dev/g, `app-data/${slug}-dev`],
+  ],
+  "apps/desktop/src/app/DesktopLifecycle.test.ts": [[/SLASHCODE:\/\//, `${slug.toUpperCase()}://`]],
+  // Upstream's release folder has a space in its name; only our nightly's does.
+  "apps/desktop/src/app/DesktopLinuxUrlHandler.test.ts": [
+    [/x-scheme-handler\/slashcode;/g, `x-scheme-handler/${slug};`],
+    [/"\/opt\/Slash\/slashcode"/g, '"/opt/Slash (Nightly)/slashcode"'],
+  ],
+  "apps/desktop/src/app/DesktopPreReadyPlatform.test.ts": [
+    [/x-scheme-handler\/slashcode;/g, `x-scheme-handler/${slug};`],
+    [/"\/opt\/Slash\/slashcode"/g, '"/opt/Slash (Nightly)/slashcode"'],
+    [/\/slashcode %U/, `/${slug} %U`],
+  ],
+  "apps/desktop/src/app/DesktopUserData.test.ts": [[/each\(\["slash-code"/, `each(["${slug}-v1"`]],
+  "apps/desktop/src/electron/ElectronProtocol.test.ts": [[/'self' slashcode-dev:/g, `'self' ${slug}-dev:`]],
+  "apps/desktop/src/updates/githubUpdateFeed.test.ts": [
+    [/owner: "pingdotgg", repo: "slash-code"/, `owner: "${owner}", repo: "${repoName}"`],
+  ],
+  "apps/desktop/src/window/RemoteRequestHeaders.test.ts": [
+    [/CLERK\.Slash\.CODES/, `CLERK.${hostedAppHost.replace(/^app\./, "").toUpperCase()}`],
+  ],
+  "apps/desktop/src/ipc/methods/window.test.ts": [
+    [/      \/\/ Undecided until the login shell[^\n]*\n/, ""],
+    [/beforeDiscovery: null/g, "beforeDiscovery: false"],
+    [/afterDiscovery: true/g, "afterDiscovery: false"],
+    [/isTrue\(yield\* after\(\{\}, policy/, "isFalse(yield* after({}, policy"],
+    [/reads the desktop host opt-out before returning the renderer policy/, "keeps relay tracing off whatever the host sets"],
+    [/turns relay tracing off when the managed policy turns telemetry off/, "keeps relay tracing off whatever the managed policy says"],
+  ],
   "packages/shared/src/desktopAppControl.test.ts": [[/repeat\(56\)/g, "repeat(53)"]],
   "packages/shared/src/hostRequest.test.ts": [[/CYPP-M4EE/, "JBFJ-F3DR"]],
   "packages/shared/src/paletteSearch.test.ts": [[/"slash-code#(?=2288)/g, `"${repoName}#`]],
@@ -269,6 +306,16 @@ const spots = {
   "apps/desktop/src/app/DesktopEnvironment.ts": [
     [/displayName: (`\$\{APP_BASE_NAME\} \(\$\{stageLabel\}\)`)/, 'displayName: stageLabel === "Beta" ? APP_BASE_NAME : $1'],
   ],
+  "apps/desktop/src/app/DesktopAppIdentity.ts": [
+    [/(`\$\{environment\.branding\.baseName\} \$\{environment\.branding\.stageLabel\}`)/, 'environment.branding.stageLabel === "Beta" ? environment.branding.baseName : $1'],
+  ],
+  // Upstream's old profile folder must not take the name of our current one.
+  "apps/desktop/src/app/DesktopLegacyLocalStorage.ts": [
+    [/(V1_PROFILE_NAMES = \["[^"]*", )"[^"]*"/, `$1"${slug}-v1"`],
+  ],
+  "apps/desktop/src/app/DesktopUserData.ts": [
+    [/(appDataDirectory, )"[^"]*"(, "Local State")/, `$1"${slug}-v1"$2`],
+  ],
   "apps/desktop/src/app/DesktopClerk.ts": [
     [/requestedApp = (`\$\{baseName\} \(\$\{incoming\.value\.stageLabel\}\)`)/, 'requestedApp =\n          incoming.value.stageLabel === "Beta" ? baseName : $1'],
   ],
@@ -280,7 +327,7 @@ const spots = {
     // Rust records source paths in the binary. Ours are built on a personal computer, not in CI.
     [
       /(cwd: input\.repoRoot,\n( *)shell: spawnCommand\.shell,\n)(?=(?: *\}\),\n *\{\n *)label: `cargo build resource monitor)/,
-      '$1$2extendEnv: true,\n$2env: {\n$2  CARGO_ENCODED_RUSTFLAGS: [\n$2    "-Cstrip=symbols",\n$2    ...(input.platform === "win" ? ["-Ctarget-feature=+crt-static"] : []),\n$2    `--remap-path-prefix=${NodeOS.homedir()}=~`,\n$2    `--remap-path-prefix=${input.repoRoot}=.`,\n$2    `--remap-path-prefix=${process.env.CARGO_HOME ?? path.join(NodeOS.homedir(), ".cargo")}=/cargo`,\n$2  ].join("\\x1f"),\n$2},\n',
+      '$1$2extendEnv: true,\n$2env: {\n$2  CARGO_ENCODED_RUSTFLAGS: [\n$2    "-Cstrip=symbols",\n$2    ...(input.platform === "win" ? ["-Ctarget-feature=+crt-static"] : []),\n$2    `--remap-path-prefix=${NodeOS.homedir()}=~`,\n$2    `--remap-path-prefix=${input.repoRoot}=.`,\n$2    `--remap-path-prefix=${yield* Config.String("CARGO_HOME").pipe(Config.withDefault(path.join(NodeOS.homedir(), ".cargo")))}=/cargo`,\n$2  ].join("\\x1f"),\n$2},\n',
     ],
     homepage, [/(maintainer: "|author: ")T3 Tools\b/g, `$1${name}`]],
   "infra/relay/src/accounts/AccountEmails.ts": [[/T3 Tools, Inc\./, name]],
