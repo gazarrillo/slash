@@ -2518,7 +2518,7 @@ export const stageResourceMonitor = Effect.fn("stageResourceMonitor")(function* 
           extendEnv: true,
           env: {
             CARGO_ENCODED_RUSTFLAGS: [
-              "-Cstrip=symbols",
+              ...(input.platform === "mac" ? ["-Clink-arg=-Wl,-S"] : []),
               ...(input.platform === "win" ? ["-Ctarget-feature=+crt-static"] : []),
               `--remap-path-prefix=${NodeOS.homedir()}=~`,
               `--remap-path-prefix=${input.repoRoot}=.`,
