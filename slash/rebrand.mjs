@@ -129,6 +129,9 @@ const cliText = [
 
 // Tests that spell out the default branch prefix, the checkout's name or the product's name.
 const testText = [
+  // Sample links must name the same repository as the sample projects they are matched against.
+  [/pingdotgg\/t3code(?![\w-])/g, repo],
+  [/PingDotGG\/T3Code(?![\w-])/g, repo.toUpperCase()],
   [/(?<=payloads )t3code\b|(?<!pingdotgg\/)\bt3code(?=#\d)/g, slug],
   [/(["'`])t3 code\1/g, `$1${name.toLowerCase()}$1`],
   [/(?<=["'`])t3\/(?=[a-z0-9][^"'`/$]*(?:["'`]|\$\{))/g, `${cli}/`],
@@ -156,7 +159,7 @@ const spots = {
   "apps/server/src/project/ManagedProjectFolders.ts": [homepage],
   // Agents may still know the tools by upstream's server names.
   "packages/shared/src/t3McpToolPresentation.ts": [[/  "[\w-]+",(?=\n  "t3-code-direct")/, '  "t3code",'],
-    [/\?t3\[-_ \]\?code\(\?:__/, `?(?:t3[-_ ]?code|${cli})(?:__`],
+    [/\?t3\[-_ \]\?code\(\?:__/, `?(?:t3[-_ ]?code|${cli}(?=[ .:]))(?:__`],
   ],
   "packages/shared/src/t3McpToolPresentation.test.ts": [[/"slash-code:"/, '"t3code:"']],
   "packages/shared/src/themePalettes.ts": [[/label: "T3 Chat"/, 'label: "Rose"']],
@@ -203,6 +206,10 @@ const spots = {
   "apps/web/src/components/settings/SettingsPanels.tsx": [
     drop(/\n      <SettingsSection id="privacy"[\s\S]*?<\/SettingsSection>/),
     drop(/import \{ TelemetrySettings \} from "\.\/TelemetrySettings";\n/),
+    [/telemetryOff === undefined\s*\? gt`How we handle your data, including[^`]*`\s*: gt`[^`]*`/, "gt`Sends no usage data, error reports or diagnostics.`"],
+    drop(/  const messages = useMessages\(\);\n(?=(?:(?!\n\}).)*?const telemetryOff)/s),
+    drop(/  const telemetryOff = managedTelemetryOffMessage\([^\n]*\n/),
+    drop(/managedTelemetryOffMessage, /),
     // Upstream's store pages install upstream's app, and this fork has none.
     drop(/\n        <MobileAppSettingsRow \/>/),
     drop(/import \{ MobileAppSettingsRow \} from "\.\/MobileAppSettingsRow";\n/),
@@ -272,7 +279,6 @@ const spots = {
   ],
   "apps/server/src/provider/codexAuthCallback.raw.html": [[/<strong>T3<\/strong> Code/, `<strong>${name}</strong>`]],
   "apps/web/src/components/chat/ThreadDetailsMachineLoad.tsx": [[/(?<=>)T3(?=<\/span>)/, name]],
-  "docs/README.md": [drop(/- \[08 · Product analytics\][^\n]*\n/)],
   // Package names we do not own must never appear in install steps: anyone could register them.
   "docs/user/install.md": [
     [/^## Command line$/m, `> ${name} has no published release yet, so the installers below do not work until the first one is on the [releases page](${repoUrl}/releases). Until then, build it from source with the steps under [Intel Macs](#intel-macs), which work on any computer.\n\n## Command line`],
@@ -288,7 +294,15 @@ const spots = {
   // Rule names use the plugin's name as their prefix, so both must take the same spelling.
   "oxlint-plugin-t3code/index.ts": [[/name: "slash-code"/, 'name: "t3code"']],
   "oxlint-plugin-t3code/test/utils.ts": [[/name: "slash-code"/, 'name: "t3code"']],
+  "docs/README.md": [
+    drop(/- \[08 · Product analytics\][^\n]*\n/),
+    [/\[Product usage data\]\((?=\.\/user\/telemetry)/, "[Telemetry]("],
+  ],
+  "docs/user/README.md": [
+    [/\[Product usage data and diagnostics\](\([^)]*\)) — Telemetry opt-outs, /, "[Telemetry and diagnostics]$1 — What is off, "],
+  ],
   "docs/user/faq.md": [
+    [/^By default, \w+ sends usage events[^\n]*/m, `${name} sends no usage events, error reports or diagnostics to anyone. See [Telemetry](./telemetry.md).`],
     [/(## How do I use \w+ on my phone\?\n\n)[^\n]*/, `$1Open the web app in your phone's browser with a pairing link. The phone is a remote control: your host computer runs the agents and must stay on. See [Remote access](./remote-access.md).`],
     [/covers source code only—not[\s\S]*?\[TRADEMARK\.md\]\([^)]*\)\./, `covers it. ${name} is itself an unofficial fork of [T3 Code](https://github.com/pingdotgg/t3code) and is not affiliated with T3 Tools, Inc.`],
     [new RegExp(` ${name} Connect is free for up to 3[^\\n]*`), " Reach other machines over your local network, Tailscale or SSH."],
