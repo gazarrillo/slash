@@ -73,6 +73,9 @@ const text = [
   // The executable, wherever a path ends in it.
   [/(?<=[\w}.:"'*~][/\\]{1,2})(?<!\/env-\d\/)t3(?=\.exe\b|\.cmd\b|["'`\s,);&|]|\\n|$)/gm, cli],
 
+  // Service names start with the package's name.
+  [/(?<=[)>]\(\s*)"t3\/(?=[a-zA-Z])/g, `"${slug}/`],
+
   // Names people read.
   [/T3[\s\u00a0]+Connect\b/g, `${name} Connect`],
   [/T3-Connect\b/g, `${name}-Connect`],
@@ -139,8 +142,14 @@ const SAMPLE_TEXT = new Set(["packages/shared/src/readAloud.test.ts"]);
 const homepage = [/https:\/\/t3\.codes(?=["')]|$| for documentation)/gm, repoUrl];
 const drop = (pattern) => [pattern, ""];
 const spots = {
-  "apps/web/src/components/sidebar/SidebarChrome.tsx": [[/\{"Code"\}/, `{"${name}"}`]],
-  "apps/web/src/components/ui/standalone-page.tsx": [[/>Code<\/span>/, `>${name}</span>`]],
+  "apps/web/src/components/sidebar/SidebarChrome.tsx": [
+    [/\{"Code"\}/, `{"${name}"}`],
+    drop(/\n *\{\/\* oxlint-disable-next-line [^\n]* -- product wordmark \*\/\}/),
+  ],
+  "apps/web/src/components/ui/standalone-page.tsx": [
+    [/>Code<\/span>/, `>${name}</span>`],
+    drop(/\n *\{\/\* oxlint-disable-next-line [^\n]* -- product wordmark \*\/\}/),
+  ],
   "apps/server/package.json": [
     [/"[\w-]+": "\.\/dist\/bin\.mjs"/, `"${cli}": "./dist/bin.mjs",\n    "${slug}": "./dist/bin.mjs"`],
   ],

@@ -1,3 +1,4 @@
+// oxlint-disable effecttsgo/effect-fn-opportunity -- these do nothing, so there is no work to trace.
 // Slash collects no analytics. This keeps upstream's interface, so its callers still work, but
 // holds no queue, no install ID and no HTTP client: nothing here can send anything.
 import {
@@ -47,7 +48,7 @@ export class AnalyticsService extends Context.Service<
       observedBy: "server" | "client",
     ) => Effect.Effect<void, never, Scope.Scope>;
   }
->()("t3/telemetry/AnalyticsService") {}
+>()("slash-code/telemetry/AnalyticsService") {}
 
 const OFF: ServerTelemetryStatus = {
   effectiveTier: "off",
