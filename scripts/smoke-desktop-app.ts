@@ -32,10 +32,10 @@ if (!executable)
   );
 const artifactsDir = NodePath.resolve(values["artifacts-dir"] ?? "desktop-launch-check");
 
-const home = NodeFS.mkdtempSync(NodePath.join(NodeOS.tmpdir(), "t3-desktop-launch-"));
-const t3Home = NodePath.join(home, "t3");
-NodeFS.mkdirSync(NodePath.join(t3Home, "userdata"), { recursive: true });
-NodeFS.copyFileSync(FIXTURE_DB, NodePath.join(t3Home, "userdata/statev2.sqlite"));
+const home = NodeFS.mkdtempSync(NodePath.join(NodeOS.tmpdir(), "slash-desktop-launch-"));
+const slashHome = NodePath.join(home, "slash");
+NodeFS.mkdirSync(NodePath.join(slashHome, "userdata"), { recursive: true });
+NodeFS.copyFileSync(FIXTURE_DB, NodePath.join(slashHome, "userdata/statev2.sqlite"));
 
 // Packaged builds turn off Electron's Node inspector fuse, so Playwright's `_electron.launch`
 // (which attaches through `--inspect`) never connects. Chromium's DevTools port still works.
@@ -90,9 +90,9 @@ try {
         ...process.env,
         XDG_CONFIG_HOME: NodePath.join(home, ".config"),
         XDG_DATA_HOME: NodePath.join(home, ".local/share"),
-        T3CODE_HOME: t3Home,
-        T3CODE_TELEMETRY_ENABLED: "false",
-        T3CODE_DISABLE_AUTO_UPDATE: "true",
+        SLASHCODE_HOME: slashHome,
+        SLASHCODE_TELEMETRY_ENABLED: "false",
+        SLASHCODE_DISABLE_AUTO_UPDATE: "true",
       },
     },
   );
@@ -127,7 +127,7 @@ try {
   console.error(error instanceof Error ? error.message : error);
   try {
     NodeFS.mkdirSync(artifactsDir, { recursive: true });
-    const logs = NodePath.join(t3Home, "userdata/logs");
+    const logs = NodePath.join(slashHome, "userdata/logs");
     if (NodeFS.existsSync(logs)) {
       NodeFS.cpSync(logs, NodePath.join(artifactsDir, "logs"), { recursive: true });
       const serverLog = NodePath.join(logs, "server-child.log");

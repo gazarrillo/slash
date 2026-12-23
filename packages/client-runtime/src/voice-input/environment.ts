@@ -1,9 +1,9 @@
-import type { SpeechSynthesisProvider, SpeechSynthesisRequest } from "@t3tools/contracts";
+import type { SpeechSynthesisProvider, SpeechSynthesisRequest } from "@slashtools/contracts";
 import {
   encodeSpeechPcmRequest,
   speechPcm16ToFloat32,
   type SpeechUpload,
-} from "@t3tools/shared/speech";
+} from "@slashtools/shared/speech";
 import { msg } from "gt-i18n";
 import * as Effect from "effect/Effect";
 import * as Redacted from "effect/Redacted";
@@ -16,7 +16,7 @@ import {
   SPEECH_STREAM_PATH,
   SPEECH_SYNTHESIS_AUDIO_PATH,
   SpeechSynthesisError,
-} from "@t3tools/contracts";
+} from "@slashtools/contracts";
 import type {
   CloudSpeechModelId,
   CloudSpeechProvider,
@@ -26,7 +26,7 @@ import type {
   SpeechModelUnloadTimeout,
   SpeechTranscriptionOptions,
   SpeechPostProcessingOptions,
-} from "@t3tools/contracts";
+} from "@slashtools/contracts";
 
 import * as RemoteEnvironmentAuthorization from "../authorization/service.ts";
 import type { PreparedConnection } from "../connection/model.ts";

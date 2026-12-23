@@ -1,7 +1,7 @@
-import { resolveProviderProbeTimeoutMs } from "@t3tools/provider-core/server/snapshotProbe";
+import { resolveProviderProbeTimeoutMs } from "@slashtools/provider-core/server/snapshotProbe";
 import * as NodeURL from "node:url";
 
-import type { ChatAttachment, ModelSelection, ProviderApprovalDecision } from "@t3tools/contracts";
+import type { ChatAttachment, ModelSelection, ProviderApprovalDecision } from "@slashtools/contracts";
 import type {
   Agent,
   Command,
@@ -32,20 +32,20 @@ import * as Base64Url from "effect/encoding/Base64Url";
 import * as ChildProcess from "effect/process/ChildProcess";
 import * as ChildProcessSpawner from "effect/process/ChildProcessSpawner";
 
-import { signalProcessGroup } from "@t3tools/provider-core/server/processGroup";
-import { isWindowsCommandNotFound } from "@t3tools/provider-core/server/snapshotProbe";
+import { signalProcessGroup } from "@slashtools/provider-core/server/processGroup";
+import { isWindowsCommandNotFound } from "@slashtools/provider-core/server/snapshotProbe";
 import * as OpenCodeServerLedger from "./OpenCodeServerLedger.ts";
-import { collectStreamAsString } from "@t3tools/provider-core/server/snapshotProbe";
-import * as NetService from "@t3tools/shared/Net";
-import { trackAgentProcess, AgentScope } from "@t3tools/shared/AgentScope";
-import { imageMimeTypeFromBytes } from "@t3tools/shared/image";
-import * as HostProcess from "@t3tools/shared/HostProcess";
+import { collectStreamAsString } from "@slashtools/provider-core/server/snapshotProbe";
+import * as NetService from "@slashtools/shared/Net";
+import { trackAgentProcess, AgentScope } from "@slashtools/shared/AgentScope";
+import { imageMimeTypeFromBytes } from "@slashtools/shared/image";
+import * as HostProcess from "@slashtools/shared/HostProcess";
 import {
   DEFAULT_VARIANT_CHOICE_ID,
   getModelSelectionStringOptionValue,
-} from "@t3tools/shared/model";
-import { parseSemver } from "@t3tools/shared/semver";
-import { resolveSpawnCommand } from "@t3tools/shared/shell";
+} from "@slashtools/shared/model";
+import { parseSemver } from "@slashtools/shared/semver";
+import { resolveSpawnCommand } from "@slashtools/shared/shell";
 const encodeUnknownJsonStringExit = Schema.encodeUnknownExit(Schema.fromJsonString(Schema.Unknown));
 const OPENCODE_EMPTY_CONFIG_CONTENT = "{}";
 
@@ -374,7 +374,7 @@ export class OpenCodeRuntime extends Context.Service<
       client: OpencodeClient,
     ) => Effect.Effect<ReadonlyArray<OpenCodeSkill>, OpenCodeRuntimeError>;
   }
->()("@t3tools/provider-opencode/server/OpenCodeRuntime") {}
+>()("@slashtools/provider-opencode/server/OpenCodeRuntime") {}
 
 export function parseServerUrlFromOutput(output: string): string | null {
   // The last element is an unfinished line; a chunk can end mid-URL.

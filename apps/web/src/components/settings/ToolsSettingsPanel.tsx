@@ -11,13 +11,13 @@ import {
   type McpServerConfig,
   type ProjectId,
   type ServerSettings,
-} from "@t3tools/contracts";
+} from "@slashtools/contracts";
 import { useAtomValue } from "@effect/atom-react";
-import { T3_TOOLS_TITLE, alwaysAllowedCount } from "@t3tools/client-runtime/state/shared-settings";
+import { SLASH_TOOLS_TITLE, alwaysAllowedCount } from "@slashtools/client-runtime/state/shared-settings";
 import { FoldedSettingsSection } from "./FoldedSettingsSection";
-import { scopeThreadRef } from "@t3tools/client-runtime/environment";
-import { writeAgentMcpServerOff } from "@t3tools/client-runtime/state/server";
-import { isAgentMcpServerOff } from "@t3tools/shared/agentTools";
+import { scopeThreadRef } from "@slashtools/client-runtime/environment";
+import { writeAgentMcpServerOff } from "@slashtools/client-runtime/state/server";
+import { isAgentMcpServerOff } from "@slashtools/shared/agentTools";
 import { Link, useNavigate } from "@tanstack/react-router";
 import { T, useGT, useMessages } from "gt-react";
 import { BuildingIcon, CheckIcon, PencilIcon, PlusIcon, Trash2Icon } from "lucide-react";
@@ -66,7 +66,7 @@ import {
   GATEWAY_OFF_MESSAGES,
   gatewayOffImpact,
   groupMcpServers,
-  isAgentMcpServerInT3,
+  isAgentMcpServerInSlash,
   MCP_SERVER_GROUP_LABELS,
   mcpFailureKey,
   mcpFailureSettingPath,
@@ -83,7 +83,7 @@ import {
   type McpServerNote,
   type McpServerNoteTone,
   type McpServerSource,
-} from "@t3tools/client-runtime/tools-settings";
+} from "@slashtools/client-runtime/tools-settings";
 
 const TOOLS_GRID_ACTIONS =
   "@min-[42rem]/tools-table:grid @min-[42rem]/tools-table:grid-cols-[13rem_minmax(0,1fr)_max-content_max-content]";
@@ -327,7 +327,7 @@ function ToolsSections({ environmentId }: { readonly environmentId: EnvironmentI
       {rememberedApprovals.length > 0 ? (
         <FoldedSettingsSection
           id="remembered-tool-approvals"
-          title={m(T3_TOOLS_TITLE)}
+          title={m(SLASH_TOOLS_TITLE)}
           summary={m(alwaysAllowedCount(rememberedApprovals.length))}
         >
           {rememberedApprovals.map((approval) => {
@@ -790,7 +790,7 @@ function McpGatewayServerRow({
   };
   const group = classifyMcpServerGroup(server);
   const offersSignIn = offersMcpSignIn(server);
-  // oxlint-disable-next-line t3code/no-unreasoned-state-sync -- the sign-in a save asked for starts once the environment reports the new server's status
+  // oxlint-disable-next-line slashcode/no-unreasoned-state-sync -- the sign-in a save asked for starts once the environment reports the new server's status
   useEffect(() => {
     if (!signInNext) return;
     onSignInNextHandled?.();
@@ -1222,7 +1222,7 @@ function AgentMcpServerRows({
           <span />
         </div>
         {servers.map((server, index) => {
-          const added = isAgentMcpServerInT3(server, configs);
+          const added = isAgentMcpServerInSlash(server, configs);
           const unsupported = server.transport === undefined;
           const off = isAgentMcpServerOff(ownSettings, server.name);
           const quiet = added || unsupported || off;

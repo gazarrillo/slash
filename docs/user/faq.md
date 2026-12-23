@@ -23,7 +23,7 @@ Nothing. You pay your own model/agent providers. Reach other machines over your 
 
 ## Can I fork or redistribute Slash?
 
-Yes, for the source code. The [MIT License](https://github.com/gazarrillo/slash-code/blob/main/LICENSE) covers it. Slash is itself an unofficial fork of [T3 Code](https://github.com/pingdotgg/t3code) and is not affiliated with T3 Tools, Inc.
+Yes, for the source code. The [MIT License](https://github.com/gazarrillo/slash/blob/main/LICENSE) covers it. Slash is itself an unofficial fork of [T3 Code](https://github.com/pingdotgg/t3code) and is not affiliated with T3 Tools, Inc.
 
 ## Why is my Claude 5-hour limit draining so fast?
 
@@ -35,11 +35,11 @@ Your agents run wherever the Slash server runs (desktop, server, or VPS). Run `s
 
 ## How do I use Slash on my phone?
 
-Install the [iOS](https://apps.apple.com/us/app/t3-code-remote-claude-more/id6787819824) or [Android](https://play.google.com/store/apps/details?id=io.github.gazarrillo.slashcode) app and connect it to your computer with Slash Connect or a pairing link. The phone is a remote control—your host computer runs the agents and must stay on. See [Mobile app](./install.md#mobile-app) and [Remote access](./remote-access.md).
+Install the [iOS](https://apps.apple.com/us/app/slash-code-remote-claude-more/id6787819824) or [Android](https://play.google.com/store/apps/details?id=io.github.gazarrillo.slashcode) app and connect it to your computer with Slash Connect or a pairing link. The phone is a remote control—your host computer runs the agents and must stay on. See [Mobile app](./install.md#mobile-app) and [Remote access](./remote-access.md).
 
 ## Why does Slash Connect keep disconnecting?
 
-Open **Settings → Environments**, select the machine, and choose **Details**—the first failed check identifies the cause. See [Slash Connect troubleshooting](./t3-connect-troubleshooting.md). Tailscale also works great as a direct fallback.
+Open **Settings → Environments**, select the machine, and choose **Details**—the first failed check identifies the cause. See [Slash Connect troubleshooting](./slash-connect-troubleshooting.md). Tailscale also works great as a direct fallback.
 
 ## Will I get banned for using my subscription?
 
@@ -61,7 +61,7 @@ No. Slash focuses on frontier coding agents.
 
 No. Code and prompts go directly from your machine to your chosen provider. With Slash Connect, traffic travels over a Cloudflare tunnel (`cloudflared` on your machine); Slash's relay coordinates the link without proxying your HTTP/WebSocket sessions.
 
-By default, Slash sends usage events with hashed IDs, provider and model names, token counts and timings. A custom model name is replaced by a label. Connection diagnostics are also on. Choose **Off**, **Minimal** or **Full** in **Settings → General → Privacy & telemetry** in the web or desktop app, or set `T3CODE_TELEMETRY_ENABLED=false` or `DO_NOT_TRACK=1` on the host. The mobile app's own crash reports and connection traces have separate switches in **Settings → About Slash → Diagnostics**. See [Product usage data](./telemetry.md).
+By default, Slash sends usage events with hashed IDs, provider and model names, token counts and timings. A custom model name is replaced by a label. Connection diagnostics are also on. Choose **Off**, **Minimal** or **Full** in **Settings → General → Privacy & telemetry** in the web or desktop app, or set `SLASHCODE_TELEMETRY_ENABLED=false` or `DO_NOT_TRACK=1` on the host. The mobile app's own crash reports and connection traces have separate switches in **Settings → About Slash → Diagnostics**. See [Product usage data](./telemetry.md).
 
 ## Worktrees are eating my disk. How do I clean them up?
 

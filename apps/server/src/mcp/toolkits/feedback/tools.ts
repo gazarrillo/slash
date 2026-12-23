@@ -1,4 +1,4 @@
-import { OrchestratorMcpFailure } from "@t3tools/contracts";
+import { OrchestratorMcpFailure } from "@slashtools/contracts";
 import * as Schema from "effect/Schema";
 import { McpSchema, Tool, Toolkit } from "effect/ai";
 
@@ -22,7 +22,7 @@ const shared = {
 };
 
 export const FeedbackToolkit = Toolkit.make(
-  Tool.make("t3_feedback", {
+  Tool.make("slash_feedback", {
     ...shared,
     description:
       "Send feedback to the Slash team: a Slash tool or `slash` command that misbehaved, a confusing instruction, a missing capability, or anything about Slash the user asks you to send. Not the user's own code. Use your own words; never quote the user's messages, code, files, or names. A report the user asks for opens a card where they approve it and choose whether to include the conversation of the `turns` you set, so call this when asked without asking first, and never paste the conversation into it.",

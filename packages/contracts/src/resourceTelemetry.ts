@@ -128,7 +128,7 @@ export const HostDiskSnapshot = Schema.Struct({
   freeBytes: NonNegativeInt,
   totalBytes: NonNegativeInt,
   /** True when Slash keeps its data or worktrees on this volume. */
-  isT3Storage: Schema.optionalKey(Schema.Boolean),
+  isSlashStorage: Schema.optionalKey(Schema.Boolean),
   /** A Windows drive mounted in WSL can also hold the distro's virtual disk. */
   isWslDrive: Schema.optionalKey(Schema.Boolean),
 });
@@ -166,7 +166,7 @@ export const ResourceTelemetryProcessCategory = Schema.Literals([
   "electron-gpu",
   "electron-utility",
   "resource-monitor",
-  "unknown-t3",
+  "unknown-slash",
 ]);
 export type ResourceTelemetryProcessCategory = typeof ResourceTelemetryProcessCategory.Type;
 
@@ -478,11 +478,11 @@ export const ShellEnvironmentPatch = Schema.Struct({
   SSL_CERT_FILE: Schema.optionalKey(Schema.NullOr(Schema.String)),
   SSL_CERT_DIR: Schema.optionalKey(Schema.NullOr(Schema.String)),
   NODE_EXTRA_CA_CERTS: Schema.optionalKey(Schema.NullOr(Schema.String)),
-  T3CODE_TELEMETRY_ENABLED: Schema.optionalKey(Schema.NullOr(Schema.String)),
-  T3CODE_TELEMETRY_TIER: Schema.optionalKey(Schema.NullOr(Schema.String)),
+  SLASHCODE_TELEMETRY_ENABLED: Schema.optionalKey(Schema.NullOr(Schema.String)),
+  SLASHCODE_TELEMETRY_TIER: Schema.optionalKey(Schema.NullOr(Schema.String)),
   DO_NOT_TRACK: Schema.optionalKey(Schema.NullOr(Schema.String)),
-  T3CODE_FEATURE_FLAGS: Schema.optionalKey(Schema.NullOr(Schema.String)),
-  T3CODE_RELEASE_BASE_URL: Schema.optionalKey(Schema.NullOr(Schema.String)),
+  SLASHCODE_FEATURE_FLAGS: Schema.optionalKey(Schema.NullOr(Schema.String)),
+  SLASHCODE_RELEASE_BASE_URL: Schema.optionalKey(Schema.NullOr(Schema.String)),
   __MISE_DIFF: Schema.optionalKey(Schema.NullOr(Schema.String)),
   JAVA_HOME: Schema.optionalKey(Schema.NullOr(Schema.String)),
   PNPM_HOME: Schema.optionalKey(Schema.NullOr(Schema.String)),
@@ -647,7 +647,7 @@ export const ResourceTelemetryGroups = Schema.Struct({
   backend: ResourceTelemetryAggregate,
   electron: ResourceTelemetryAggregate,
   monitor: ResourceTelemetryAggregate,
-  allT3: ResourceTelemetryAggregate,
+  allSlash: ResourceTelemetryAggregate,
 });
 export type ResourceTelemetryGroups = typeof ResourceTelemetryGroups.Type;
 

@@ -1,4 +1,4 @@
-import type { ScheduledTask } from "@t3tools/contracts";
+import type { ScheduledTask } from "@slashtools/contracts";
 import { msg } from "gt-i18n";
 
 export interface ScheduledTaskTemplate {

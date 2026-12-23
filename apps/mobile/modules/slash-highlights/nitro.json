@@ -1,0 +1,20 @@
+{
+  "$schema": "https://nitro.margelo.com/nitro.schema.json",
+  "cxxNamespace": ["slashhighlights"],
+  "ios": {
+    "iosModuleName": "SlashHighlightsNative"
+  },
+  "android": {
+    "androidNamespace": ["slashhighlights"],
+    "androidCxxLibName": "slashhighlights"
+  },
+  "autolinking": {
+    "SlashHighlights": {
+      "all": {
+        "language": "c++",
+        "implementationClassName": "HybridSlashHighlights"
+      }
+    }
+  },
+  "ignorePaths": ["node_modules", "Vendor"]
+}

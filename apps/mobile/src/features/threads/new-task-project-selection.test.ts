@@ -1,7 +1,7 @@
-import { EnvironmentId, ProjectId } from "@t3tools/contracts";
+import { EnvironmentId, ProjectId } from "@slashtools/contracts";
 import { describe, expect, it } from "vite-plus/test";
 
-import type { EnvironmentProject } from "@t3tools/client-runtime/state/shell";
+import type { EnvironmentProject } from "@slashtools/client-runtime/state/shell";
 import { type HomeProjectScope } from "../home/homeThreadList";
 import {
   filterProjectScopes,
@@ -47,7 +47,7 @@ function makeProject(
 
 function makeScope(projects: ReadonlyArray<EnvironmentProject>): HomeProjectScope {
   return {
-    key: "github.com/t3tools/slash-code",
+    key: "github.com/slashtools/slashcode",
     title: "Slash",
     representative: projects[0]!,
     projects,
@@ -108,10 +108,10 @@ describe("newTaskListEnvironmentId", () => {
 
 describe("resolveEnvironmentProjectMatch", () => {
   it("follows the same repository onto the target machine", () => {
-    const selected = makeProject("slash-code", "mac", { repositoryKey: "github.com/t3tools/slash-code" });
+    const selected = makeProject("slash-code", "mac", { repositoryKey: "github.com/slashtools/slashcode" });
     const target = [
-      makeProject("other", "server", { repositoryKey: "github.com/t3tools/other" }),
-      makeProject("t3code-clone", "server", { repositoryKey: "github.com/t3tools/slash-code" }),
+      makeProject("other", "server", { repositoryKey: "github.com/slashtools/other" }),
+      makeProject("slashcode-clone", "server", { repositoryKey: "github.com/slashtools/slashcode" }),
     ];
     expect(resolveEnvironmentProjectMatch(target, selected)).toBe(target[1]);
     expect(isSameRepository(target[1]!, selected)).toBe(true);
@@ -119,7 +119,7 @@ describe("resolveEnvironmentProjectMatch", () => {
 });
 
 describe("resolveDraftProjectSelection", () => {
-  const projects = [makeProject("slash-code"), makeProject("t3code-2")];
+  const projects = [makeProject("slash-code"), makeProject("slashcode-2")];
   const draft = { incomingShareId: undefined, pickerClosed: false };
 
   it("selects the only logical project for shared content", () => {
@@ -142,7 +142,7 @@ describe("resolveDraftProjectSelection", () => {
 
   it("keeps the draft when the picker closes after a choice", () => {
     expect(
-      resolveDraftProjectSelection("environment:t3code-2", projects, [makeScope(projects)], {
+      resolveDraftProjectSelection("environment:slashcode-2", projects, [makeScope(projects)], {
         ...draft,
         pickerClosed: true,
       }),

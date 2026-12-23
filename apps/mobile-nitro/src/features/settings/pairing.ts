@@ -1,4 +1,4 @@
-import { readHostedPairingRequest } from "@t3tools/shared/remote";
+import { readHostedPairingRequest } from "@slashtools/shared/remote";
 import { msg } from "gt-i18n";
 
 import { m } from "../../i18n/messages.ts";
@@ -10,8 +10,8 @@ const MOBILE_PAIRING_DEEP_LINK_PROTOCOLS = new Set([
   "slash-code:",
   "slash-code-dev:",
   "slash-code-preview:",
-  "t3nitro:",
-  "t3nitro-dev:",
+  "slashnitro:",
+  "slashnitro-dev:",
 ]);
 
 function isIpLiteral(host: string): boolean {

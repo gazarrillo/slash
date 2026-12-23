@@ -1,5 +1,5 @@
-import type { DeviceStreamStatus } from "@t3tools/client-runtime/device/stream";
-import { isMarked, type Marked } from "@t3tools/client-runtime/errors";
+import type { DeviceStreamStatus } from "@slashtools/client-runtime/device/stream";
+import { isMarked, type Marked } from "@slashtools/client-runtime/errors";
 import { msg } from "gt-i18n";
 import { useImperativeHandle, useLayoutEffect, useRef, useState, type Ref } from "react";
 import { Platform } from "nitro-ui-core";
@@ -136,7 +136,7 @@ function DeviceStreamDocumentView(
     failed.current = true;
     clearBootstrapTimer();
     handlers.current.onInputConnected(false);
-    run.current?.("window.T3DeviceStream?.stop();");
+    run.current?.("window.SlashDeviceStream?.stop();");
     setError(message);
     setStatus("error");
   };
@@ -156,7 +156,7 @@ function DeviceStreamDocumentView(
       if (bootstrapTimer.current !== null) clearTimeout(bootstrapTimer.current);
       bootstrapTimer.current = null;
       active.current = false;
-      run.current?.("window.T3DeviceStream?.stop();");
+      run.current?.("window.SlashDeviceStream?.stop();");
       handlers.current.onInputConnected(false);
     };
   }, []);
@@ -171,7 +171,7 @@ function DeviceStreamDocumentView(
   }));
 
   const command = (button: keyof DeviceStreamRef) => {
-    run.current?.(`window.T3DeviceStream?.command(${JSON.stringify(button)});`);
+    run.current?.(`window.SlashDeviceStream?.command(${JSON.stringify(button)});`);
   };
 
   useImperativeHandle(ref, () => ({

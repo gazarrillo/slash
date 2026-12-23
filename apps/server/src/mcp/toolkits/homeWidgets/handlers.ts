@@ -1,4 +1,4 @@
-import { OrchestratorMcpFailure, type HomeWidgetError } from "@t3tools/contracts";
+import { OrchestratorMcpFailure, type HomeWidgetError } from "@slashtools/contracts";
 import * as Effect from "effect/Effect";
 import * as HomeWidgets from "../../../homeWidgets.ts";
 import * as McpInvocationContext from "../../McpInvocationContext.ts";
@@ -14,7 +14,7 @@ const toFailure = (error: HomeWidgetError) =>
 const linkedCallers = { refused: "change this environment's Home Screen widgets" } as const;
 
 export const layer = McpToolAccess.toLayer(HomeWidgetToolkit, {
-  t3_widget_set: McpToolAccess.writes(
+  slash_widget_set: McpToolAccess.writes(
     ({ id, title, elements }) =>
       Effect.gen(function* () {
         const scope = yield* McpInvocationContext.McpInvocationContext;
@@ -26,13 +26,13 @@ export const layer = McpToolAccess.toLayer(HomeWidgetToolkit, {
       }),
     { linkedCallers },
   ),
-  t3_widget_list: McpToolAccess.reads(() =>
+  slash_widget_list: McpToolAccess.reads(() =>
     HomeWidgets.HomeWidgetService.pipe(
       Effect.flatMap((widgets) => widgets.list()),
       Effect.mapError(toFailure),
     ),
   ),
-  t3_widget_delete: McpToolAccess.writes(
+  slash_widget_delete: McpToolAccess.writes(
     ({ id }) =>
       HomeWidgets.HomeWidgetService.pipe(
         Effect.flatMap((widgets) => widgets.delete(id)),

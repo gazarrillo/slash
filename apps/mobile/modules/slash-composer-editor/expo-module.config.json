@@ -1,0 +1,9 @@
+{
+  "platforms": ["apple", "android"],
+  "apple": {
+    "modules": ["SlashComposerEditorModule"]
+  },
+  "android": {
+    "modules": ["expo.modules.slashcomposereditor.SlashComposerEditorModule"]
+  }
+}

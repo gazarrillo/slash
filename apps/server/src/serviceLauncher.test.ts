@@ -6,8 +6,8 @@ import * as NodeSqlite from "node:sqlite";
 
 import * as NodeServices from "@effect/platform-node/NodeServices";
 import { assert, expect, it } from "@effect/vitest";
-import { SERVER_EXIT_CODE_STATE_DIR_OWNED } from "@t3tools/contracts";
-import * as HostProcess from "@t3tools/shared/HostProcess";
+import { SERVER_EXIT_CODE_STATE_DIR_OWNED } from "@slashtools/contracts";
+import * as HostProcess from "@slashtools/shared/HostProcess";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
 import * as Path from "effect/Path";
@@ -83,7 +83,7 @@ const writeFakeRuntime = (
   });
 
 const runLauncher = async (root: string) => {
-  vi.stubEnv("T3CODE_HOME", root);
+  vi.stubEnv("SLASHCODE_HOME", root);
   try {
     await main();
   } finally {
@@ -132,7 +132,7 @@ it.layer(NodeServices.layer)("service state persistence", (it) => {
     Effect.gen(function* () {
       const fs = yield* FileSystem.FileSystem;
       const path = yield* Path.Path;
-      const root = yield* fs.makeTempDirectoryScoped({ prefix: "t3-service-disk-" });
+      const root = yield* fs.makeTempDirectoryScoped({ prefix: "slash-service-disk-" });
       const statePath = path.join(root, "runtime", "service-state.json");
       const databasePath = path.join(root, "userdata", "statev2.sqlite");
       let backupPath = path.join(root, "runtime", "db-backup", "disk-update");
@@ -147,7 +147,7 @@ it.layer(NodeServices.layer)("service state persistence", (it) => {
       yield* fs.writeFileString(databasePath, "before trial");
       const childSource = `
 const fs = require("node:fs");
-const context = JSON.parse(process.env.T3_SERVICE_LAUNCHER_CONTEXT);
+const context = JSON.parse(process.env.SLASH_SERVICE_LAUNCHER_CONTEXT);
 if (context.update?.status === "pending") {
   if (context.childVersion !== context.update.targetVersion) throw new Error("wrong trial version");
   if (fs.readFileSync(${JSON.stringify(path.dirname(backupPath))} + "/" + context.update.id + "/database", "utf8") !== "before trial") {
@@ -332,13 +332,13 @@ setInterval(() => {}, 1_000);
       Effect.gen(function* () {
         const fs = yield* FileSystem.FileSystem;
         const path = yield* Path.Path;
-        const root = yield* fs.makeTempDirectoryScoped({ prefix: "t3-service-env-" });
+        const root = yield* fs.makeTempDirectoryScoped({ prefix: "slash-service-env-" });
         const inherited = Object.freeze({
           PATH: "inherited-path",
-          T3CODE_HOME: root,
-          T3_BOOT_SERVICE_UNIT: "managed-unit",
-          T3_SERVICE_LAUNCHER_CONTEXT: "managed-context",
-          T3CODE_PORT: "ambient",
+          SLASHCODE_HOME: root,
+          SLASH_BOOT_SERVICE_UNIT: "managed-unit",
+          SLASH_SERVICE_LAUNCHER_CONTEXT: "managed-context",
+          SLASHCODE_PORT: "ambient",
         });
         assert.deepEqual(
           yield* Effect.promise(() => readServiceEnvironment(root, inherited)),
@@ -348,24 +348,24 @@ setInterval(() => {}, 1_000);
           path.join(root, SERVICE_ENV_FILE),
           [
             "# service configuration",
-            "export T3CODE_PORT=1234 # inline comment",
-            'T3CODE_TOKEN="literal $HOME ${USER} $(whoami) # token"',
+            "export SLASHCODE_PORT=1234 # inline comment",
+            'SLASHCODE_TOKEN="literal $HOME ${USER} $(whoami) # token"',
             'MULTILINE="first\nsecond"',
             "EMPTY=",
             "PATH=/bad",
             "Path=/bad",
-            "T3CODE_HOME=/bad",
-            "t3code_home=/bad",
-            "T3_BOOT_SERVICE_UNIT=bad",
-            "t3_boot_service_unit=bad",
-            "T3_SERVICE_LAUNCHER_CONTEXT=bad",
-            "t3_service_launcher_context=bad",
+            "SLASHCODE_HOME=/bad",
+            "slashcode_home=/bad",
+            "SLASH_BOOT_SERVICE_UNIT=bad",
+            "slash_boot_service_unit=bad",
+            "SLASH_SERVICE_LAUNCHER_CONTEXT=bad",
+            "slash_service_launcher_context=bad",
           ].join("\n"),
         );
         assert.deepEqual(yield* Effect.promise(() => readServiceEnvironment(root, inherited)), {
           ...inherited,
-          T3CODE_PORT: "1234",
-          T3CODE_TOKEN: "literal $HOME ${USER} $(whoami) # token",
+          SLASHCODE_PORT: "1234",
+          SLASHCODE_TOKEN: "literal $HOME ${USER} $(whoami) # token",
           MULTILINE: "first\nsecond",
           EMPTY: "",
         });
@@ -376,8 +376,8 @@ setInterval(() => {}, 1_000);
     Effect.gen(function* () {
       const fs = yield* FileSystem.FileSystem;
       const path = yield* Path.Path;
-      const root = yield* fs.makeTempDirectoryScoped({ prefix: "t3-service-launcher-task-" });
-      const unitPath = path.join(root, "t3code-task.xml");
+      const root = yield* fs.makeTempDirectoryScoped({ prefix: "slash-service-launcher-task-" });
+      const unitPath = path.join(root, "slashcode-task.xml");
       const unit = renderBootServiceTask(unitPlan(root, "1.1.0"), {
         userId: "PC\\theo",
         homeDir: "C:\\Users\\theo",
@@ -391,12 +391,12 @@ setInterval(() => {}, 1_000);
         return { stdout: task };
       };
 
-      yield* Effect.promise(() => registerServiceTask(unitPath, "t3code-PC-theo", schtasks));
+      yield* Effect.promise(() => registerServiceTask(unitPath, "slashcode-PC-theo", schtasks));
       assert.equal(task, disabledServiceTask(unit));
-      assert.deepEqual(yield* fs.readDirectory(root), ["t3code-task.xml"]);
+      assert.deepEqual(yield* fs.readDirectory(root), ["slashcode-task.xml"]);
 
       task = unit.replace("1.1.0", "1.0.0");
-      yield* Effect.promise(() => registerServiceTask(unitPath, "t3code-PC-theo", schtasks));
+      yield* Effect.promise(() => registerServiceTask(unitPath, "slashcode-PC-theo", schtasks));
       assert.equal(task, unit);
     }),
   );
@@ -407,7 +407,7 @@ setInterval(() => {}, 1_000);
       Effect.gen(function* () {
         const fs = yield* FileSystem.FileSystem;
         const path = yield* Path.Path;
-        const root = yield* fs.makeTempDirectoryScoped({ prefix: "t3-service-launcher-xdg-" });
+        const root = yield* fs.makeTempDirectoryScoped({ prefix: "slash-service-launcher-xdg-" });
         const home = path.join(root, "home");
         const managerUnitDir = path.join(home, ".config", "systemd", "user");
         const unitPath = path.join(managerUnitDir, "slash-code.service");
@@ -454,7 +454,7 @@ setInterval(() => {}, 1_000);
         vi.stubEnv("HOME", home);
         // environment.d changes what services inherit, not where the manager reads units.
         vi.stubEnv("XDG_CONFIG_HOME", path.join(home, "service-config"));
-        vi.stubEnv("T3_BOOT_SERVICE_UNIT", "slash-code.service");
+        vi.stubEnv("SLASH_BOOT_SERVICE_UNIT", "slash-code.service");
 
         yield* Effect.promise(() =>
           expect(runLauncher(root)).rejects.toThrow("Active child exited unexpectedly (0)."),
@@ -469,7 +469,7 @@ setInterval(() => {}, 1_000);
     Effect.gen(function* () {
       const fs = yield* FileSystem.FileSystem;
       const path = yield* Path.Path;
-      const root = yield* fs.makeTempDirectoryScoped({ prefix: "t3-service-launcher-migrate-" });
+      const root = yield* fs.makeTempDirectoryScoped({ prefix: "slash-service-launcher-migrate-" });
       const statePath = path.join(root, "runtime", "service-state.json");
       const activeVersion = "0.0.43-nightly.20260919.1962+build.1";
       const versionDir = path.join(root, "runtime", "versions", activeVersion);
@@ -502,7 +502,7 @@ process.exit(0);
     Effect.gen(function* () {
       const fs = yield* FileSystem.FileSystem;
       const path = yield* Path.Path;
-      const root = yield* fs.makeTempDirectoryScoped({ prefix: "t3-service-launcher-no-state-" });
+      const root = yield* fs.makeTempDirectoryScoped({ prefix: "slash-service-launcher-no-state-" });
       const versionDir = (version: string) => path.join(root, "runtime", "versions", version);
       for (const version of ["1.0.0", "1.1.0"]) {
         yield* writeFakeRuntime(
@@ -517,7 +517,7 @@ process.exit(0);
         );
       }
       // The launch agent runs the fixed launcher copy; 1.1.0 is only staged.
-      const plistPath = path.join(root, "Library", "LaunchAgents", "t3code.plist");
+      const plistPath = path.join(root, "Library", "LaunchAgents", "slashcode.plist");
       yield* fs.makeDirectory(path.dirname(plistPath), { recursive: true });
       yield* fs.writeFileString(
         plistPath,
@@ -535,7 +535,7 @@ process.exit(0);
         "1.0.0\n",
       );
       vi.stubEnv("HOME", root);
-      vi.stubEnv("T3_BOOT_SERVICE_UNIT", "t3code.plist");
+      vi.stubEnv("SLASH_BOOT_SERVICE_UNIT", "slashcode.plist");
 
       yield* Effect.promise(() =>
         expect(runLauncher(root)).rejects.toThrow("Active child exited unexpectedly (0)."),
@@ -550,7 +550,7 @@ process.exit(0);
     Effect.gen(function* () {
       const fs = yield* FileSystem.FileSystem;
       const path = yield* Path.Path;
-      const root = yield* fs.makeTempDirectoryScoped({ prefix: "t3-service-launcher-reject-" });
+      const root = yield* fs.makeTempDirectoryScoped({ prefix: "slash-service-launcher-reject-" });
       const statePath = path.join(root, "runtime", "service-state.json");
       const versionDir = path.join(root, "runtime", "versions", "1.0.0");
       yield* writeFakeRuntime(
@@ -598,7 +598,7 @@ process.exit(0);
       Effect.gen(function* () {
         const fs = yield* FileSystem.FileSystem;
         const path = yield* Path.Path;
-        const root = yield* fs.makeTempDirectoryScoped({ prefix: "t3-service-launcher-repoint-" });
+        const root = yield* fs.makeTempDirectoryScoped({ prefix: "slash-service-launcher-repoint-" });
         const statePath = path.join(root, "runtime", "service-state.json");
         yield* writeFakeRuntime(
           fs,
@@ -682,7 +682,7 @@ process.exit(0);
     Effect.gen(function* () {
       const fs = yield* FileSystem.FileSystem;
       const path = yield* Path.Path;
-      const root = yield* fs.makeTempDirectoryScoped({ prefix: "t3-service-reclaim-" });
+      const root = yield* fs.makeTempDirectoryScoped({ prefix: "slash-service-reclaim-" });
       const statePath = path.join(root, "runtime", "service-state.json");
       const ownerPath = path.join(root, "userdata", "server-owner.sqlite");
       yield* fs.makeDirectory(path.dirname(ownerPath), { recursive: true });
@@ -746,7 +746,7 @@ process.exit(0);
       Effect.gen(function* () {
         const fs = yield* FileSystem.FileSystem;
         const path = yield* Path.Path;
-        const root = yield* fs.makeTempDirectoryScoped({ prefix: "t3-service-reclaim-update-" });
+        const root = yield* fs.makeTempDirectoryScoped({ prefix: "slash-service-reclaim-update-" });
         const statePath = path.join(root, "runtime", "service-state.json");
         const backupDir = path.join(root, "runtime", "db-backup", "update-1");
         const ownerPath = path.join(root, "userdata", "server-owner.sqlite");
@@ -764,7 +764,7 @@ process.exit(0);
               `const db = new (require("node:sqlite").DatabaseSync)(${JSON.stringify(ownerPath)});`,
               `try { db.exec("PRAGMA busy_timeout = 0; BEGIN EXCLUSIVE;"); }`,
               `catch { process.exit(${SERVER_EXIT_CODE_STATE_DIR_OWNED}); }`,
-              "const context = JSON.parse(process.env.T3_SERVICE_LAUNCHER_CONTEXT);",
+              "const context = JSON.parse(process.env.SLASH_SERVICE_LAUNCHER_CONTEXT);",
               `require("node:fs").appendFileSync(${JSON.stringify(startsPath)}, context.childVersion + "\\n");`,
               'if (context.update?.status === "pending") {',
               `  require("node:fs").writeFileSync(${JSON.stringify(databasePath)}, "migrated by failed trial");`,
@@ -854,7 +854,7 @@ process.exit(0);
     Effect.gen(function* () {
       const fs = yield* FileSystem.FileSystem;
       const path = yield* Path.Path;
-      const root = yield* fs.makeTempDirectoryScoped({ prefix: "t3-service 100% & <test>-" });
+      const root = yield* fs.makeTempDirectoryScoped({ prefix: "slash-service 100% & <test>-" });
       const statePath = path.join(root, "runtime", "service-state.json");
       const databasePath = path.join(root, "userdata", "state.sqlite");
       const activatedPath = path.join(root, "activated");
@@ -865,7 +865,7 @@ process.exit(0);
       const childSource = `
 import assert from "node:assert/strict";
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
-const context = JSON.parse(process.env.T3_SERVICE_LAUNCHER_CONTEXT);
+const context = JSON.parse(process.env.SLASH_SERVICE_LAUNCHER_CONTEXT);
 assert.equal(context.protocol, ${SERVICE_LAUNCHER_PROTOCOL});
 assert.equal(context.waitsForMigrations, true);
 if (context.update?.status === "pending") {
@@ -1049,13 +1049,13 @@ if (context.update?.status === "pending") {
     Effect.gen(function* () {
       const fs = yield* FileSystem.FileSystem;
       const path = yield* Path.Path;
-      const root = yield* fs.makeTempDirectoryScoped({ prefix: "t3-service-migrating-" });
+      const root = yield* fs.makeTempDirectoryScoped({ prefix: "slash-service-migrating-" });
       const statePath = path.join(root, "runtime", "service-state.json");
       const databasePath = path.join(root, "userdata", "statev2.sqlite");
       yield* fs.makeDirectory(path.dirname(databasePath), { recursive: true });
       yield* fs.writeFileString(databasePath, "before trial");
       const childSource = `
-const context = JSON.parse(process.env.T3_SERVICE_LAUNCHER_CONTEXT);
+const context = JSON.parse(process.env.SLASH_SERVICE_LAUNCHER_CONTEXT);
 const updateId = context.update?.id;
 if (context.update?.status === "pending") {
   process.on("message", (message) => {
@@ -1144,29 +1144,29 @@ setInterval(() => {}, 1_000);
     Effect.gen(function* () {
       const fs = yield* FileSystem.FileSystem;
       const path = yield* Path.Path;
-      const root = yield* fs.makeTempDirectoryScoped({ prefix: "t3-service-launcher-rollback-" });
+      const root = yield* fs.makeTempDirectoryScoped({ prefix: "slash-service-launcher-rollback-" });
       const statePath = path.join(root, "runtime", "service-state.json");
       const databasePath = path.join(root, "userdata", "state.sqlite");
       const observationsPath = path.join(root, "environment-observations.jsonl");
       const envPath = path.join(root, SERVICE_ENV_FILE);
-      yield* fs.writeFileString(envPath, "T3CODE_TEST_SERVICE_TOKEN=initial\n");
-      vi.stubEnv("T3CODE_HOME", root);
-      vi.stubEnv("T3CODE_TEST_SERVICE_TOKEN", "inherited");
+      yield* fs.writeFileString(envPath, "SLASHCODE_TEST_SERVICE_TOKEN=initial\n");
+      vi.stubEnv("SLASHCODE_HOME", root);
+      vi.stubEnv("SLASHCODE_TEST_SERVICE_TOKEN", "inherited");
       yield* Effect.addFinalizer(() => Effect.sync(() => vi.unstubAllEnvs()));
       yield* fs.makeDirectory(path.dirname(databasePath), { recursive: true });
       yield* fs.writeFileString(databasePath, "before trial");
       const encodedDatabasePath = JSON.stringify(databasePath);
       const childSource = `
 import { appendFileSync, writeFileSync } from "node:fs";
-const context = JSON.parse(process.env.T3_SERVICE_LAUNCHER_CONTEXT);
+const context = JSON.parse(process.env.SLASH_SERVICE_LAUNCHER_CONTEXT);
 appendFileSync(${JSON.stringify(observationsPath)}, JSON.stringify({
-  token: process.env.T3CODE_TEST_SERVICE_TOKEN,
+  token: process.env.SLASHCODE_TEST_SERVICE_TOKEN,
   update: context.update?.status ?? "active",
 }) + "\\n");
 if (context.update?.status === "pending") {
   process.send({ type: "prepared", updateId: "wrong-update" });
 } else if (context.update === undefined) {
-  writeFileSync(${JSON.stringify(envPath)}, "T3CODE_TEST_SERVICE_TOKEN=changed\\n");
+  writeFileSync(${JSON.stringify(envPath)}, "SLASHCODE_TEST_SERVICE_TOKEN=changed\\n");
   process.send({ type: "request-update", targetVersion: "1.1.0", dbPath: ${encodedDatabasePath} });
   setInterval(() => {}, 1_000);
 } else {
@@ -1225,8 +1225,8 @@ if (context.update?.status === "pending") {
         { token: "initial", update: "pending" },
         { token: "initial", update: "rolled-back" },
       ]);
-      assert.equal((yield* HostProcess.Environment).T3CODE_TEST_SERVICE_TOKEN, "inherited");
-      assert.equal(yield* fs.readFileString(envPath), "T3CODE_TEST_SERVICE_TOKEN=changed\n");
+      assert.equal((yield* HostProcess.Environment).SLASHCODE_TEST_SERVICE_TOKEN, "inherited");
+      assert.equal(yield* fs.readFileString(envPath), "SLASHCODE_TEST_SERVICE_TOKEN=changed\n");
     }),
   );
 
@@ -1234,7 +1234,7 @@ if (context.update?.status === "pending") {
     Effect.gen(function* () {
       const fs = yield* FileSystem.FileSystem;
       const path = yield* Path.Path;
-      const root = yield* fs.makeTempDirectoryScoped({ prefix: "t3-incomplete-restore-" });
+      const root = yield* fs.makeTempDirectoryScoped({ prefix: "slash-incomplete-restore-" });
       const dbPath = path.join(root, "statev2.sqlite");
       const backup = path.join(root, "runtime", "db-backup", "update-1");
       const statePath = path.join(root, "runtime", "service-state.json");
@@ -1273,7 +1273,7 @@ if (context.update?.status === "pending") {
       Effect.gen(function* () {
         const fs = yield* FileSystem.FileSystem;
         const path = yield* Path.Path;
-        const root = yield* fs.makeTempDirectoryScoped({ prefix: "t3-service-launcher-db-" });
+        const root = yield* fs.makeTempDirectoryScoped({ prefix: "slash-service-launcher-db-" });
         const statePath = path.join(root, "runtime", "service-state.json");
         const databasePath = path.join(root, "userdata", "state.sqlite");
         const databaseFile =
@@ -1292,7 +1292,7 @@ if (context.update?.status === "pending") {
         const encodedDatabasePath = JSON.stringify(databasePath);
         const childSource = `
 import { realpathSync, unlinkSync, writeFileSync } from "node:fs";
-const context = JSON.parse(process.env.T3_SERVICE_LAUNCHER_CONTEXT);
+const context = JSON.parse(process.env.SLASH_SERVICE_LAUNCHER_CONTEXT);
 if (context.update?.status === "pending") {
   writeFileSync(context.update.dbPath, "database after migration");
   writeFileSync(context.update.dbPath + "-wal", "trial wal");
@@ -1381,7 +1381,7 @@ if (context.update?.status === "pending") {
       const path = yield* Path.Path;
       const journalMode = scenario === "delete" ? "delete" : "wal";
       const crash = scenario === "wal-crash";
-      const root = yield* fs.makeTempDirectoryScoped({ prefix: "t3-service-launcher-online-" });
+      const root = yield* fs.makeTempDirectoryScoped({ prefix: "slash-service-launcher-online-" });
       const statePath = path.join(root, "runtime", "service-state.json");
       const databasePath = path.join(root, "userdata", "state.sqlite");
       const observationsPath = path.join(root, "observations.json");
@@ -1418,7 +1418,7 @@ import { readdirSync, statSync, writeFileSync } from "node:fs";
 import { readFile, writeFile } from "node:fs/promises";
 import { DatabaseSync } from "node:sqlite";
 const paths = ${encoded};
-const context = JSON.parse(process.env.T3_SERVICE_LAUNCHER_CONTEXT);
+const context = JSON.parse(process.env.SLASH_SERVICE_LAUNCHER_CONTEXT);
 if (context.update?.status === "pending") {
   writeFileSync(paths.observationsPath + ".trial", JSON.stringify(
     readdirSync(paths.root + "/runtime/db-backup/" + context.update.id).sort(),
@@ -1601,7 +1601,7 @@ if (context.update?.status === "pending") {
       Effect.gen(function* () {
         const fs = yield* FileSystem.FileSystem;
         const path = yield* Path.Path;
-        const root = yield* fs.makeTempDirectoryScoped({ prefix: "t3-service-launcher-space-" });
+        const root = yield* fs.makeTempDirectoryScoped({ prefix: "slash-service-launcher-space-" });
         const statePath = path.join(root, "runtime", "service-state.json");
         const databasePath = path.join(root, "userdata", "state.sqlite");
         const replyPath = path.join(root, "rejection.txt");
@@ -1615,7 +1615,7 @@ if (context.update?.status === "pending") {
         const childSource = `
 import { writeFileSync } from "node:fs";
 const paths = ${encoded};
-const context = JSON.parse(process.env.T3_SERVICE_LAUNCHER_CONTEXT);
+const context = JSON.parse(process.env.SLASH_SERVICE_LAUNCHER_CONTEXT);
 if (context.update?.status === "pending") {
   writeFileSync(paths.trialMarker, "started");
   process.exit(1);
@@ -1690,7 +1690,7 @@ if (context.update?.status === "pending") {
     Effect.gen(function* () {
       const fs = yield* FileSystem.FileSystem;
       const path = yield* Path.Path;
-      const root = yield* fs.makeTempDirectoryScoped({ prefix: "t3-service-deferred-" });
+      const root = yield* fs.makeTempDirectoryScoped({ prefix: "slash-service-deferred-" });
       const statePath = path.join(root, "runtime", "service-state.json");
       const restartPending = path.join(root, "runtime", ".restart-pending");
       const databasePath = path.join(root, "userdata", "state.sqlite");
@@ -1701,7 +1701,7 @@ if (context.update?.status === "pending") {
       const childSource = `
 import { writeFileSync } from "node:fs";
 const paths = ${encoded};
-const context = JSON.parse(process.env.T3_SERVICE_LAUNCHER_CONTEXT);
+const context = JSON.parse(process.env.SLASH_SERVICE_LAUNCHER_CONTEXT);
 if (context.update === undefined) {
   // What \`slash update\` writes when the restart is deferred.
   writeFileSync(paths.statePath, JSON.stringify({ protocol: ${SERVICE_LAUNCHER_PROTOCOL}, activeVersion: "1.1.0" }));
@@ -1756,7 +1756,7 @@ setInterval(() => {}, 1_000);
     Effect.gen(function* () {
       const fs = yield* FileSystem.FileSystem;
       const path = yield* Path.Path;
-      const root = yield* fs.makeTempDirectoryScoped({ prefix: "t3-service-control-" });
+      const root = yield* fs.makeTempDirectoryScoped({ prefix: "slash-service-control-" });
       const statePath = path.join(root, "runtime", "service-state.json");
       const databasePath = path.join(root, "userdata", "state.sqlite");
       const reportPath = path.join(root, "stopped-with-marker");
@@ -1825,7 +1825,7 @@ process.send({ type: "request-update", targetVersion: "1.1.0", dbPath: paths.dat
     Effect.gen(function* () {
       const fs = yield* FileSystem.FileSystem;
       const path = yield* Path.Path;
-      const root = yield* fs.makeTempDirectoryScoped({ prefix: "t3-service-online-stop-" });
+      const root = yield* fs.makeTempDirectoryScoped({ prefix: "slash-service-online-stop-" });
       const statePath = path.join(root, "runtime", "service-state.json");
       const databasePath = path.join(root, "userdata", "state.sqlite");
       yield* fs.makeDirectory(path.dirname(databasePath), { recursive: true });
@@ -1909,7 +1909,7 @@ process.send({ type: "request-update", targetVersion: "1.1.0", dbPath: databaseP
     Effect.gen(function* () {
       const fs = yield* FileSystem.FileSystem;
       const path = yield* Path.Path;
-      const root = yield* fs.makeTempDirectoryScoped({ prefix: "t3-service-backup-stop-" });
+      const root = yield* fs.makeTempDirectoryScoped({ prefix: "slash-service-backup-stop-" });
       const statePath = path.join(root, "runtime", "service-state.json");
       const childSource = "setInterval(() => {}, 1000);\n";
       for (const version of ["1.0.0", "1.1.0"]) {
@@ -1962,7 +1962,7 @@ process.send({ type: "request-update", targetVersion: "1.1.0", dbPath: databaseP
       Effect.gen(function* () {
         const fs = yield* FileSystem.FileSystem;
         const path = yield* Path.Path;
-        const root = yield* fs.makeTempDirectoryScoped({ prefix: "t3-service-backup-bystander-" });
+        const root = yield* fs.makeTempDirectoryScoped({ prefix: "slash-service-backup-bystander-" });
         const statePath = path.join(root, "runtime", "service-state.json");
         const dbPath = path.join(root, "userdata", "state.sqlite");
         yield* fs.makeDirectory(path.dirname(dbPath), { recursive: true });
@@ -2007,7 +2007,7 @@ process.exit(rejected ? 1 : 0);
         yield* Effect.addFinalizer(() => Effect.sync(() => vi.unstubAllEnvs()));
 
         const childSource = `
-const context = JSON.parse(process.env.T3_SERVICE_LAUNCHER_CONTEXT);
+const context = JSON.parse(process.env.SLASH_SERVICE_LAUNCHER_CONTEXT);
 process.exit(context.update?.status === "pending" ? 1 : 0);
 `;
         for (const version of ["1.0.0", "1.1.0"]) {
@@ -2061,7 +2061,7 @@ process.exit(context.update?.status === "pending" ? 1 : 0);
     Effect.gen(function* () {
       const fs = yield* FileSystem.FileSystem;
       const path = yield* Path.Path;
-      const root = yield* fs.makeTempDirectoryScoped({ prefix: "t3-service-backup-failed-" });
+      const root = yield* fs.makeTempDirectoryScoped({ prefix: "slash-service-backup-failed-" });
       const statePath = path.join(root, "runtime", "service-state.json");
       const dbPath = path.join(root, "userdata", "missing.sqlite");
       for (const version of ["1.0.0", "1.1.0"]) {
@@ -2107,7 +2107,7 @@ process.exit(context.update?.status === "pending" ? 1 : 0);
     Effect.gen(function* () {
       const fs = yield* FileSystem.FileSystem;
       const path = yield* Path.Path;
-      const root = yield* fs.makeTempDirectoryScoped({ prefix: "t3-service-launcher-blocker-" });
+      const root = yield* fs.makeTempDirectoryScoped({ prefix: "slash-service-launcher-blocker-" });
       const databasePath = path.join(root, "state.sqlite");
       yield* writeSparseFile(databasePath, 10 * 1024 ** 3);
       const check = (free: number, cloneable: boolean) =>
@@ -2132,7 +2132,7 @@ process.exit(context.update?.status === "pending" ? 1 : 0);
     Effect.gen(function* () {
       const fs = yield* FileSystem.FileSystem;
       const path = yield* Path.Path;
-      const root = yield* fs.makeTempDirectoryScoped({ prefix: "t3-service-launcher-metadata-" });
+      const root = yield* fs.makeTempDirectoryScoped({ prefix: "slash-service-launcher-metadata-" });
       const databasePath = path.join(root, "state.sqlite");
       yield* writeSparseFile(databasePath, 8 * 1024 ** 3);
       const check = (

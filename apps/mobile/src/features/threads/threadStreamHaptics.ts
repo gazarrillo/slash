@@ -1,6 +1,6 @@
-import { parseThreadKey, threadKey } from "@t3tools/client-runtime/state/entities";
-import type { EnvironmentThread } from "@t3tools/client-runtime/state/shell";
-import type { ScopedThreadRef } from "@t3tools/contracts";
+import { parseThreadKey, threadKey } from "@slashtools/client-runtime/state/entities";
+import type { EnvironmentThread } from "@slashtools/client-runtime/state/shell";
+import type { ScopedThreadRef } from "@slashtools/contracts";
 import { AsyncResult, Atom } from "effect/reactivity";
 import * as Haptics from "expo-haptics";
 

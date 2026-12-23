@@ -5,12 +5,12 @@ import type {
   PreviewOpenInput,
   PreviewSessionSnapshot,
   ScopedThreadRef,
-} from "@t3tools/contracts";
-import { mediaFileReference } from "@t3tools/client-runtime/media-reference";
+} from "@slashtools/contracts";
+import { mediaFileReference } from "@slashtools/client-runtime/media-reference";
 import {
   type AtomCommandResult,
   mapAtomCommandResult,
-} from "@t3tools/client-runtime/state/runtime";
+} from "@slashtools/client-runtime/state/runtime";
 import * as Cause from "effect/Cause";
 import * as Schema from "effect/Schema";
 import { AsyncResult } from "effect/reactivity";
@@ -32,7 +32,7 @@ import {
 
 import { resolveBrowserDefaults } from "./browserDefaults";
 import { getMessages, msg } from "gt-react";
-import { markedTextEnglish, type MarkedText } from "@t3tools/client-runtime/errors";
+import { markedTextEnglish, type MarkedText } from "@slashtools/client-runtime/errors";
 
 export const isBrowserPreviewFile = (path: string): boolean => /\.(?:html?|pdf)$/i.test(path);
 

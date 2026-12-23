@@ -12,7 +12,7 @@ it.effect.each(["slash-code", "Slash (Alpha)"])(
     Effect.gen(function* () {
       const fs = yield* FileSystem.FileSystem;
       const path = yield* Path.Path;
-      const directory = yield* fs.makeTempDirectoryScoped({ prefix: "t3-v2-profile-" });
+      const directory = yield* fs.makeTempDirectoryScoped({ prefix: "slash-v2-profile-" });
       const source = path.join(directory, sourceName);
       const destination = path.join(directory, "slash-code");
       const state = '{"os_crypt":{"encrypted_key":"test-encrypted-key"}}';
@@ -56,7 +56,7 @@ it.effect.each([{ profile: "written by Electron 44.10.0", marker: "44.10.0" }])(
     Effect.gen(function* () {
       const fs = yield* FileSystem.FileSystem;
       const path = yield* Path.Path;
-      const userDataPath = yield* fs.makeTempDirectoryScoped({ prefix: "t3-v2-gpu-cache-" });
+      const userDataPath = yield* fs.makeTempDirectoryScoped({ prefix: "slash-v2-gpu-cache-" });
       for (const name of gpuCacheDirectories) {
         yield* fs.makeDirectory(path.join(userDataPath, name), { recursive: true });
         yield* fs.writeFileString(path.join(userDataPath, name, "data_0"), "44.10.0 shaders");

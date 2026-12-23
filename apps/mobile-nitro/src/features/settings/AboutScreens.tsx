@@ -1,7 +1,7 @@
 import { useAtomValue } from "@effect/atom-react";
-import { runAtomCommand } from "@t3tools/client-runtime/state/runtime";
-import type { EnvironmentId } from "@t3tools/contracts";
-import { formatBytes } from "@t3tools/shared/formatBytes";
+import { runAtomCommand } from "@slashtools/client-runtime/state/runtime";
+import type { EnvironmentId } from "@slashtools/contracts";
+import { formatBytes } from "@slashtools/shared/formatBytes";
 import { msg } from "gt-i18n";
 import { useEffect, useState } from "react";
 import { Platform } from "nitro-ui-core";
@@ -12,7 +12,7 @@ import { Text, View } from "nitro-ui-renderer";
 import type { SettingsRoutes } from "../../routes.ts";
 import { m as mNow, useMessages } from "../../i18n/messages.ts";
 import { environmentCacheSize } from "../../connection/cache.ts";
-import { openUrl, t3Platform } from "../../platform/native.ts";
+import { openUrl, slashPlatform } from "../../platform/native.ts";
 import { clearEnvironmentCaches } from "../../state/clientCache.ts";
 import { environmentCatalog, environmentPresentations } from "../../state/environments.ts";
 import { preferencesAtom, savePreferences } from "../../state/preferences.ts";
@@ -45,28 +45,28 @@ export function AboutScreen() {
         footer={
           isAndroid
             ? m(
-                msg`${{ product: "Slash" }} for Android, built on NitroUI. It shares ${{ package: "@t3tools/client-runtime" }} with the other clients.`,
+                msg`${{ product: "Slash" }} for Android, built on NitroUI. It shares ${{ package: "@slashtools/client-runtime" }} with the other clients.`,
               )
             : m(
-                msg`${{ product: "Slash" }} for iOS, built on NitroUI. It shares ${{ package: "@t3tools/client-runtime" }} with the other clients.`,
+                msg`${{ product: "Slash" }} for iOS, built on NitroUI. It shares ${{ package: "@slashtools/client-runtime" }} with the other clients.`,
               )
         }
       >
         <GroupedRow
           icon="info.circle"
           title={m(msg("Version"))}
-          detail={t3Platform().appVersion()}
+          detail={slashPlatform().appVersion()}
         />
         <GroupedRow
           icon="atom"
           title={m(msg("Renderer"))}
-          // oxlint-disable-next-line t3code/no-untranslated-copy -- framework name and version
+          // oxlint-disable-next-line slashcode/no-untranslated-copy -- framework name and version
           detail="Nitro UI 0.6.1"
         />
         <GroupedRow
           icon="cpu"
           title={m(msg("JavaScript engine"))}
-          // oxlint-disable-next-line t3code/no-untranslated-copy -- engine name
+          // oxlint-disable-next-line slashcode/no-untranslated-copy -- engine name
           detail="Hermes"
         />
         <GroupedRow
@@ -177,7 +177,7 @@ export function ClientStorageScreen() {
               ),
             )
           : m(
-              msg`This device caches each environment's thread list, opened threads, their images and server config under ${{ path: "Library/Caches/t3code" }} so threads paint before they load. Clearing it keeps your environments, sign-ins and settings; the cache refills as you use the app. iOS may also clear it when storage runs low.`,
+              msg`This device caches each environment's thread list, opened threads, their images and server config under ${{ path: "Library/Caches/slashcode" }} so threads paint before they load. Clearing it keeps your environments, sign-ins and settings; the cache refills as you use the app. iOS may also clear it when storage runs low.`,
             )}
       </Note>
       <GroupedSection title={m(msg("Cached environments"))}>
@@ -352,14 +352,14 @@ export function LicenseDetailScreen() {
   );
 }
 
-const LEGAL_URL = "https://github.com/gazarrillo/slash-code/blob/main/PRIVACY.md";
+const LEGAL_URL = "https://github.com/gazarrillo/slash/blob/main/PRIVACY.md";
 
 // apps/mobile's legal-document-url allow list: the legal index and the pages it links to.
 const LEGAL_DOCUMENT_URLS = [
   LEGAL_URL,
-  "https://github.com/gazarrillo/slash-code/blob/main/PRIVACY.md",
-  "https://github.com/gazarrillo/slash-code/blob/main/PRIVACY.md",
-  "https://github.com/gazarrillo/slash-code/blob/main/PRIVACY.md",
+  "https://github.com/gazarrillo/slash/blob/main/PRIVACY.md",
+  "https://github.com/gazarrillo/slash/blob/main/PRIVACY.md",
+  "https://github.com/gazarrillo/slash/blob/main/PRIVACY.md",
 ];
 
 function isLegalDocumentUrl(value: string): boolean {
@@ -475,7 +475,7 @@ export function LegalScreen() {
 }
 
 function appIdentity() {
-  const version = t3Platform().appVersion();
+  const version = slashPlatform().appVersion();
   const match = version.match(/^([^(]+?)(?:\s*\(([^)]+)\))?$/);
   return {
     version: match?.[1]?.trim() || version || "0.0.0",
@@ -625,7 +625,7 @@ export function DiagnosticsScreen() {
           onPress={() => {
             setSharingCrash(true);
             const bytes = new TextEncoder().encode(crashReportText());
-            void shareFile(bytes, "t3code-crash-report.txt").finally(() => setSharingCrash(false));
+            void shareFile(bytes, "slashcode-crash-report.txt").finally(() => setSharingCrash(false));
           }}
         />
         {records.length > 0 ? (

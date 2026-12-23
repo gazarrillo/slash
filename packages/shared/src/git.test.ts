@@ -1,5 +1,5 @@
-import { SourceControlProviderKind } from "@t3tools/contracts";
-import type { VcsStatusRemoteResult, VcsStatusResult } from "@t3tools/contracts";
+import { SourceControlProviderKind } from "@slashtools/contracts";
+import type { VcsStatusRemoteResult, VcsStatusResult } from "@slashtools/contracts";
 import { describe, expect, it } from "vite-plus/test";
 
 import {
@@ -19,20 +19,20 @@ import {
 
 describe("normalizeGitRemoteUrl", () => {
   it("canonicalizes equivalent GitHub remotes across protocol variants", () => {
-    expect(normalizeGitRemoteUrl("git@github.com:T3Tools/T3Code.git")).toBe(
-      "github.com/t3tools/slash-code",
+    expect(normalizeGitRemoteUrl("git@github.com:SlashTools/SlashCode.git")).toBe(
+      "github.com/slashtools/slashcode",
     );
-    expect(normalizeGitRemoteUrl("https://github.com/T3Tools/T3Code.git")).toBe(
-      "github.com/t3tools/slash-code",
+    expect(normalizeGitRemoteUrl("https://github.com/SlashTools/SlashCode.git")).toBe(
+      "github.com/slashtools/slashcode",
     );
-    expect(normalizeGitRemoteUrl("ssh://git@github.com/T3Tools/T3Code")).toBe(
-      "github.com/t3tools/slash-code",
+    expect(normalizeGitRemoteUrl("ssh://git@github.com/SlashTools/SlashCode")).toBe(
+      "github.com/slashtools/slashcode",
     );
-    expect(normalizeGitRemoteUrl("https://github.com/T3Tools/T3Code.git?view=compact")).toBe(
-      "github.com/t3tools/slash-code",
+    expect(normalizeGitRemoteUrl("https://github.com/SlashTools/SlashCode.git?view=compact")).toBe(
+      "github.com/slashtools/slashcode",
     );
-    expect(normalizeGitRemoteUrl("https://github.com/T3Tools/T3Code.git#section")).toBe(
-      "github.com/t3tools/slash-code",
+    expect(normalizeGitRemoteUrl("https://github.com/SlashTools/SlashCode.git#section")).toBe(
+      "github.com/slashtools/slashcode",
     );
     expect(normalizeGitRemoteUrl("https://code.example.test/team/%C3%84pp.git")).toBe(
       normalizeGitRemoteUrl("git@code.example.test:team/Äpp.git"),
@@ -46,11 +46,11 @@ describe("normalizeGitRemoteUrl", () => {
   });
 
   it("preserves nested group paths for providers like GitLab", () => {
-    expect(normalizeGitRemoteUrl("git@gitlab.com:T3Tools/platform/T3Code.git")).toBe(
-      "gitlab.com/t3tools/platform/slash-code",
+    expect(normalizeGitRemoteUrl("git@gitlab.com:SlashTools/platform/SlashCode.git")).toBe(
+      "gitlab.com/slashtools/platform/slashcode",
     );
-    expect(normalizeGitRemoteUrl("https://gitlab.com/T3Tools/platform/T3Code.git")).toBe(
-      "gitlab.com/t3tools/platform/slash-code",
+    expect(normalizeGitRemoteUrl("https://gitlab.com/SlashTools/platform/SlashCode.git")).toBe(
+      "gitlab.com/slashtools/platform/slashcode",
     );
   });
 
@@ -165,12 +165,12 @@ describe("parseOriginUrlFromGitConfig", () => {
       '[remote "upstream"]',
       "\turl = https://github.com/other/repo.git",
       '[remote "origin"]',
-      "\turl = git@github.com:gazarrillo/slash-code.git",
+      "\turl = git@github.com:gazarrillo/slash.git",
       "\tfetch = +refs/heads/*:refs/remotes/origin/*",
       '[branch "main"]',
       "\tremote = origin",
     ].join("\n");
-    expect(parseOriginUrlFromGitConfig(config)).toBe("git@github.com:gazarrillo/slash-code.git");
+    expect(parseOriginUrlFromGitConfig(config)).toBe("git@github.com:gazarrillo/slash.git");
   });
 
   it("forgets only the remote whose URL list Git resets", () => {

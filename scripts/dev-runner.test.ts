@@ -3,8 +3,8 @@ import * as NodeServices from "@effect/platform-node/NodeServices";
 import * as NodeFS from "node:fs";
 import * as NodeOS from "node:os";
 import * as NodePath from "node:path";
-import * as NetService from "@t3tools/shared/Net";
-import * as HostProcess from "@t3tools/shared/HostProcess";
+import * as NetService from "@slashtools/shared/Net";
+import * as HostProcess from "@slashtools/shared/HostProcess";
 import { afterAll, assert, describe, it } from "@effect/vitest";
 import * as ConfigProvider from "effect/ConfigProvider";
 import * as Effect from "effect/Effect";
@@ -49,12 +49,12 @@ function mockProcess(exit: number | PlatformError.PlatformError) {
 }
 
 // The runner locks its home on disk, so tests never point it at a shared path.
-const devServerHome = NodeFS.mkdtempSync(NodePath.join(NodeOS.tmpdir(), "t3code-dev-runner-"));
+const devServerHome = NodeFS.mkdtempSync(NodePath.join(NodeOS.tmpdir(), "slashcode-dev-runner-"));
 afterAll(() => NodeFS.rmSync(devServerHome, { recursive: true, force: true }));
 
 const devServerInput = {
   mode: "dev:server",
-  t3Home: devServerHome,
+  slashHome: devServerHome,
   browser: undefined,
   autoBootstrapProjectFromCwd: undefined,
   logWebSocketEvents: undefined,
@@ -76,10 +76,10 @@ it.layer(NodeServices.layer)("dev-runner", (it) => {
           // An inherited value, like one from .env, must not move Vite's bind.
           const env = yield* createDevRunnerEnv({
             mode,
-            baseEnv: { T3CODE_DEV_WEB_HOST: "::1" },
+            baseEnv: { SLASHCODE_DEV_WEB_HOST: "::1" },
             serverOffset: 0,
             webOffset: 0,
-            t3Home: undefined,
+            slashHome: undefined,
             browser: undefined,
             autoBootstrapProjectFromCwd: undefined,
             logWebSocketEvents: undefined,
@@ -87,7 +87,7 @@ it.layer(NodeServices.layer)("dev-runner", (it) => {
             port: undefined,
             devUrl: undefined,
           });
-          assert.equal(env.T3CODE_DEV_WEB_HOST, "127.0.0.1");
+          assert.equal(env.SLASHCODE_DEV_WEB_HOST, "127.0.0.1");
           assert.equal(env.VITE_DEV_SERVER_URL, "http://127.0.0.1:5733");
         }),
     );
@@ -98,7 +98,7 @@ it.layer(NodeServices.layer)("dev-runner", (it) => {
           mode: "dev",
           serverOffset: 0,
           webOffset: 0,
-          t3Home: undefined,
+          slashHome: undefined,
           browser: undefined,
           autoBootstrapProjectFromCwd: undefined,
           logWebSocketEvents: undefined,
@@ -109,11 +109,11 @@ it.layer(NodeServices.layer)("dev-runner", (it) => {
         const byDefault = yield* createDevRunnerEnv({ ...input, baseEnv: {} });
         const optedIn = yield* createDevRunnerEnv({
           ...input,
-          baseEnv: { T3CODE_TELEMETRY_ENABLED: "true" },
+          baseEnv: { SLASHCODE_TELEMETRY_ENABLED: "true" },
         });
 
-        assert.equal(byDefault.T3CODE_TELEMETRY_ENABLED, "false");
-        assert.equal(optedIn.T3CODE_TELEMETRY_ENABLED, "true");
+        assert.equal(byDefault.SLASHCODE_TELEMETRY_ENABLED, "false");
+        assert.equal(optedIn.SLASHCODE_TELEMETRY_ENABLED, "true");
       }),
     );
 
@@ -127,7 +127,7 @@ it.layer(NodeServices.layer)("dev-runner", (it) => {
           },
           serverOffset: 0,
           webOffset: 0,
-          t3Home: undefined,
+          slashHome: undefined,
           browser: undefined,
           autoBootstrapProjectFromCwd: undefined,
           logWebSocketEvents: undefined,
@@ -138,23 +138,23 @@ it.layer(NodeServices.layer)("dev-runner", (it) => {
 
         assert.equal(env.VITE_HTTP_URL, undefined);
         assert.equal(env.VITE_WS_URL, undefined);
-        assert.equal(env.T3CODE_PORT, "13773");
+        assert.equal(env.SLASHCODE_PORT, "13773");
         // Vite binds 127.0.0.1; a `localhost` pairing link could open another account's ::1.
         assert.equal(env.VITE_DEV_SERVER_URL, "http://127.0.0.1:5733");
         // Vite binds this even when a HOST from .env would point it elsewhere.
-        assert.equal(env.T3CODE_DEV_WEB_HOST, "127.0.0.1");
-        assert.equal(env.T3CODE_SINGLE_ORIGIN_DEV, "1");
+        assert.equal(env.SLASHCODE_DEV_WEB_HOST, "127.0.0.1");
+        assert.equal(env.SLASHCODE_SINGLE_ORIGIN_DEV, "1");
       }),
     );
 
-    it.effect("drops an inherited T3CODE_HOST and T3CODE_LAN from a parent Slash server", () =>
+    it.effect("drops an inherited SLASHCODE_HOST and SLASHCODE_LAN from a parent Slash server", () =>
       Effect.gen(function* () {
         const env = yield* createDevRunnerEnv({
           mode: "dev",
-          baseEnv: { T3CODE_PORT: "3773", T3CODE_HOST: "0.0.0.0", T3CODE_LAN: "true" },
+          baseEnv: { SLASHCODE_PORT: "3773", SLASHCODE_HOST: "0.0.0.0", SLASHCODE_LAN: "true" },
           serverOffset: 0,
           webOffset: 0,
-          t3Home: undefined,
+          slashHome: undefined,
           browser: undefined,
           autoBootstrapProjectFromCwd: undefined,
           logWebSocketEvents: undefined,
@@ -163,9 +163,9 @@ it.layer(NodeServices.layer)("dev-runner", (it) => {
           devUrl: undefined,
         });
 
-        assert.equal(env.T3CODE_PORT, "13773");
-        assert.equal(env.T3CODE_HOST, undefined);
-        assert.equal(env.T3CODE_LAN, undefined);
+        assert.equal(env.SLASHCODE_PORT, "13773");
+        assert.equal(env.SLASHCODE_HOST, undefined);
+        assert.equal(env.SLASHCODE_LAN, undefined);
       }),
     );
   });
@@ -191,13 +191,13 @@ it.layer(NodeServices.layer)("dev-runner", (it) => {
     it.effect("expands a home-relative Slash home the way the server does", () =>
       Effect.gen(function* () {
         const path = yield* Path.Path;
-        const homeFor = (t3Home: string) =>
+        const homeFor = (slashHome: string) =>
           createDevRunnerEnv({
             mode: "dev",
             baseEnv: {},
             serverOffset: 0,
             webOffset: 0,
-            t3Home,
+            slashHome,
             browser: undefined,
             autoBootstrapProjectFromCwd: undefined,
             logWebSocketEvents: undefined,
@@ -206,16 +206,16 @@ it.layer(NodeServices.layer)("dev-runner", (it) => {
             devUrl: undefined,
           }).pipe(
             Effect.provideService(HostProcess.HomeDirectory, "/home/dev"),
-            Effect.map((env) => env.T3CODE_HOME),
+            Effect.map((env) => env.SLASHCODE_HOME),
           );
 
-        assert.equal(yield* homeFor("~/t3-dev"), path.join("/home/dev", "t3-dev"));
+        assert.equal(yield* homeFor("~/slash-dev"), path.join("/home/dev", "slash-dev"));
         assert.equal(yield* homeFor("~"), "/home/dev");
-        assert.equal(yield* homeFor("~\\t3-dev"), path.join("/home/dev", "t3-dev"));
-        assert.equal(yield* homeFor("  ~/t3-dev  "), path.join("/home/dev", "t3-dev"));
-        assert.equal(yield* homeFor("~someone/t3-dev"), path.resolve("~someone/t3-dev"));
-        assert.equal(yield* homeFor("relative/t3-dev"), path.resolve("relative/t3-dev"));
-        assert.equal(yield* homeFor("/tmp/t3-dev"), path.resolve("/tmp/t3-dev"));
+        assert.equal(yield* homeFor("~\\slash-dev"), path.join("/home/dev", "slash-dev"));
+        assert.equal(yield* homeFor("  ~/slash-dev  "), path.join("/home/dev", "slash-dev"));
+        assert.equal(yield* homeFor("~someone/slash-dev"), path.resolve("~someone/slash-dev"));
+        assert.equal(yield* homeFor("relative/slash-dev"), path.resolve("relative/slash-dev"));
+        assert.equal(yield* homeFor("/tmp/slash-dev"), path.resolve("/tmp/slash-dev"));
         // An explicit ~/.slash would put state in the live userdata; leaving it implicit selects ~/.slash/dev.
         assert.equal(yield* homeFor("~/.slash"), undefined);
         assert.equal(yield* homeFor("/home/dev/.slash/"), undefined);
@@ -225,7 +225,7 @@ it.layer(NodeServices.layer)("dev-runner", (it) => {
     // A shared origin means a remote browser, where unbundled dev's
     // per-module waterfall pays a tailnet round trip per import level. The
     // runner defaults bundled dev on for the spawned stack, but only
-    // defaults: an explicit T3CODE_BUNDLED_DEV (even "0") must pass through.
+    // defaults: an explicit SLASHCODE_BUNDLED_DEV (even "0") must pass through.
     describe("--share spawn wiring", () => {
       const shareSpawned = (input: {
         readonly ambientBundledDev?: string | undefined;
@@ -292,7 +292,7 @@ it.layer(NodeServices.layer)("dev-runner", (it) => {
               HostProcess.Environment,
               input.ambientBundledDev === undefined
                 ? {}
-                : { T3CODE_BUNDLED_DEV: input.ambientBundledDev },
+                : { SLASHCODE_BUNDLED_DEV: input.ambientBundledDev },
             ),
           );
 
@@ -303,7 +303,7 @@ it.layer(NodeServices.layer)("dev-runner", (it) => {
         Effect.gen(function* () {
           const { env, tailscaleCalls } = yield* shareSpawned({ built: true, host: "::" });
           const serve = tailscaleCalls.find((args) => args.includes("--bg"));
-          assert.equal(serve?.at(-1), `http://[::1]:${env?.T3CODE_PORT}`);
+          assert.equal(serve?.at(-1), `http://[::1]:${env?.SLASHCODE_PORT}`);
         }),
       );
 
@@ -312,15 +312,15 @@ it.layer(NodeServices.layer)("dev-runner", (it) => {
         Effect.gen(function* () {
           const { env, tailscaleCalls } = yield* shareSpawned({ built: true, host: "localhost" });
           const serve = tailscaleCalls.find((args) => args.includes("--bg"));
-          assert.equal(serve?.at(-1), `http://127.0.0.1:${env?.T3CODE_PORT}`);
+          assert.equal(serve?.at(-1), `http://127.0.0.1:${env?.SLASHCODE_PORT}`);
         }),
       );
     });
 
-    describe("t3 home precedence", () => {
+    describe("slash home precedence", () => {
       const makeWorktree = Effect.acquireRelease(
         Effect.sync(() => {
-          const root = NodeFS.mkdtempSync(NodePath.join(NodeOS.tmpdir(), "t3-devrunner-"));
+          const root = NodeFS.mkdtempSync(NodePath.join(NodeOS.tmpdir(), "slash-devrunner-"));
           NodeFS.writeFileSync(
             NodePath.join(root, ".git"),
             "gitdir: /elsewhere/.git/worktrees/x\n",
@@ -331,7 +331,7 @@ it.layer(NodeServices.layer)("dev-runner", (it) => {
       );
 
       const spawnedHome = (input: {
-        readonly t3Home: string | undefined;
+        readonly slashHome: string | undefined;
         readonly cwd: string;
         readonly ambientHome: string | undefined;
       }) =>
@@ -349,7 +349,7 @@ it.layer(NodeServices.layer)("dev-runner", (it) => {
             }),
           );
 
-          yield* runDevRunnerWithInput({ ...devServerInput, t3Home: input.t3Home }).pipe(
+          yield* runDevRunnerWithInput({ ...devServerInput, slashHome: input.slashHome }).pipe(
             Effect.provide(Layer.mergeAll(emptyConfigLayer, netServiceLayer, spawnerLayer)),
             Effect.provideService(HostProcess.Platform, "linux"),
             Effect.provideService(HostProcess.WorkingDirectory, input.cwd),
@@ -357,19 +357,19 @@ it.layer(NodeServices.layer)("dev-runner", (it) => {
             Effect.provideService(HostProcess.HomeDirectory, NodePath.join(input.cwd, "home")),
             Effect.provideService(
               HostProcess.Environment,
-              input.ambientHome === undefined ? {} : { T3CODE_HOME: input.ambientHome },
+              input.ambientHome === undefined ? {} : { SLASHCODE_HOME: input.ambientHome },
             ),
           );
 
-          return captured?.T3CODE_HOME;
+          return captured?.SLASHCODE_HOME;
         });
 
-      it.effect("prefers the worktree .slash over an ambient T3CODE_HOME", () =>
+      it.effect("prefers the worktree .slash over an ambient SLASHCODE_HOME", () =>
         Effect.gen(function* () {
           const path = yield* Path.Path;
           const root = yield* makeWorktree;
           const home = yield* spawnedHome({
-            t3Home: undefined,
+            slashHome: undefined,
             cwd: root,
             ambientHome: path.join(root, "ambient-home"),
           });
@@ -397,7 +397,7 @@ it.layer(NodeServices.layer)("dev-runner", (it) => {
                   return Effect.succeed(mockProcess(0));
                 }),
               );
-              yield* runDevRunnerWithInput({ ...devServerInput, t3Home: undefined, seed }).pipe(
+              yield* runDevRunnerWithInput({ ...devServerInput, slashHome: undefined, seed }).pipe(
                 Effect.provide(Layer.mergeAll(emptyConfigLayer, netServiceLayer, spawnerLayer)),
                 Effect.provideService(HostProcess.Platform, "linux"),
                 Effect.provideService(HostProcess.WorkingDirectory, root),

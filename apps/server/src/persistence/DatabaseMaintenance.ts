@@ -1,5 +1,5 @@
-import * as HostProcess from "@t3tools/shared/HostProcess";
-import * as NodeSqliteClient from "@t3tools/shared/nodeSqliteClient";
+import * as HostProcess from "@slashtools/shared/HostProcess";
+import * as NodeSqliteClient from "@slashtools/shared/nodeSqliteClient";
 import * as Clock from "effect/Clock";
 import * as Context from "effect/Context";
 import * as Deferred from "effect/Deferred";
@@ -153,7 +153,7 @@ type ReclaimRequest = {
 
 // Only the server run that accepted the request may act on it. A crash drops the request.
 export const ReclaimOnExit = Context.Reference<Deferred.Deferred<ReclaimRequest> | null>(
-  "t3/persistence/DatabaseMaintenance/ReclaimOnExit",
+  "slash/persistence/DatabaseMaintenance/ReclaimOnExit",
   { defaultValue: () => null },
 );
 
@@ -207,7 +207,7 @@ export class DatabaseMaintenance extends Context.Service<
       | LegacyDatabaseHasUnmigratedRecordsError
     >;
   }
->()("t3/persistence/DatabaseMaintenance") {}
+>()("slash/persistence/DatabaseMaintenance") {}
 
 const isDomainError = Schema.is(
   Schema.Union([
@@ -513,7 +513,7 @@ const runRequestedReclaim = Effect.fn("DatabaseMaintenance.runRequestedReclaim")
             .writeFileString(
               failure,
               error._tag === "DatabaseInUseError"
-                ? "Another program kept the database open. Close other Slash apps and t3 commands on this machine, then try again."
+                ? "Another program kept the database open. Close other Slash apps and slash commands on this machine, then try again."
                 : error.message,
             )
             .pipe(

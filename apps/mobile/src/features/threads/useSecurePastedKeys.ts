@@ -3,8 +3,8 @@ import {
   pastedSecretReferenceFiles,
   pastedSecretsInEdit,
   uniquePastedSecretName,
-} from "@t3tools/client-runtime/secret-request";
-import type { EnvironmentId, ThreadId } from "@t3tools/contracts";
+} from "@slashtools/client-runtime/secret-request";
+import type { EnvironmentId, ThreadId } from "@slashtools/contracts";
 import { useGT } from "gt-react-native";
 import { useRef } from "react";
 

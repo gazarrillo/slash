@@ -1,13 +1,13 @@
 import { expect } from "e2e";
 
-import { test, WEB } from "./t3.ts";
+import { test, WEB } from "./slash.ts";
 
 test(
   "Closing Usage by shortcut restores focus on Issues",
   WEB,
-  async ({ t3, app, browser, screen }) => {
-    await t3.project("demo");
-    await t3.open("/issues");
+  async ({ slash, app, browser, screen }) => {
+    await slash.project("demo");
+    await slash.open("/issues");
 
     await browser.locator('button[aria-label^="Sort issues:"]').click();
     await browser.keyboard.press("ArrowDown");

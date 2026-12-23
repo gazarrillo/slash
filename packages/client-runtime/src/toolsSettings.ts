@@ -15,9 +15,9 @@ import {
   type ServerProvider,
   type ServerSettings,
   type ServerSettingsPatch,
-} from "@t3tools/contracts";
-import { isAgentMcpServerOff, isT3McpServer } from "@t3tools/shared/agentTools";
-import { fileDisplayName } from "@t3tools/shared/path";
+} from "@slashtools/contracts";
+import { isAgentMcpServerOff, isSlashMcpServer } from "@slashtools/shared/agentTools";
+import { fileDisplayName } from "@slashtools/shared/path";
 import { Atom } from "effect/reactivity";
 import { msg, type Msg } from "gt-i18n";
 
@@ -175,7 +175,7 @@ export function mcpFailureSource(
       return projectId && transport ? { transport, projectId } : null;
     }
     case "agent":
-      return canDisable && !isT3McpServer(settings, name) ? "agent" : null;
+      return canDisable && !isSlashMcpServer(settings, name) ? "agent" : null;
   }
 }
 
@@ -255,7 +255,7 @@ export function projectCheckouts(
 }
 
 /**
- * The Labs gateway being off is stated once for the section, so rows still group by whether T3
+ * The Labs gateway being off is stated once for the section, so rows still group by whether Slash
  * holds a sign-in or can sign in once the gateway is on.
  */
 export function classifyMcpServerGroup(server: McpGatewayServer): McpServerGroup {
@@ -422,7 +422,7 @@ function sameVariables(found: McpServerTransport, saved: McpServerTransport): bo
  * `-<n>` name an import picks when that one is taken; a different server sharing the name is still
  * offered.
  */
-export function isAgentMcpServerInT3(
+export function isAgentMcpServerInSlash(
   server: AgentMcpServer,
   configs: Readonly<Record<string, McpServerConfig>>,
 ): boolean {
@@ -468,7 +468,7 @@ function sortAgentMcpServers(
 ): ReadonlyArray<AgentMcpServer> {
   const rank = (server: AgentMcpServer) => {
     if (server.transport === undefined) return 2;
-    return isAgentMcpServerInT3(server, configs) ? 1 : 0;
+    return isAgentMcpServerInSlash(server, configs) ? 1 : 0;
   };
   return [...servers].sort(
     (left, right) => rank(left) - rank(right) || left.name.localeCompare(right.name),

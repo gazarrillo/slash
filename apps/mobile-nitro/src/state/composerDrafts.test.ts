@@ -5,11 +5,11 @@ import {
   ProviderInstanceId,
   RunId,
   ThreadId,
-} from "@t3tools/contracts";
+} from "@slashtools/contracts";
 import {
   formatComposerContextReference,
   threadContextRecord,
-} from "@t3tools/shared/composerContextReferences";
+} from "@slashtools/shared/composerContextReferences";
 import { Atom, AtomRegistry } from "effect/reactivity";
 import { expect, it, vi } from "vite-plus/test";
 
@@ -27,7 +27,7 @@ vi.mock("../connection/environmentOwnedData.ts", () => ({
 
 vi.mock("../platform/native.ts", () => ({
   randomUUID: () => "00000000-0000-4000-8000-000000000001",
-  t3Platform: () => ({
+  slashPlatform: () => ({
     readCacheFile: async () =>
       JSON.stringify({
         version: 1,
@@ -35,7 +35,7 @@ vi.mock("../platform/native.ts", () => ({
         drafts: {
           "recovered:chat": savedNewChat("Typed since", "new"),
           "env:idle~queued-edit~run-1": {
-            text: "Unsaved edit [notes.txt](t3-context://v1/file/att-1)",
+            text: "Unsaved edit [notes.txt](slash-context://v1/file/att-1)",
           },
           "env:stale": {
             text: "",

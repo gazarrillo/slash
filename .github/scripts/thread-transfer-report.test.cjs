@@ -561,7 +561,7 @@ test("preserves a fuller same-SHA comment when a partial rerun produces fewer or
           {
             id: 9,
             user: { login: "github-actions[bot]" },
-            body: `<!-- t3-thread-transfer-report -->\n<!-- t3-thread-transfer-result-sha:${sha} -->\n<!-- t3-thread-transfer-coverage:${sha}:${existingBits} -->`,
+            body: `<!-- slash-thread-transfer-report -->\n<!-- slash-thread-transfer-result-sha:${sha} -->\n<!-- slash-thread-transfer-coverage:${sha}:${existingBits} -->`,
           },
         ],
         rest: {

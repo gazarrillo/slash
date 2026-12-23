@@ -2,7 +2,7 @@ import {
   scopeProjectRef,
   scopeThreadRef,
   scopedThreadKey,
-} from "@t3tools/client-runtime/environment";
+} from "@slashtools/client-runtime/environment";
 import {
   MessageId,
   ORCHESTRATION_V2_WS_METHODS,
@@ -14,12 +14,12 @@ import {
   RunId,
   ThreadId,
   WS_METHODS,
-} from "@t3tools/contracts";
+} from "@slashtools/contracts";
 import {
   COMPOSER_CONTEXT_CLIPBOARD_MIME,
   decodeComposerContextFragment,
-} from "@t3tools/shared/composerContextClipboard";
-import { formatComposerContextReference } from "@t3tools/shared/composerContextReferences";
+} from "@slashtools/shared/composerContextClipboard";
+import { formatComposerContextReference } from "@slashtools/shared/composerContextReferences";
 import type * as Context from "effect/Context";
 import * as DateTime from "effect/DateTime";
 import * as Schema from "effect/Schema";
@@ -988,7 +988,7 @@ it("pastes oversized local files as path chips in full access and keeps the limi
   }
   await vi.waitFor(() =>
     expect(readComposerDraftPrompt(threadRef)).toMatch(
-      /^check this \[note\.txt\]\(t3-context:\/\/v1\/file\/[^)]+\) \[Fight Night Round 3 \(USA\)\.7z\]\(\/tmp\/Fight%20Night%20Round%203%20%28USA%29\.7z\) please$/,
+      /^check this \[note\.txt\]\(slash-context:\/\/v1\/file\/[^)]+\) \[Fight Night Round 3 \(USA\)\.7z\]\(\/tmp\/Fight%20Night%20Round%203%20%28USA%29\.7z\) please$/,
     ),
   );
   await act(() => {

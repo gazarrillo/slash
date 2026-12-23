@@ -1,6 +1,6 @@
 {
   "955738d15f0fe4dc": "Slash kunde inte starta",
-  "6f0c8bdc67e2f2c9": "Den här T3-hemkatalogen är inte tillgänglig",
+  "6f0c8bdc67e2f2c9": "Den här Slash-hemkatalogen är inte tillgänglig",
   "a296e790f9a214aa": ["Byt till ", ["requestedApp"], "?"],
   "0ce4afa127b42905": ["Vid bytet stängs ", ["runningApp"], ". Kommandon i lokala terminaler stoppas, och agenter som körs kan avbrytas."],
   "ca6445ddae9080f7": ["Byt till ", ["requestedApp"]],
@@ -30,29 +30,29 @@
   "10fc55c2db990ad7": "Slash använder Windows-backend för den här starten och försöker med WSL igen nästa gång appen startar.",
   "1d2cdba7f33a334f": "WSL-backend kunde inte starta",
   "f11b32ac7732bbda": "Faller tillbaka på Windows-backend så att Slash kan öppnas. Aktivera WSL-backend igen i Inställningar > Delning och åtkomst när WSL-distributionen är åtgärdad.",
-  "e1029ac9f5c38d54": "En annan Slash-server, till exempel bakgrundstjänsten, använder den här datakatalogen, eller så är en äldre bakgrundstjänst konfigurerad för den. Stoppa den servern eller prova `slash update`. Om den äldre startaren inte kan uppdatera kör du `slash service uninstall` och installerar eventuellt om med `slash service install` från ett aktuellt CLI. Använd `npx t3@latest` om `slash` saknas eller är inaktuellt, och skicka med `--base-dir` med tjänstens T3-hemkatalog till varje kommando. Öppna sedan Slash igen. Du kan också ange en separat T3CODE_HOME och parkoppla med servern som körs.",
-  "e3d9eae64fef946e": [
-    "En annan Slash-server, till exempel bakgrundstjänsten, använder den här datakatalogen, eller så är en äldre bakgrundstjänst konfigurerad för den. Stoppa den servern eller prova `slash update`. Om den äldre startaren inte kan uppdatera kör du `slash service uninstall` och installerar eventuellt om med `slash service install` från ett aktuellt CLI. Använd `npx t3@latest` om `slash` saknas eller är inaktuellt, och skicka med `",
+  "f685234d1d61d618": "En annan Slash-server, till exempel bakgrundstjänsten, använder den här datakatalogen, eller så är en äldre bakgrundstjänst konfigurerad för den. Stoppa den servern eller prova `slash update`. Om den äldre startaren inte kan uppdatera kör du `slash service uninstall` och installerar eventuellt om med `slash service install` från ett aktuellt CLI. Använd `npx slash@latest` om `slash` saknas eller är inaktuellt, och skicka med `--base-dir` med tjänstens Slash-hemkatalog till varje kommando. Öppna sedan Slash igen. Du kan också ange en separat SLASHCODE_HOME och parkoppla med servern som körs.",
+  "9f28ae8fc3eacbf5": [
+    "En annan Slash-server, till exempel bakgrundstjänsten, använder den här datakatalogen, eller så är en äldre bakgrundstjänst konfigurerad för den. Stoppa den servern eller prova `slash update`. Om den äldre startaren inte kan uppdatera kör du `slash service uninstall` och installerar eventuellt om med `slash service install` från ett aktuellt CLI. Använd `npx slash@latest` om `slash` saknas eller är inaktuellt, och skicka med `",
     ["flag"],
-    "` till varje kommando. Öppna sedan Slash igen. Du kan också ange en separat T3CODE_HOME och parkoppla med servern som körs."
+    "` till varje kommando. Öppna sedan Slash igen. Du kan också ange en separat SLASHCODE_HOME och parkoppla med servern som körs."
   ],
-  "681d1f0f49e64d34": ["Slash bakgrundstjänst använder den här T3-hemkatalogen (PID ", ["pid"], ", port ", ["port"], ", version ", ["version"], "). Stoppa den med `", ["command"], "` och öppna Slash igen. Du kan också ange en separat T3CODE_HOME och parkoppla med servern som körs."],
-  "b141d752d9f71502": ["Slash bakgrundstjänst använder den här T3-hemkatalogen (PID ", ["pid"], ", port ", ["port"], "). Stoppa den med `", ["command"], "` och öppna Slash igen. Du kan också ange en separat T3CODE_HOME och parkoppla med servern som körs."],
-  "04813f1d14730858": [
-    "En annan Slash-server (till exempel `slash serve` eller en som startats över SSH) använder den här T3-hemkatalogen (PID ",
+  "92d0b0d992e748da": ["Slash bakgrundstjänst använder den här Slash-hemkatalogen (PID ", ["pid"], ", port ", ["port"], ", version ", ["version"], "). Stoppa den med `", ["command"], "` och öppna Slash igen. Du kan också ange en separat SLASHCODE_HOME och parkoppla med servern som körs."],
+  "3580a870bf3ad936": ["Slash bakgrundstjänst använder den här Slash-hemkatalogen (PID ", ["pid"], ", port ", ["port"], "). Stoppa den med `", ["command"], "` och öppna Slash igen. Du kan också ange en separat SLASHCODE_HOME och parkoppla med servern som körs."],
+  "819689c05df0f74d": [
+    "En annan Slash-server (till exempel `slash serve` eller en som startats över SSH) använder den här Slash-hemkatalogen (PID ",
     ["pid"],
     ", port ",
     ["port"],
     ", version ",
     ["version"],
-    "). Om en Slash-app på en annan dator startade den över SSH startar den appen om den: ta bort eller koppla från SSH-miljön där, eller avsluta appen. Stoppa sedan servern och öppna Slash igen. Du kan också ange en separat T3CODE_HOME och parkoppla med servern som körs."
+    "). Om en Slash-app på en annan dator startade den över SSH startar den appen om den: ta bort eller koppla från SSH-miljön där, eller avsluta appen. Stoppa sedan servern och öppna Slash igen. Du kan också ange en separat SLASHCODE_HOME och parkoppla med servern som körs."
   ],
-  "e65a6940cc4da5bf": [
-    "En annan Slash-server (till exempel `slash serve` eller en som startats över SSH) använder den här T3-hemkatalogen (PID ",
+  "fb9f4b69e4cc2619": [
+    "En annan Slash-server (till exempel `slash serve` eller en som startats över SSH) använder den här Slash-hemkatalogen (PID ",
     ["pid"],
     ", port ",
     ["port"],
-    "). Om en Slash-app på en annan dator startade den över SSH startar den appen om den: ta bort eller koppla från SSH-miljön där, eller avsluta appen. Stoppa sedan servern och öppna Slash igen. Du kan också ange en separat T3CODE_HOME och parkoppla med servern som körs."
+    "). Om en Slash-app på en annan dator startade den över SSH startar den appen om den: ta bort eller koppla från SSH-miljön där, eller avsluta appen. Stoppa sedan servern och öppna Slash igen. Du kan också ange en separat SLASHCODE_HOME och parkoppla med servern som körs."
   ],
   "8d0e24a49eef1cd1": "Kontrollera utvecklingsservern och försök igen.",
   "84da4a267b180590": "Bygg webbappen till den här mappen. Fönstret laddas om när index.html dyker upp.",
@@ -173,7 +173,7 @@
   "d0e24bc088b596e9": "Bläddra…",
   "823f1de841139edb": "Använd bara kod du litar på.",
   "bcc8af7701664bbc": "Gränssnittet och framtida ändringar kan komma åt dina anslutna miljöer och köra kommandon med dina behörigheter.",
-  "48401140c977ce04": "Använd på egen risk. T3 Tools har begränsat ansvar.",
+  "48401140c977ce04": "Använd på egen risk. Slash har begränsat ansvar.",
   "5b9857a9cd0e7a6f": "Användarvillkor",
   "da5fddb339325f89": "Guide till anpassade gränssnitt",
   "cb27bf7770f47446": "Lita på och använd",

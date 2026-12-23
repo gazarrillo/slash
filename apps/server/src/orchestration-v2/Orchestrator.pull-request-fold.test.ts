@@ -1,5 +1,5 @@
 import { assert, it } from "@effect/vitest";
-import type { ThreadPullRequestLink, ThreadPullRequestWatch } from "@t3tools/contracts";
+import type { ThreadPullRequestLink, ThreadPullRequestWatch } from "@slashtools/contracts";
 
 import { foldDuplicatesInto } from "./Orchestrator.ts";
 
@@ -31,8 +31,8 @@ const link = (
 });
 
 it("keeps a visible, watched companion duplicate over a dismissed first link", () => {
-  const dismissed = link("gazarrillo/slash-code.private", { source: "stack-dismissed" });
-  const visible = link("gazarrillo/slash-code", { watch });
+  const dismissed = link("gazarrillo/slash.private", { source: "stack-dismissed" });
+  const visible = link("gazarrillo/slash", { watch });
   const other = link("pingdotgg/other");
 
   const folded = foldDuplicatesInto(dismissed, [dismissed, other, visible]);
@@ -42,8 +42,8 @@ it("keeps a visible, watched companion duplicate over a dismissed first link", (
 });
 
 it("moves a duplicate's watch onto the first visible link", () => {
-  const first = link("gazarrillo/slash-code.private");
-  const watched = link("gazarrillo/slash-code", { watch });
+  const first = link("gazarrillo/slash.private");
+  const watched = link("gazarrillo/slash", { watch });
 
   const folded = foldDuplicatesInto(first, [first, watched]);
 

@@ -1,6 +1,6 @@
-import type { EnvironmentSpeechModel, SpeechBenchmarkTier } from "@t3tools/contracts";
-import { speechModelMatchesSearch } from "@t3tools/client-runtime/speech-model-search";
-import { recommendSpeechModels } from "@t3tools/shared/speech";
+import type { EnvironmentSpeechModel, SpeechBenchmarkTier } from "@slashtools/contracts";
+import { speechModelMatchesSearch } from "@slashtools/client-runtime/speech-model-search";
+import { recommendSpeechModels } from "@slashtools/shared/speech";
 
 export type SpeechModelSort = "recommended" | "size" | "accuracy" | "speed";
 

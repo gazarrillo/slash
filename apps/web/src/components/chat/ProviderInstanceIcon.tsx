@@ -6,9 +6,9 @@ import {
   providerInstanceGlyphs,
   providerInstanceInitials,
   providerInstanceTabMetrics,
-} from "@t3tools/client-runtime/state/provider-instance-display";
+} from "@slashtools/client-runtime/state/provider-instance-display";
 
-import { ProviderDriverKind } from "@t3tools/contracts";
+import { ProviderDriverKind } from "@slashtools/contracts";
 import {
   AnthropicIcon,
   AntigravityIcon,

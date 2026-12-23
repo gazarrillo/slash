@@ -106,7 +106,7 @@ export const EnvironmentHttpCloudErrors = [
 
 export const EnvironmentConnectHealthEndpoint = HttpApiEndpoint.post(
   "health",
-  "/api/t3-connect/health",
+  "/api/slash-connect/health",
   {
     payload: RelayCloudEnvironmentHealthRequest,
     success: RelayEnvironmentHealthResponse,
@@ -115,8 +115,8 @@ export const EnvironmentConnectHealthEndpoint = HttpApiEndpoint.post(
 );
 
 export const EnvironmentConnectMintCredentialEndpoint = HttpApiEndpoint.post(
-  "t3MintCredential",
-  "/api/t3-connect/mint-credential",
+  "slashMintCredential",
+  "/api/slash-connect/mint-credential",
   {
     payload: RelayCloudMintCredentialRequest,
     success: RelayEnvironmentMintResponse,

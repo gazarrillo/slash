@@ -1,11 +1,11 @@
-import { type ConnectionCatalogEntry, hasRelayRoute } from "@t3tools/client-runtime/connection";
-import { setManagedRelaySession } from "@t3tools/client-runtime/relay";
+import { type ConnectionCatalogEntry, hasRelayRoute } from "@slashtools/client-runtime/connection";
+import { setManagedRelaySession } from "@slashtools/client-runtime/relay";
 
-import { t3Platform } from "../platform/native.ts";
+import { slashPlatform } from "../platform/native.ts";
 import { markPerf } from "../platform/startupTrace.ts";
 import { appAtomRegistry } from "./registry.ts";
 
-const RELAY_ACCOUNT_KEY = "t3code.cloud.relay-account";
+const RELAY_ACCOUNT_KEY = "slashcode.cloud.relay-account";
 
 type ClerkTokenReader = () => Promise<string | null>;
 
@@ -37,7 +37,7 @@ export function restoreRelaySession(entries: Iterable<ConnectionCatalogEntry>): 
   restored = true;
   let accountId: string | undefined;
   try {
-    accountId = t3Platform().getSecureItem(RELAY_ACCOUNT_KEY);
+    accountId = slashPlatform().getSecureItem(RELAY_ACCOUNT_KEY);
   } catch {
     // A locked Keychain: Clerk activates the account once it loads.
     return;
@@ -61,8 +61,8 @@ export function rememberRelayAccount(accountId: string, read: ClerkTokenReader):
   pendingHandoff?.resolve(pendingHandoff.accountId === accountId ? read : readNoToken);
   pendingHandoff = undefined;
   try {
-    if (t3Platform().getSecureItem(RELAY_ACCOUNT_KEY) !== accountId) {
-      t3Platform().setSecureItem(RELAY_ACCOUNT_KEY, accountId);
+    if (slashPlatform().getSecureItem(RELAY_ACCOUNT_KEY) !== accountId) {
+      slashPlatform().setSecureItem(RELAY_ACCOUNT_KEY, accountId);
     }
   } catch {
     // Without the record the next launch waits for Clerk, as it did before.
@@ -74,7 +74,7 @@ export function forgetRelayAccount(): void {
   clerkLoaded = true;
   cancelHandoff();
   try {
-    t3Platform().removeSecureItem(RELAY_ACCOUNT_KEY);
+    slashPlatform().removeSecureItem(RELAY_ACCOUNT_KEY);
   } catch {
     // A stale record only restores a session Clerk replaces or ends once it loads.
   }

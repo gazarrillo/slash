@@ -7,7 +7,7 @@ import {
   RunId,
   ThreadId,
   TurnItemId,
-} from "@t3tools/contracts";
+} from "@slashtools/contracts";
 import * as DateTime from "effect/DateTime";
 import type { QueuedThreadMessage } from "../../state/thread-outbox-model";
 import {

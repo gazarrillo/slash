@@ -4,8 +4,8 @@ import {
   type McpServerConfig,
   type McpServerTransport,
   type McpServerVariable,
-} from "@t3tools/contracts";
-import { isWebUrl } from "@t3tools/shared/url";
+} from "@slashtools/contracts";
+import { isWebUrl } from "@slashtools/shared/url";
 import * as Schema from "effect/Schema";
 import { msg } from "gt-i18n";
 

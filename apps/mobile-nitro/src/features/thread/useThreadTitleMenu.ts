@@ -1,11 +1,11 @@
 import { useAtomValue } from "@effect/atom-react";
-import type { EnvironmentThreadShell } from "@t3tools/client-runtime/state/shell";
+import type { EnvironmentThreadShell } from "@slashtools/client-runtime/state/shell";
 import {
   threadTitleSnoozes,
   threadTitleActions,
   threadTitleDeadline,
-} from "@t3tools/client-runtime/state/thread-list";
-import { AuthOrchestrationOperateScope, type EnvironmentId } from "@t3tools/contracts";
+} from "@slashtools/client-runtime/state/thread-list";
+import { AuthOrchestrationOperateScope, type EnvironmentId } from "@slashtools/contracts";
 import { msg } from "gt-i18n";
 import { useMessages } from "../../i18n/messages.ts";
 import { appAtomRegistry } from "../../state/registry.ts";

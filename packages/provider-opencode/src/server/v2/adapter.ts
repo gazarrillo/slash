@@ -44,7 +44,7 @@ import {
   type RunId,
   type RuntimeRequestId,
   ThreadId,
-} from "@t3tools/contracts";
+} from "@slashtools/contracts";
 import type * as Cause from "effect/Cause";
 import * as DateTime from "effect/DateTime";
 import * as Deferred from "effect/Deferred";
@@ -63,51 +63,51 @@ import * as Schema from "effect/Schema";
 import * as Semaphore from "effect/Semaphore";
 import * as Stream from "effect/Stream";
 
-import * as HostProcess from "@t3tools/shared/HostProcess";
-import * as ProviderHost from "@t3tools/provider-core/server/ProviderHost";
+import * as HostProcess from "@slashtools/shared/HostProcess";
+import * as ProviderHost from "@slashtools/provider-core/server/ProviderHost";
 import * as OpenCode2Client from "./OpenCode2Client.ts";
 import * as OpenCode2Server from "./OpenCode2Server.ts";
 import * as OpenCodeRuntime from "../OpenCodeRuntime.ts";
 import { readableProviderErrorMessage } from "../providerErrorMessage.ts";
-import * as McpProviderSession from "@t3tools/provider-core/server/mcpSession";
-import * as McpProviderSessions from "@t3tools/provider-core/server/McpProviderSessions";
-import { buildRuntimeInstructions } from "@t3tools/provider-core/server/runtimeInstructions";
-import { t3OrchestrationSystemPrompt } from "@t3tools/provider-core/server/orchestrationInstructions";
-import { splitsSurrogatePair } from "@t3tools/shared/assistantCitations";
-import { SKILL_MENTION_PATTERN } from "@t3tools/shared/composerInlineTokens";
-import { HTML_RENDER_TOOL_NAME } from "@t3tools/shared/htmlRender";
+import * as McpProviderSession from "@slashtools/provider-core/server/mcpSession";
+import * as McpProviderSessions from "@slashtools/provider-core/server/McpProviderSessions";
+import { buildRuntimeInstructions } from "@slashtools/provider-core/server/runtimeInstructions";
+import { slashOrchestrationSystemPrompt } from "@slashtools/provider-core/server/orchestrationInstructions";
+import { splitsSurrogatePair } from "@slashtools/shared/assistantCitations";
+import { SKILL_MENTION_PATTERN } from "@slashtools/shared/composerInlineTokens";
+import { HTML_RENDER_TOOL_NAME } from "@slashtools/shared/htmlRender";
 import {
   htmlRenderFromToolItem,
   SEND_TO_USER_TOOL_NAME,
   sentMessageFromToolItem,
-} from "@t3tools/shared/toolOutput";
-import { compareSemverVersions } from "@t3tools/shared/semver";
-import * as KeyedLock from "@t3tools/shared/KeyedLock";
-import { modelSelectionsEqual, trimMessageText } from "@t3tools/shared/model";
-import { causeErrorTag } from "@t3tools/shared/observability";
+} from "@slashtools/shared/toolOutput";
+import { compareSemverVersions } from "@slashtools/shared/semver";
+import * as KeyedLock from "@slashtools/shared/KeyedLock";
+import { modelSelectionsEqual, trimMessageText } from "@slashtools/shared/model";
+import { causeErrorTag } from "@slashtools/shared/observability";
 
 import {
   isProviderNativeImageAttachment,
   providerMessageTextWithAttachmentPaths,
-} from "@t3tools/provider-core/server/attachmentPrompt";
-import * as IdAllocator from "@t3tools/provider-core/server/IdAllocator";
+} from "@slashtools/provider-core/server/attachmentPrompt";
+import * as IdAllocator from "@slashtools/provider-core/server/IdAllocator";
 import {
   backgroundWorkNotification,
   type BackgroundWorkReport,
-} from "@t3tools/provider-core/server/notification";
-import * as ProviderContinuationRequests from "@t3tools/provider-core/server/ProviderContinuationRequests";
+} from "@slashtools/provider-core/server/notification";
+import * as ProviderContinuationRequests from "@slashtools/provider-core/server/ProviderContinuationRequests";
 import {
   makeProviderFailure,
   makeProviderFailureTurnItem,
   makeProviderRetryTurnItem,
-} from "@t3tools/provider-core/server/failure";
+} from "@slashtools/provider-core/server/failure";
 import {
   makeSubagentChildThread,
   makeSubagentConversationArtifacts,
   subagentThreadTitle,
-} from "@t3tools/provider-core/server/subagentProjection";
-import * as ProviderAdapter from "@t3tools/provider-core/server/ProviderAdapter";
-import { turnScopedSelectionTransition } from "@t3tools/provider-core/server/selectionTransition";
+} from "@slashtools/provider-core/server/subagentProjection";
+import * as ProviderAdapter from "@slashtools/provider-core/server/ProviderAdapter";
+import { turnScopedSelectionTransition } from "@slashtools/provider-core/server/selectionTransition";
 import { OPENCODE_PROVIDER, openCodePermissionRequestKind } from "../adapter.ts";
 import {
   openCodeCodeModeHtmlRenders,
@@ -374,17 +374,17 @@ const rule = (action: string, effect: Rule["effect"]): Rule => ({ action, resour
 
 /** OpenCode names tools `<server>_<tool>` and models reject names over 64 chars; a short hashed
  * server name leaves room for the longest Slash tool name. */
-export const t3McpServerName = Effect.fn("t3McpServerName")(function* (threadId: string) {
+export const slashMcpServerName = Effect.fn("slashMcpServerName")(function* (threadId: string) {
   const crypto = yield* Digest.Digest;
   const digest = yield* crypto
     .digest(Digest.sha256, new TextEncoder().encode(threadId))
     .pipe(Effect.orDie);
-  return `t3-code-${Hex.encode(digest).slice(0, 16)}`;
+  return `slash-code-${Hex.encode(digest).slice(0, 16)}`;
 });
 
 /**
  * The user's servers are registered per directory like Slash's own, so each
- * thread registers its own copies under `t3u-<thread digest>-<name>` (at most
+ * thread registers its own copies under `slashu-<thread digest>-<name>` (at most
  * 61 characters, under OpenCode's 64) and its rules allow only those.
  */
 const userMcpServerPrefix = Effect.fn("userMcpServerPrefix")(function* (threadId: string) {
@@ -392,7 +392,7 @@ const userMcpServerPrefix = Effect.fn("userMcpServerPrefix")(function* (threadId
   const digest = yield* crypto
     .digest(Digest.sha256, new TextEncoder().encode(threadId))
     .pipe(Effect.orDie);
-  return `t3u-${Hex.encode(digest).slice(0, 8)}`;
+  return `slashu-${Hex.encode(digest).slice(0, 8)}`;
 });
 
 /**
@@ -409,14 +409,14 @@ const mcpRules = (
   ...(mcpServerName === null
     ? []
     : [
-        { action: "t3-code-*", resource: "*", effect: "deny" as const },
+        { action: "slash-code-*", resource: "*", effect: "deny" as const },
         { action: `${mcpServerName}_*`, resource: "*", effect: "allow" as const },
       ]),
   // Registrations are shared per directory, so another thread's user servers
   // are denied even when this thread has none of its own.
   ...(mcpServerName === null && userMcpServers.length === 0 && staleUserMcpServers.length === 0
     ? []
-    : [rule("t3u-*", "deny")]),
+    : [rule("slashu-*", "deny")]),
   // Only the servers settings give the thread, so one Slash failed to remove stays denied. Names may
   // hold "_", so `docs_*` also matches `docs_wiki`'s tools: the longer pattern goes last and wins.
   ...[
@@ -648,7 +648,7 @@ const usageLimitResetAt = (body: string | undefined) =>
   );
 
 const INTERRUPT_TIMEOUT = 10_000;
-const INSTRUCTIONS_KEY = "t3-code";
+const INSTRUCTIONS_KEY = "slash-code";
 const RECONNECT_ATTEMPTS = 5;
 const RECONNECT_DELAY = "2 seconds";
 const RECONCILE_TIMEOUT = "15 seconds";
@@ -695,7 +695,7 @@ const whileAlive = <A, E, R>(
   processExit === undefined
     ? effect
     : effect.pipe(
-        // oxlint-disable-next-line t3code/no-unbounded-retry -- the race with processExit below ends it
+        // oxlint-disable-next-line slashcode/no-unbounded-retry -- the race with processExit below ends it
         Effect.retry(OWNED_RECOVERY_RETRY),
         Effect.raceFirst(
           processExit.pipe(Effect.andThen(Effect.fail(new OpenCode2ServerExitedError()))),
@@ -736,10 +736,10 @@ type ModelRef = ReturnType<typeof Model.Ref.make>;
 // msg_ IDs cannot cross sessions; include session identity because Slash IDs repeat across environments.
 // Pre-acknowledgement IDs also establish fork/rollback boundaries.
 const turnPromptId = (sessionId: string, attemptId: string) =>
-  SessionMessage.ID.make(`msg_t3_turn_${sessionId}:${attemptId}`);
+  SessionMessage.ID.make(`msg_slash_turn_${sessionId}:${attemptId}`);
 const steerPromptId = (sessionId: string, messageId: string) =>
-  SessionMessage.ID.make(`msg_t3_steer_${sessionId}:${messageId}`);
-const isOwnPrompt = (inboxId: string) => inboxId.startsWith("msg_t3_");
+  SessionMessage.ID.make(`msg_slash_steer_${sessionId}:${messageId}`);
+const isOwnPrompt = (inboxId: string) => inboxId.startsWith("msg_slash_");
 
 const promptOf = (turn: OrchestrationV2ProviderTurn) => {
   const nativeId = turn.nativeTurnRef?.nativeId;
@@ -839,7 +839,7 @@ export const make = Effect.fn("OpenCode2Adapter.make")(function* (instanceId: Pr
   const driver = OPENCODE_PROVIDER;
   let nativeGoalSupport: boolean | undefined;
   const mcpServerNameFor = (threadId: string) =>
-    t3McpServerName(threadId).pipe(Effect.provideService(Digest.Digest, crypto));
+    slashMcpServerName(threadId).pipe(Effect.provideService(Digest.Digest, crypto));
   const userMcpPrefixFor = (threadId: string) =>
     userMcpServerPrefix(threadId).pipe(Effect.provideService(Digest.Digest, crypto));
 
@@ -1697,7 +1697,7 @@ export const make = Effect.fn("OpenCode2Adapter.make")(function* (instanceId: Pr
       }> = nestedSentMessages.map(({ index, messageId, sentMessage }) => ({
         index,
         id: messageId,
-        toolName: `t3-code.${SEND_TO_USER_TOOL_NAME}`,
+        toolName: `slash-code.${SEND_TO_USER_TOOL_NAME}`,
         input: { message: sentMessage },
         output: { sentMessage },
       }));
@@ -1710,7 +1710,7 @@ export const make = Effect.fn("OpenCode2Adapter.make")(function* (instanceId: Pr
         recoveredItems.push({
           index,
           id: pageId,
-          toolName: `t3-code.${HTML_RENDER_TOOL_NAME}`,
+          toolName: `slash-code.${HTML_RENDER_TOOL_NAME}`,
           input: { title: page.title, height: page.height },
           output: { htmlRender: page },
         });
@@ -1995,7 +1995,7 @@ export const make = Effect.fn("OpenCode2Adapter.make")(function* (instanceId: Pr
 
     const syncRoster = Effect.fnUntraced(function* (state: ThreadState) {
       const sessions = sessionsOf(state);
-      const roster: Array<import("@t3tools/contracts").OrchestrationV2PendingBackgroundTask> =
+      const roster: Array<import("@slashtools/contracts").OrchestrationV2PendingBackgroundTask> =
         runningCalls(state)
           .filter((call) => call.background)
           .map((call) => ({
@@ -2816,7 +2816,7 @@ export const make = Effect.fn("OpenCode2Adapter.make")(function* (instanceId: Pr
       return true;
     });
 
-    // The orchestrator already recorded T3-owned answers; only forget them here.
+    // The orchestrator already recorded Slash-owned answers; only forget them here.
     const settleRequest = Effect.fnUntraced(function* (
       entry: PendingRequest,
       status: "resolved" | "cancelled",
@@ -4458,7 +4458,7 @@ export const make = Effect.fn("OpenCode2Adapter.make")(function* (instanceId: Pr
       );
     }).pipe(Effect.repeat(Schedule.spaced("2 seconds")), Effect.forkScoped);
 
-    // External servers outlive T3; stop their turns before losing observation.
+    // External servers outlive Slash; stop their turns before losing observation.
     if (connection.external) {
       yield* Effect.addFinalizer(() =>
         Effect.forEach(
@@ -4914,7 +4914,7 @@ export const make = Effect.fn("OpenCode2Adapter.make")(function* (instanceId: Pr
       mcpSession: McpProviderSession.McpProviderSessionConfig | undefined,
     ) {
       // Unlike Slash's own endpoint, the user's servers do not depend on reaching
-      // T3, so an external OpenCode server gets them too.
+      // Slash, so an external OpenCode server gets them too.
       const servers = mcpSession?.tools?.servers ?? [];
       if (servers.length === 0 && state.userMcp.length === 0) return;
       const prefix = yield* userMcpPrefixFor(threadId);
@@ -5071,13 +5071,13 @@ export const make = Effect.fn("OpenCode2Adapter.make")(function* (instanceId: Pr
           reasoningEffort: variant,
           runtimePolicy: turnInput.runtimePolicy,
         }),
-        t3OrchestrationSystemPrompt(
+        slashOrchestrationSystemPrompt(
           mcpAvailable,
           mcpSession?.capabilities?.has("device") === true,
           mcpSession?.capabilities?.has("preview") === true,
         ),
         mcpAvailable
-          ? 'To wait for a background shell you started (tests, a build), call `t3_background_wait` with `taskIds: ["<shellId>"]` before you end your turn. If it ends only after the user acts, such as approving a sign-in link you sent, also pass `needsUserAction: true`. Do not mark work you leave running, or PRs.'
+          ? 'To wait for a background shell you started (tests, a build), call `slash_background_wait` with `taskIds: ["<shellId>"]` before you end your turn. If it ends only after the user acts, such as approving a sign-in link you sent, also pass `needsUserAction: true`. Do not mark work you leave running, or PRs.'
           : undefined,
       ]
         .filter((part) => part !== undefined && part.length > 0)

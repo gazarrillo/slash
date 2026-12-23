@@ -11,9 +11,9 @@ describe("scrubFeedback", () => {
     ],
     [
       "known values only as whole words",
-      "t3_feedback failed for t3 and Bob, not bobcat",
-      ["t3", "Bob", "x"],
-      "t3_feedback failed for t3 and [redacted], not bobcat",
+      "slash_feedback failed for slash and Bob, not bobcat",
+      ["slash", "Bob", "x"],
+      "slash_feedback failed for slash and [redacted], not bobcat",
     ],
     [
       "URLs with credentials before emails inside them",
@@ -29,9 +29,9 @@ describe("scrubFeedback", () => {
     ],
     [
       "long random runs, not long identifiers or paths",
-      "aB3dE5fG7hI9jK1lM3nO5pQ7rS9tU1vW t3_environment_preferences_update apps/server/src/persistence/Migrations/088",
+      "aB3dE5fG7hI9jK1lM3nO5pQ7rS9tU1vW slash_environment_preferences_update apps/server/src/persistence/Migrations/088",
       [],
-      "[redacted] t3_environment_preferences_update apps/server/src/persistence/Migrations/088",
+      "[redacted] slash_environment_preferences_update apps/server/src/persistence/Migrations/088",
     ],
     [
       "whole absolute paths",
@@ -47,9 +47,9 @@ describe("scrubFeedback", () => {
     ],
     [
       "nothing that only looks like a path",
-      "See https://github.com/org/repo for slash thread send and t3_thread_read: 3/10 and/or a / b /mcp /compact /secret.env",
+      "See https://github.com/org/repo for slash thread send and slash_thread_read: 3/10 and/or a / b /mcp /compact /secret.env",
       [],
-      "See https://github.com/org/repo for slash thread send and t3_thread_read: 3/10 and/or a / b /mcp /compact /secret.env",
+      "See https://github.com/org/repo for slash thread send and slash_thread_read: 3/10 and/or a / b /mcp /compact /secret.env",
     ],
     [
       "quoted paths with spaces",
@@ -137,9 +137,9 @@ describe("extractAppStackFrames", () => {
     ].join("\n");
     const stack = [
       `TypeError: ${message}`,
-      "    at handler (/Users/sam/Code/t3code/apps/server/src/ws.ts:120:14)",
-      "    at C:\\Users\\sam\\t3code\\packages\\shared\\src\\model.ts:8:2",
-      "    at run (/Users/sam/Code/t3code/node_modules/effect/dist/Effect.js:10:1)",
+      "    at handler (/Users/sam/Code/slashcode/apps/server/src/ws.ts:120:14)",
+      "    at C:\\Users\\sam\\slashcode\\packages\\shared\\src\\model.ts:8:2",
+      "    at run (/Users/sam/Code/slashcode/node_modules/effect/dist/Effect.js:10:1)",
       "    at main (/usr/lib/node_modules/slash-code/dist/bin.mjs:4411:9)",
       "    at render (https://app.slash-code.invalid/assets/index-Ab12.js:1:9920)",
       "    at /Users/sam/notes/apps/../../etc/passwd:1:1",

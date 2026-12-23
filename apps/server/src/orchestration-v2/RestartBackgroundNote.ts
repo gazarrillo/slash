@@ -1,4 +1,4 @@
-import { graphemePrefix } from "@t3tools/shared/graphemes";
+import { graphemePrefix } from "@slashtools/shared/graphemes";
 import {
   isDeliveredProviderTurn,
   latestProviderTurnForAttempt,
@@ -17,11 +17,11 @@ import {
   type OrchestrationV2TurnItem,
   type RunId,
   type ThreadPullRequestLink,
-} from "@t3tools/contracts";
-import { subagentHoldsCompletion } from "@t3tools/provider-core/server/subagentProjection";
-import { backgroundWorkHoldsCompletion } from "@t3tools/shared/orchestrationV2PendingBackgroundWork";
+} from "@slashtools/contracts";
+import { subagentHoldsCompletion } from "@slashtools/provider-core/server/subagentProjection";
+import { backgroundWorkHoldsCompletion } from "@slashtools/shared/orchestrationV2PendingBackgroundWork";
 import * as DateTime from "effect/DateTime";
-import { latestRootProviderFailure, runRanAfter } from "@t3tools/shared/orchestrationV2ThreadError";
+import { latestRootProviderFailure, runRanAfter } from "@slashtools/shared/orchestrationV2ThreadError";
 
 type Work = OrchestrationV2RestartCancelledBackgroundWork;
 type Attempt = Pick<OrchestrationV2RunAttempt, "id" | "runId">;

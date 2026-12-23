@@ -122,13 +122,13 @@ export const layer = Api.make(
         (value) => Redacted.value(value).trim().length > 0,
       ),
     );
-    const t3ChatLinkSecret = Option.getOrUndefined(
+    const slashChatLinkSecret = Option.getOrUndefined(
       Option.filter(
-        yield* Config.option(Config.Redacted("T3CHAT_LINK_SECRET")),
+        yield* Config.option(Config.Redacted("SlashCHAT_LINK_SECRET")),
         (value) => Redacted.value(value).trim().length > 0,
       ),
     );
-    const t3ChatBaseUrl = yield* Config.String("T3CHAT_URL").pipe(
+    const slashChatBaseUrl = yield* Config.String("SlashCHAT_URL").pipe(
       Config.withDefault("https://t3.chat"),
     );
 
@@ -256,8 +256,8 @@ export const layer = Api.make(
         legacyManagedEndpointCleanupMode,
         ...(legacyTunnelGraceMinutes === undefined ? {} : { legacyTunnelGraceMinutes }),
         managedEndpointConnectorTokenKey: yield* connectorTokenKey,
-        ...(t3ChatLinkSecret
-          ? { t3Chat: { baseUrl: t3ChatBaseUrl, linkSecret: t3ChatLinkSecret } }
+        ...(slashChatLinkSecret
+          ? { slashChat: { baseUrl: slashChatBaseUrl, linkSecret: slashChatLinkSecret } }
           : {}),
       });
     });
@@ -595,7 +595,7 @@ export const layer = Api.make(
           Layer.unwrap(
             Effect.map(RelayObservability, (observability) =>
               Axiom.Telemetry({
-                serviceName: "t3code-relay",
+                serviceName: "slashcode-relay",
                 token: observability.workerIngestToken,
                 traces: observability.traces,
               }),

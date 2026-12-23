@@ -1,5 +1,5 @@
 import { useAtomValue } from "@effect/atom-react";
-import { errorDisplayMessage } from "@t3tools/client-runtime/errors";
+import { errorDisplayMessage } from "@slashtools/client-runtime/errors";
 import {
   draftProblem,
   draftProblemCopy,
@@ -14,12 +14,12 @@ import {
   type McpServerDraft,
   type McpServerFormMode,
   type McpVariableDraft,
-} from "@t3tools/client-runtime/mcp-server-form";
+} from "@slashtools/client-runtime/mcp-server-form";
 import {
   isAtomCommandInterrupted,
   squashAtomCommandFailure,
-} from "@t3tools/client-runtime/state/runtime";
-import type { EnvironmentId, McpServerConfig } from "@t3tools/contracts";
+} from "@slashtools/client-runtime/state/runtime";
+import type { EnvironmentId, McpServerConfig } from "@slashtools/contracts";
 import { useGT, useMessages } from "gt-react-native";
 import { useRef, useState, type ReactNode, type Ref } from "react";
 import { Keyboard, Platform, ScrollView, View, type ScrollViewInstance } from "react-native";
@@ -421,7 +421,7 @@ function VariablePage(props: {
           accessibilityLabel={http ? gt`Header name` : gt`Variable name`}
           value={variable.name}
           keyboard="verbatim"
-          // oxlint-disable-next-line t3code/no-untranslated-copy -- example names, which stay English
+          // oxlint-disable-next-line slashcode/no-untranslated-copy -- example names, which stay English
           placeholder={http ? "Authorization" : "API_KEY"}
           onChangeText={(name) => props.onChange({ name })}
         />

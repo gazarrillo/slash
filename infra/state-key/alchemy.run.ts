@@ -6,9 +6,9 @@ import * as RemovalPolicy from "alchemy/RemovalPolicy";
 import * as Effect from "effect/Effect";
 
 /** The KMS alias the relay and task-cache stacks pass to `AWS.stateEncryption`. */
-export const STATE_KEY_ALIAS = "alias/t3code-alchemy-state";
+export const STATE_KEY_ALIAS = "alias/slashcode-alchemy-state";
 
-const REPOSITORY = "gazarrillo/slash-code";
+const REPOSITORY = "gazarrillo/slash";
 const GITHUB_OIDC_HOST = "token.actions.githubusercontent.com";
 
 /**
@@ -16,14 +16,14 @@ const GITHUB_OIDC_HOST = "token.actions.githubusercontent.com";
  * Each gets its own role so a preview job can never unwrap a production data key.
  */
 const DEPLOY_ENVIRONMENTS = {
-  production: { stack: "T3CodeRelay", stage: "prod" },
-  "relay-staging": { stack: "T3CodeRelay", stage: "staging" },
-  "relay-preview": { stack: "T3CodeRelay", stage: "pr-*" },
-  "relay-preview-cleanup": { stack: "T3CodeRelay", stage: "pr-*" },
+  production: { stack: "SlashCodeRelay", stage: "prod" },
+  "relay-staging": { stack: "SlashCodeRelay", stage: "staging" },
+  "relay-preview": { stack: "SlashCodeRelay", stage: "pr-*" },
+  "relay-preview-cleanup": { stack: "SlashCodeRelay", stage: "pr-*" },
 } as const;
 
 export default Alchemy.Stack(
-  "T3StateKey",
+  "SlashStateKey",
   {
     providers: AWS.providers(),
     // Holds only ARNs and role names, so it needs no encryption of its own.
@@ -51,7 +51,7 @@ export default Alchemy.Stack(
       Object.entries(DEPLOY_ENVIRONMENTS),
       ([environment, { stack, stage }]) =>
         AWS.IAM.Role(`StateRole-${environment}`, {
-          roleName: `t3code-alchemy-state-${environment}`,
+          roleName: `slashcode-alchemy-state-${environment}`,
           description: `Opens Alchemy state for ${stack}/${stage} from the ${environment} GitHub environment`,
           maxSessionDuration: "1 hour",
           assumeRolePolicyDocument: {

@@ -30,7 +30,7 @@ const CURRENT_HANDLER = DesktopLinuxUrlHandler.renderAppImageUrlHandler({
   appImagePath: "/home/alice/Applications/Slash.AppImage",
   executablePath: process.execPath,
   pid: process.pid,
-  t3Home: Option.none(),
+  slashHome: Option.none(),
 });
 
 const makeEnvironment = (path: Path.Path, overrides: Record<string, unknown> = {}) =>
@@ -43,7 +43,7 @@ const makeEnvironment = (path: Path.Path, overrides: Record<string, unknown> = {
     linuxApplicationsDir: "/home/alice/.local/share/applications",
     desktopLauncherPath: Option.none(),
     appImagePath: Option.some("/home/alice/Applications/Slash.AppImage"),
-    configuredT3Home: Option.none(),
+    configuredSlashHome: Option.none(),
     path,
     ...overrides,
   } as unknown as DesktopEnvironment.DesktopEnvironment["Service"]);
@@ -242,7 +242,7 @@ describe("DesktopLinuxUrlHandler", () => {
           "/home/alice/.local/share/applications/io.github.gazarrillo.slashcode.desktop",
         );
         assert.include(recorded.files[0]?.content, `Exec=${HANDLER_PATH} %U`);
-        assert.include(recorded.files[0]?.content, "MimeType=x-scheme-handler/t3code;");
+        assert.include(recorded.files[0]?.content, "MimeType=x-scheme-handler/slashcode;");
         assert.deepEqual(recorded.commands, [
           {
             command: "update-desktop-database",
@@ -250,7 +250,7 @@ describe("DesktopLinuxUrlHandler", () => {
           },
           {
             command: "xdg-mime",
-            args: ["default", "io.github.gazarrillo.slashcode.desktop", "x-scheme-handler/slash-code"],
+            args: ["default", "io.github.gazarrillo.slashcode.desktop", "x-scheme-handler/slashcode"],
           },
         ]);
       });
@@ -264,18 +264,18 @@ describe("DesktopLinuxUrlHandler", () => {
       yield* runRegister(recorded, { existingHandler: "" });
 
       assert.equal(recorded.files[0]?.content, CURRENT_HANDLER);
-      assert.notInclude(CURRENT_HANDLER, "T3CODE_HOME");
+      assert.notInclude(CURRENT_HANDLER, "SLASHCODE_HOME");
       assert.deepEqual(recorded.renames, [{ from: recorded.files[0]?.path, to: HANDLER_PATH }]);
       assert.include(recorded.files[1]?.content, `Exec=${HANDLER_PATH} %U`);
 
       const refreshed = emptyRecording();
       yield* runRegister(refreshed, {
         existingHandler: CURRENT_HANDLER,
-        environment: { configuredT3Home: Option.some("/home/alice/T3's $HOME") },
+        environment: { configuredSlashHome: Option.some("/home/alice/Slash's $HOME") },
       });
       assert.include(
         refreshed.files[0]?.content,
-        `[ -n "$T3CODE_HOME" ] || export T3CODE_HOME='/home/alice/T3'"'"'s $HOME'`,
+        `[ -n "$SLASHCODE_HOME" ] || export SLASHCODE_HOME='/home/alice/Slash'"'"'s $HOME'`,
       );
       assert.deepEqual(refreshed.renames, [{ from: refreshed.files[0]?.path, to: HANDLER_PATH }]);
     });
@@ -304,14 +304,14 @@ describe("DesktopLinuxUrlHandler", () => {
     const execPath = process.execPath;
 
     return Effect.gen(function* () {
-      process.execPath = "/opt/Slash (Beta)/slash-code";
+      process.execPath = "/opt/Slash (Beta)/slashcode";
       yield* runRegister(recorded, { environment: { appImagePath: Option.none() } });
 
       // xdg-open's generic path takes the first Exec word without unquoting it.
       const entry = recorded.files.find(({ path }) => path.endsWith(".desktop"))?.content ?? "";
       const command = /^Exec=(\S+)/mu.exec(entry)?.[1];
       assert.match(command ?? "", /^\/[^"]*\/[^/"]+$/u);
-      assert.notEqual(command, "/opt/T3");
+      assert.notEqual(command, "/opt/Slash");
       assert.equal(recorded.links[0]?.target, process.execPath);
       assert.deepEqual(recorded.renames, [{ from: recorded.links[0]?.path, to: command }]);
     }).pipe(

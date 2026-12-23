@@ -8,8 +8,8 @@ import pickerTemplate from "./frontendPicker.html?raw";
 import unavailableTemplate from "./frontendUnavailable.html?raw";
 
 export const PICKER_ORIGIN = "https://frontend-picker.invalid";
-export const GUIDE = "https://github.com/gazarrillo/slash-code/blob/main/docs/user/custom-frontends.md";
-export const TERMS = "https://github.com/gazarrillo/slash-code/blob/main/PRIVACY.md";
+export const GUIDE = "https://github.com/gazarrillo/slash/blob/main/docs/user/custom-frontends.md";
+export const TERMS = "https://github.com/gazarrillo/slash/blob/main/PRIVACY.md";
 
 export function pickerHtml(source: string, error?: string) {
   return renderHtml(pickerTemplate, {

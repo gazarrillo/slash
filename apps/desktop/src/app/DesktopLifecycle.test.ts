@@ -6,7 +6,7 @@ import * as Option from "effect/Option";
 import * as Ref from "effect/Ref";
 import * as TestClock from "effect/testing/TestClock";
 
-import * as HostProcess from "@t3tools/shared/HostProcess";
+import * as HostProcess from "@slashtools/shared/HostProcess";
 
 import type * as Electron from "electron";
 
@@ -268,16 +268,16 @@ describe("DesktopLifecycle", () => {
         return yield* Deferred.await(relaunched);
       }).pipe(
         Effect.provide(layer),
-        Effect.provideService(HostProcess.ExecutablePath, "/opt/Slash/slash-code"),
+        Effect.provideService(HostProcess.ExecutablePath, "/opt/Slash/slashcode"),
         Effect.provideService(HostProcess.Arguments, [
-          "/opt/Slash/slash-code",
+          "/opt/Slash/slashcode",
           "--no-sandbox",
-          "T3CODE://pair?token=spent",
+          "SLASHCODE://pair?token=spent",
           "slash-code://new?prompt=hello",
         ]),
       );
 
-      assert.deepEqual(options, { execPath: "/opt/Slash/slash-code", args: ["--no-sandbox"] });
+      assert.deepEqual(options, { execPath: "/opt/Slash/slashcode", args: ["--no-sandbox"] });
     }),
   );
 

@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vite-plus/test";
-import type { EnvironmentProject } from "@t3tools/client-runtime/state/models";
-import type { EnvironmentConnectionPhase } from "@t3tools/client-runtime/connection";
-import { EnvironmentId } from "@t3tools/contracts";
+import type { EnvironmentProject } from "@slashtools/client-runtime/state/models";
+import type { EnvironmentConnectionPhase } from "@slashtools/client-runtime/connection";
+import { EnvironmentId } from "@slashtools/contracts";
 import { pullRequestFallbackEnvironment } from "./pullRequestEnvironmentFallback";
 
 const project = (environmentId: string, id: string, canonicalKey: string) =>
@@ -12,14 +12,14 @@ const project = (environmentId: string, id: string, canonicalKey: string) =>
   }) as unknown as EnvironmentProject;
 
 const projects = [
-  project("laptop", "t3", "github.com/gazarrillo/slash-code"),
+  project("laptop", "slash", "github.com/gazarrillo/slash"),
   project("desktop", "other", "github.com/pingdotgg/other"),
-  project("server", "t3-copy", "github.com/gazarrillo/slash-code"),
+  project("server", "slash-copy", "github.com/gazarrillo/slash"),
 ];
 const target = {
   environmentId: "laptop",
-  projectId: "t3",
-  repository: "gazarrillo/slash-code",
+  projectId: "slash",
+  repository: "gazarrillo/slash",
   host: "github.com",
 };
 const environment = (
@@ -35,7 +35,7 @@ describe("pullRequestFallbackEnvironment", () => {
         environment("desktop"),
         environment("server"),
       ]),
-    ).toEqual({ environmentId: "server", projectId: "t3-copy" });
+    ).toEqual({ environmentId: "server", projectId: "slash-copy" });
   });
 
   it("stays put while the original is connected or nothing else holds the repository", () => {

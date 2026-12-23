@@ -3,25 +3,25 @@ import type {
   OrchestrationV2FileSearchResult,
   OrchestrationV2ThreadReference,
   OrchestrationV2TurnItem,
-} from "@t3tools/contracts";
-import { EnvironmentId, ThreadId } from "@t3tools/contracts";
-import { commandItemOutput } from "@t3tools/shared/commandOutput";
-import { MCP_APP_OUTPUT_KEY } from "@t3tools/shared/mcpApp";
-import { viewedImagePreviewPath } from "@t3tools/shared/mediaPreview";
+} from "@slashtools/contracts";
+import { EnvironmentId, ThreadId } from "@slashtools/contracts";
+import { commandItemOutput } from "@slashtools/shared/commandOutput";
+import { MCP_APP_OUTPUT_KEY } from "@slashtools/shared/mcpApp";
+import { viewedImagePreviewPath } from "@slashtools/shared/mediaPreview";
 import {
   collectToolFilePaths,
   isJavaScriptReplTool,
   truncatedCommandNotificationPrefix,
-} from "@t3tools/shared/toolActivity";
+} from "@slashtools/shared/toolActivity";
 import {
   compactDynamicToolOutput,
   mcpToolResultOutput,
   THREAD_ACTION_TOOLS,
   toolOutputImageBlocks,
   toolOutputImages,
-} from "@t3tools/shared/toolOutput";
-import { resolveT3McpToolId } from "@t3tools/shared/t3McpToolPresentation";
-import { replaceThreadLinks, threadLinkCandidates } from "@t3tools/shared/threadLinks";
+} from "@slashtools/shared/toolOutput";
+import { resolveSlashMcpToolId } from "@slashtools/shared/slashMcpToolPresentation";
+import { replaceThreadLinks, threadLinkCandidates } from "@slashtools/shared/threadLinks";
 import * as DateTime from "effect/DateTime";
 
 const MAX_TEXT_BLOCK_DEPTH = 4;
@@ -30,7 +30,7 @@ export function threadReadTarget(
   item: OrchestrationV2TurnItem | undefined,
   sourceEnvironmentId: EnvironmentId,
 ) {
-  if (item?.type !== "dynamic_tool" || resolveT3McpToolId(item.toolName) !== "t3_thread_read") {
+  if (item?.type !== "dynamic_tool" || resolveSlashMcpToolId(item.toolName) !== "slash_thread_read") {
     return null;
   }
   const input = isRecord(item.input) ? item.input : undefined;
@@ -80,7 +80,7 @@ export function threadActionReference(
   sourceEnvironmentId: EnvironmentId,
 ): OrchestrationV2ThreadReference | null {
   if (item?.type !== "dynamic_tool" || item.status !== "completed") return null;
-  const tool = resolveT3McpToolId(item.toolName) ?? "";
+  const tool = resolveSlashMcpToolId(item.toolName) ?? "";
   if (!THREAD_ACTION_TOOLS.has(tool)) return null;
   const output = compactDynamicToolOutput(item.output, item.toolName);
   if (output?.isError || output?.threadId === undefined) return null;
@@ -94,7 +94,7 @@ export function threadActionReference(
     !named &&
     output.link === undefined &&
     input?.truncated === true &&
-    tool !== "t3_thread_send_attachments"
+    tool !== "slash_thread_send_attachments"
   ) {
     return null;
   }

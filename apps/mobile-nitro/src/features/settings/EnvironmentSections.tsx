@@ -11,23 +11,23 @@ import {
   isPairedOverConnect,
   isRelayLearnedRoute,
   signsInThroughConnect,
-} from "@t3tools/client-runtime/connection";
-import { errorDisplayMessage } from "@t3tools/client-runtime/errors";
-import { isProviderCheckPending } from "@t3tools/client-runtime/state/provider-instance-display";
+} from "@slashtools/client-runtime/connection";
+import { errorDisplayMessage } from "@slashtools/client-runtime/errors";
+import { isProviderCheckPending } from "@slashtools/client-runtime/state/provider-instance-display";
 import {
   runAtomCommand,
   squashAtomCommandFailure,
   type AtomCommandResult,
-} from "@t3tools/client-runtime/state/runtime";
-import { managedUpdatesDenial } from "@t3tools/client-runtime/contract-labels";
-import { serverUpdateFailureText } from "@t3tools/client-runtime/state/server";
+} from "@slashtools/client-runtime/state/runtime";
+import { managedUpdatesDenial } from "@slashtools/client-runtime/contract-labels";
+import { serverUpdateFailureText } from "@slashtools/client-runtime/state/server";
 import {
   AuthEnvironmentMaintainScope,
   AuthOrchestrationReadScope,
   AuthProvidersManageScope,
   type EnvironmentId,
   type ServerProvider,
-} from "@t3tools/contracts";
+} from "@slashtools/contracts";
 import * as Option from "effect/Option";
 import { msg } from "gt-i18n";
 import { useRef, useState } from "react";

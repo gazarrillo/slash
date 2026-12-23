@@ -17,8 +17,8 @@ import {
   type ResolvedMcpServer,
   RunId,
   ThreadId,
-} from "@t3tools/contracts";
-import * as IdAllocator from "@t3tools/provider-core/server/IdAllocator";
+} from "@slashtools/contracts";
+import * as IdAllocator from "@slashtools/provider-core/server/IdAllocator";
 import * as Context from "effect/Context";
 import * as DateTime from "effect/DateTime";
 import * as Effect from "effect/Effect";
@@ -257,7 +257,7 @@ const makeShared = () => {
     McpGateway.layer.pipe(
       Layer.provideMerge(McpClientOAuth.layer),
       Layer.provide(ServerSecretStore.layer),
-      Layer.provide(ServerConfig.layerTest(process.cwd(), { prefix: "t3-mcp-gateway-test-" })),
+      Layer.provide(ServerConfig.layerTest(process.cwd(), { prefix: "slash-mcp-gateway-test-" })),
       Layer.provide(Layer.mergeAll(NodeServices.layer, NodeCrypto.layer, FetchHttpClient.layer)),
     ),
     layerEventSink,
@@ -432,7 +432,7 @@ const call = (
 ) =>
   Effect.promise(() =>
     handler(
-      new Request(`http://t3.local${path}`, {
+      new Request(`http://slash.local${path}`, {
         method: "POST",
         body: init.body ?? rpc("initialize"),
         // A streamed body has no Content-Length, which is what the size cap must not rely on.
@@ -549,7 +549,7 @@ it.live("relays a routed session to its upstream with Slash's token added only t
 
     const initialized = yield* call(handler, "/mcp/up/logs", {
       bearer: "session-a",
-      headers: { cookie: "t3=session", "mcp-protocol-version": "2025-06-18" },
+      headers: { cookie: "slash=session", "mcp-protocol-version": "2025-06-18" },
     });
     assert.strictEqual(initialized.status, 200);
     assert.strictEqual(initialized.headers.get("mcp-session-id"), "upstream-session");

@@ -10,7 +10,7 @@ it("accepts signed stacked PR telemetry without granting cache writes or trustin
     const { publicKey, privateKey } = await generateKeyPair("RS256");
     const scope = {
       scope_id: "slash-code",
-      endpoint: "https://cache.example/projects/slash-code",
+      endpoint: "https://cache.example/projects/slashcode",
       repository_id: "123",
       repository_owner_id: "456",
       branch: "refs/heads/main",
@@ -48,14 +48,14 @@ it("accepts signed stacked PR telemetry without granting cache writes or trustin
     };
     expect(
       await authorizeCacheWrite(
-        request(await token("123", "https://ci-reader:secret@cache.example/projects/slash-code")),
+        request(await token("123", "https://ci-reader:secret@cache.example/projects/slashcode")),
         allowed,
         keys,
       ),
     ).toMatchObject({ repository_id: "123" });
     await expect(
       authorizeCacheWrite(
-        request(await token("123", "https://ci-reader:secret@other.example/projects/slash-code")),
+        request(await token("123", "https://ci-reader:secret@other.example/projects/slashcode")),
         allowed,
         keys,
       ),

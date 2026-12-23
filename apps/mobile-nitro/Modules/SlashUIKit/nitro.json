@@ -1,0 +1,12 @@
+{
+  "environment": "bare",
+  "cxxNamespace": ["app", "slashuikit"],
+  "apple": {
+    "moduleName": "SlashUIKit"
+  },
+  "android": {
+    "namespace": ["app", "slashuikit"],
+    "cxxLibName": "SlashUIKit"
+  },
+  "ignorePaths": ["**/node_modules", "**/.build", "**/.swiftpm"]
+}

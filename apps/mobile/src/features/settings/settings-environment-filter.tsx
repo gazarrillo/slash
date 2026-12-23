@@ -1,6 +1,6 @@
-import type { EnvironmentId } from "@t3tools/contracts";
-import { buildProjectGroups } from "@t3tools/client-runtime/state/project-grouping";
-import { isSettingsScopeConfigPending } from "@t3tools/client-runtime/state/shared-settings";
+import type { EnvironmentId } from "@slashtools/contracts";
+import { buildProjectGroups } from "@slashtools/client-runtime/state/project-grouping";
+import { isSettingsScopeConfigPending } from "@slashtools/client-runtime/state/shared-settings";
 import { useLocale, useMessages } from "gt-react-native";
 import {
   createContext,

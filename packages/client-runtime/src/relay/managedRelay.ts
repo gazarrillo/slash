@@ -22,8 +22,8 @@ import {
   RelayMobileRegistrationScope,
   type RelayOkResponse,
   type RelayPublicClientId,
-  type RelayT3ChatLinkRequestResponse,
-  type RelayT3ChatLinkResponse,
+  type RelaySlashChatLinkRequestResponse,
+  type RelaySlashChatLinkResponse,
   RelayRegisterDeviceEndpoint,
   RelayAgentActivitySnapshotEndpoint,
   RelayRegisterLiveActivityEndpoint,
@@ -33,11 +33,11 @@ import {
   RelayUnregisterDeviceEndpoint,
   type RelayHostRequest,
   type RelayHostRequestId,
-} from "@t3tools/contracts/relay";
-import { encodeOAuthScope, oauthScopeSetEquals } from "@t3tools/shared/oauthScope";
-import { decodeRelayJwt } from "@t3tools/shared/relayJwt";
-import { withRelayClientTracing } from "@t3tools/shared/relayTracing";
-import { normalizeSecureRelayUrl } from "@t3tools/shared/relayUrl";
+} from "@slashtools/contracts/relay";
+import { encodeOAuthScope, oauthScopeSetEquals } from "@slashtools/shared/oauthScope";
+import { decodeRelayJwt } from "@slashtools/shared/relayJwt";
+import { withRelayClientTracing } from "@slashtools/shared/relayTracing";
+import { normalizeSecureRelayUrl } from "@slashtools/shared/relayUrl";
 import * as Clock from "effect/Clock";
 import * as Context from "effect/Context";
 import * as Duration from "effect/Duration";
@@ -368,7 +368,7 @@ export class ManagedRelayDpopSigner extends Context.Service<
       input: ManagedRelayDpopProofInput,
     ) => Effect.Effect<string, ManagedRelayDpopProofCreationError>;
   }
->()("@t3tools/client-runtime/relay/managedRelay/ManagedRelayDpopSigner") {}
+>()("@slashtools/client-runtime/relay/managedRelay/ManagedRelayDpopSigner") {}
 
 const MANAGED_RELAY_REQUEST_TIMEOUT_MS = 10_000;
 
@@ -422,9 +422,9 @@ export class ManagedRelayClient extends Context.Service<
       readonly clerkToken: string;
       readonly environmentId: RelayClientEnvironmentRecord["environmentId"];
     }) => Effect.Effect<RelayOkResponse, ManagedRelayClientError>;
-    readonly getT3ChatLink: (input: {
+    readonly getSlashChatLink: (input: {
       readonly clerkToken: string;
-    }) => Effect.Effect<RelayT3ChatLinkResponse, ManagedRelayClientError>;
+    }) => Effect.Effect<RelaySlashChatLinkResponse, ManagedRelayClientError>;
     /** Pending and approved requests addressed to the signed-in account. */
     readonly listHostRequests: (input: {
       readonly clerkToken: string;
@@ -439,10 +439,10 @@ export class ManagedRelayClient extends Context.Service<
       readonly clerkToken: string;
       readonly requestId: RelayHostRequestId;
     }) => Effect.Effect<RelayHostRequest, ManagedRelayClientError>;
-    readonly createT3ChatLinkRequest: (input: {
+    readonly createSlashChatLinkRequest: (input: {
       readonly clerkToken: string;
-    }) => Effect.Effect<RelayT3ChatLinkRequestResponse, ManagedRelayClientError>;
-    readonly unlinkT3Chat: (input: {
+    }) => Effect.Effect<RelaySlashChatLinkRequestResponse, ManagedRelayClientError>;
+    readonly unlinkSlashChat: (input: {
       readonly clerkToken: string;
     }) => Effect.Effect<RelayOkResponse, ManagedRelayClientError>;
     readonly getEnvironmentStatus: (input: {
@@ -473,7 +473,7 @@ export class ManagedRelayClient extends Context.Service<
     }) => Effect.Effect<RelayAgentActivitySnapshotResponse, ManagedRelayClientError>;
     readonly resetTokenCache: Effect.Effect<void>;
   }
->()("@t3tools/client-runtime/relay/managedRelay/ManagedRelayClient") {}
+>()("@slashtools/client-runtime/relay/managedRelay/ManagedRelayClient") {}
 
 const isRelayProtectedError = Schema.is(RelayProtectedError);
 const isRequestFailure = Schema.is(ManagedRelayRequestFailedError);
@@ -603,12 +603,12 @@ function disabledManagedRelayClient(relayUrl: string): ManagedRelayClient["Servi
     ),
     linkEnvironment: unavailable("clientRuntime.managedRelay.linkEnvironment"),
     unlinkEnvironment: unavailable("clientRuntime.managedRelay.unlinkEnvironment"),
-    getT3ChatLink: unavailable("clientRuntime.managedRelay.getT3ChatLink"),
+    getSlashChatLink: unavailable("clientRuntime.managedRelay.getSlashChatLink"),
     listHostRequests: unavailable("clientRuntime.managedRelay.listHostRequests"),
     approveHostRequest: unavailable("clientRuntime.managedRelay.approveHostRequest"),
     rejectHostRequest: unavailable("clientRuntime.managedRelay.rejectHostRequest"),
-    createT3ChatLinkRequest: unavailable("clientRuntime.managedRelay.createT3ChatLinkRequest"),
-    unlinkT3Chat: unavailable("clientRuntime.managedRelay.unlinkT3Chat"),
+    createSlashChatLinkRequest: unavailable("clientRuntime.managedRelay.createSlashChatLinkRequest"),
+    unlinkSlashChat: unavailable("clientRuntime.managedRelay.unlinkSlashChat"),
     getEnvironmentStatus: unavailable("clientRuntime.managedRelay.getEnvironmentStatus"),
     connectEnvironment: unavailable("clientRuntime.managedRelay.connectEnvironment"),
     registerDevice: unavailable("clientRuntime.managedRelay.registerDevice"),
@@ -1057,40 +1057,40 @@ export const make = Effect.fn("ManagedRelayClient.make")(function* (
       Effect.withSpan("clientRuntime.managedRelay.rejectHostRequest"),
       withRelayClientTracing,
     ),
-    getT3ChatLink: Effect.fnUntraced(
+    getSlashChatLink: Effect.fnUntraced(
       function* (input) {
         return yield* client.client
-          .getT3ChatLink({ headers: bearerHeaders(input.clerkToken) })
+          .getSlashChatLink({ headers: bearerHeaders(input.clerkToken) })
           .pipe(
             Effect.mapError(relayRequestError("read linked T3 Chat account")),
             timeoutRelayRequest("Relay T3 Chat link lookup"),
           );
       },
-      Effect.withSpan("clientRuntime.managedRelay.getT3ChatLink"),
+      Effect.withSpan("clientRuntime.managedRelay.getSlashChatLink"),
       withRelayClientTracing,
     ),
-    createT3ChatLinkRequest: Effect.fnUntraced(
+    createSlashChatLinkRequest: Effect.fnUntraced(
       function* (input) {
         return yield* client.client
-          .createT3ChatLinkRequest({ headers: bearerHeaders(input.clerkToken) })
+          .createSlashChatLinkRequest({ headers: bearerHeaders(input.clerkToken) })
           .pipe(
             Effect.mapError(relayRequestError("start T3 Chat linking")),
             timeoutRelayRequest("Relay T3 Chat link request"),
           );
       },
-      Effect.withSpan("clientRuntime.managedRelay.createT3ChatLinkRequest"),
+      Effect.withSpan("clientRuntime.managedRelay.createSlashChatLinkRequest"),
       withRelayClientTracing,
     ),
-    unlinkT3Chat: Effect.fnUntraced(
+    unlinkSlashChat: Effect.fnUntraced(
       function* (input) {
         return yield* client.client
-          .unlinkT3Chat({ headers: bearerHeaders(input.clerkToken) })
+          .unlinkSlashChat({ headers: bearerHeaders(input.clerkToken) })
           .pipe(
             Effect.mapError(relayRequestError("unlink T3 Chat account")),
             timeoutRelayRequest("Relay T3 Chat unlinking"),
           );
       },
-      Effect.withSpan("clientRuntime.managedRelay.unlinkT3Chat"),
+      Effect.withSpan("clientRuntime.managedRelay.unlinkSlashChat"),
       withRelayClientTracing,
     ),
     getEnvironmentStatus: Effect.fnUntraced(

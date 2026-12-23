@@ -37,12 +37,12 @@ Use **one** source per machine (having both a native policy and a policy file pr
 
 | OS          | Native policy                                                                     | Policy file (admin-writable only)                 |
 | ----------- | --------------------------------------------------------------------------------- | ------------------------------------------------- |
-| **macOS**   | Device configuration profile for `io.github.gazarrillo.slashcode`                             | `/Library/Application Support/T3Code/policy.json` |
-| **Windows** | GPO template or `Policy` (`REG_SZ`) under `HKLM\SOFTWARE\Policies\T3Tools\T3Code` | `C:\Program Files\T3Code\policy.json`             |
-| **Linux**   | —                                                                                 | `/etc/t3code/policy.json`                         |
+| **macOS**   | Device configuration profile for `io.github.gazarrillo.slashcode`                             | `/Library/Application Support/SlashCode/policy.json` |
+| **Windows** | GPO template or `Policy` (`REG_SZ`) under `HKLM\SOFTWARE\Policies\SlashTools\SlashCode` | `C:\Program Files\SlashCode\policy.json`             |
+| **Linux**   | —                                                                                 | `/etc/slashcode/policy.json`                         |
 
-- **macOS profile**: Generate `macos/t3code.mobileconfig` with `slash policy templates <dir> --policy policy.json` (or `plutil -convert xml1 -o io.github.gazarrillo.slashcode.plist policy.json`). Deploy as a single device profile (profiles cannot represent `null`; use a policy file if needed).
-- **Windows GPO**: Generate `windows/t3code.admx` and `windows/en-US/t3code.adml` with `slash policy templates <dir>`, import into `PolicyDefinitions`/Intune under **Computer Configuration → Administrative Templates → Slash**, set **Organization**, run `gpupdate /target:computer /force`, and restart Slash.
+- **macOS profile**: Generate `macos/slashcode.mobileconfig` with `slash policy templates <dir> --policy policy.json` (or `plutil -convert xml1 -o io.github.gazarrillo.slashcode.plist policy.json`). Deploy as a single device profile (profiles cannot represent `null`; use a policy file if needed).
+- **Windows GPO**: Generate `windows/slashcode.admx` and `windows/en-US/slashcode.adml` with `slash policy templates <dir>`, import into `PolicyDefinitions`/Intune under **Computer Configuration → Administrative Templates → Slash**, set **Organization**, run `gpupdate /target:computer /force`, and restart Slash.
 - **Windows registry**: Set `Policy` (`REG_SZ`) to single-line JSON (do not mix with GPO template values).
 
 ## Host the policy remotely
@@ -50,7 +50,7 @@ Use **one** source per machine (having both a native policy and a policy file pr
 Deploy a pointer once, then change the policy by replacing one file on a web server:
 
 1. Create a signing key: `openssl genpkey -algorithm ed25519 -out key.pem`, then `openssl pkey -in key.pem -pubout`. Keep `key.pem` private.
-2. Sign the policy and publish the result at an `https` URL that needs no sign-in and does not redirect: `slash policy sign policy.json --key key.pem --url https://it.example.com/t3.jwt > t3.jwt`.
+2. Sign the policy and publish the result at an `https` URL that needs no sign-in and does not redirect: `slash policy sign policy.json --key key.pem --url https://it.example.com/slash.jwt > slash.jwt`.
 3. Deploy this pointer in any location above, except the Windows GPO template: use the registry `Policy` value or the policy file there. It cannot hold `settings` or `limits` of its own. `slash policy check` on the pointer confirms that the published policy works.
 
 ```json
@@ -58,7 +58,7 @@ Deploy a pointer once, then change the policy by replacing one file on a web ser
   "schemaVersion": 1,
   "organization": "Example Corp",
   "remote": {
-    "url": "https://it.example.com/t3.jwt",
+    "url": "https://it.example.com/slash.jwt",
     "publicKeys": ["-----BEGIN PUBLIC KEY-----\n...\n-----END PUBLIC KEY-----"]
   }
 }
@@ -117,7 +117,7 @@ Key constraints:
         }
       }
     },
-    "updates": { "mode": "auto", "feedUrl": "https://updates.example.com/t3code/" }
+    "updates": { "mode": "auto", "feedUrl": "https://updates.example.com/slashcode/" }
   }
 }
 ```
@@ -140,7 +140,7 @@ When `maxRuntimeMode` is set, users cannot modify provider launch settings (`bin
 - `webhookTasks: false`: Disables scheduled-task and workflow webhooks.
 - `browserCookieImport: false`: Disables importing cookies from other browsers.
 - `previewTunnel: false`: Disables remote `localhost` tunneling and port forwarding (streams tabs instead).
-- `worktreeLayoutCommands: false`: Disables `t3.json` `worktreeLayout` `create`/`remove` commands.
+- `worktreeLayoutCommands: false`: Disables `slash.json` `worktreeLayout` `create`/`remove` commands.
 - `linkedEnvironments: false`: Disables [linked environments](remote-access.md), including existing links: Slash stops reading, waiting on, or interrupting threads through them and stops checking whether linked machines are reachable. Users can still unlink and revoke access. Policies that lock the older `linkedEnvironmentsEnabled` setting to `false` keep working and mean the same.
 - `telemetry: false`: Disables product usage data and relay tracing for the server, desktop app, and server-opened browsers (does not control `app.slash-code.invalid` or mobile).
 
@@ -152,11 +152,11 @@ When `maxRuntimeMode` is set, users cannot modify provider launch settings (`bin
 ### Updates
 
 - `mode`: `"auto"` or `"off"` (when updates are managed externally).
-- `feedUrl`: Custom update mirror matching GitHub Release layout (`latest*.yml` and installers at root; `t3-*` archives and `SHA256SUMS` under `v<version>/`).
+- `feedUrl`: Custom update mirror matching GitHub Release layout (`latest*.yml` and installers at root; `slash-*` archives and `SHA256SUMS` under `v<version>/`).
 - `allowNightly: false`: Disables the nightly channel.
 
 ## What a policy does not cover
 
 - **Provider CLIs**: Restrict underlying CLIs with their own managed settings (e.g., Claude Code managed settings).
-- **WSL**: Managed Windows desktop disables its WSL environment; a server started manually inside WSL reads `/etc/t3code/policy.json` in that distro.
+- **WSL**: Managed Windows desktop disables its WSL environment; a server started manually inside WSL reads `/etc/slashcode/policy.json` in that distro.
 - **Local admins / port forwarding**: Administrators can modify policies or Slash binaries, and users can still port-forward loopback sockets with external tools. Use OS/MDM controls for binary integrity and network isolation.

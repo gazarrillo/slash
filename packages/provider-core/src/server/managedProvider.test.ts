@@ -5,8 +5,8 @@ import {
   ProviderInstanceId,
   ServerSettingsError,
   type ServerProvider,
-} from "@t3tools/contracts";
-import { createModelCapabilities } from "@t3tools/shared/model";
+} from "@slashtools/contracts";
+import { createModelCapabilities } from "@slashtools/shared/model";
 import * as Deferred from "effect/Deferred";
 import * as Effect from "effect/Effect";
 import * as Fiber from "effect/Fiber";
@@ -109,9 +109,9 @@ function layerProviderHost(input: {
       paths: {
         cwd: process.cwd(),
         baseDir: "/slash",
-        stateDir: "/t3/userdata",
-        providerStatusCacheDir: "/t3/caches",
-        attachmentsDir: "/t3/userdata/attachments",
+        stateDir: "/slash/userdata",
+        providerStatusCacheDir: "/slash/caches",
+        attachmentsDir: "/slash/userdata/attachments",
       },
       settings: input.settings ?? {
         get: Effect.succeed(DEFAULT_SERVER_SETTINGS),
@@ -453,7 +453,7 @@ describe("makeManagedServerProvider", () => {
                 : count === 2
                   ? Effect.fail(
                       new ServerSettingsError({
-                        settingsPath: "/t3/userdata/settings.json",
+                        settingsPath: "/slash/userdata/settings.json",
                         operation: "read-file",
                       }),
                     )

@@ -27,6 +27,6 @@ it("prefers the longest exact match while keeping shorter fuzzy ties", () => {
     )(text);
 
   expect(correct(["GitHub", "GitHub Actions"], "git hub actions")).toBe("GitHub Actions");
-  expect(correct(["T3", "Slash"], "t 3 codex")).toBe("Slash codex");
+  expect(correct(["Slash", "Slash"], "t 3 codex")).toBe("Slash codex");
   expect(correct(["PostgreSQL"], "postgres is fast")).toBe("PostgreSQL is fast");
 });

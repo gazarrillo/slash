@@ -8,21 +8,21 @@ import {
   secretRequestPrivacyNote,
   secretRequestReference,
   type SecretRequestSource,
-} from "@t3tools/client-runtime/secret-request";
+} from "@slashtools/client-runtime/secret-request";
 import {
   isAtomCommandInterrupted,
   runAtomCommand,
   squashAtomCommandFailure,
-} from "@t3tools/client-runtime/state/runtime";
-import { hasFeatureFlag } from "@t3tools/client-runtime/state/server";
+} from "@slashtools/client-runtime/state/runtime";
+import { hasFeatureFlag } from "@slashtools/client-runtime/state/server";
 import {
   AuthProvidersManageScope,
   type EnvironmentId,
   type SecretProviderId,
   type ServerSettings,
   type ThreadId,
-} from "@t3tools/contracts";
-import { type SecureTextFieldView, T3UIKit } from "app-t3uikit";
+} from "@slashtools/contracts";
+import { type SecureTextFieldView, SlashUIKit } from "app-slashuikit";
 import { Atom } from "effect/reactivity";
 import { msg } from "gt-i18n";
 import { useRef, useState } from "react";
@@ -53,9 +53,9 @@ interface SheetTarget {
 
 const sheetTargetAtom = Atom.make<SheetTarget | null>(null).pipe(Atom.keepAlive);
 let sheet: ViewController | undefined;
-let native: T3UIKit | undefined;
+let native: SlashUIKit | undefined;
 let sessions = 0;
-const uikit = () => (native ??= new T3UIKit());
+const uikit = () => (native ??= new SlashUIKit());
 
 /** apps/mobile's ComposerAddSecretSheet; resolves nothing, `onAdded` gets the reference. */
 export function openComposerSecretSheet(input: Omit<SheetTarget, "session">): void {

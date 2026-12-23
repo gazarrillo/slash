@@ -3,8 +3,8 @@ import {
   type PullRequestCapabilities,
   type PullRequestListState,
   type PullRequestViewerPermissions,
-} from "@t3tools/contracts";
-import { normalizeHost } from "@t3tools/source-control-core/server/pullRequestUtils";
+} from "@slashtools/contracts";
+import { normalizeHost } from "@slashtools/source-control-core/server/pullRequestUtils";
 import {
   PullRequestProviderError,
   tailLogLines,
@@ -13,7 +13,7 @@ import {
   type ProviderCheckRerun,
   type ProviderRepositoryRef,
   type PullRequestProviderApi,
-} from "@t3tools/source-control-core/server/PullRequestProvider";
+} from "@slashtools/source-control-core/server/PullRequestProvider";
 import * as Cache from "effect/Cache";
 import * as Digest from "effect/crypto/Digest";
 import * as Duration from "effect/Duration";

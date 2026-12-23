@@ -1,4 +1,4 @@
-import { inlineCodeFileLinkRegexFor } from "@t3tools/shared/markdownLinks";
+import { inlineCodeFileLinkRegexFor } from "@slashtools/shared/markdownLinks";
 import { describe, expect, it } from "vite-plus/test";
 
 import {
@@ -34,7 +34,7 @@ const replies = {
   "right-to-left text and script punctuation": [
     "Hello world and **bold** text.",
     "مرحبا بالعالم هذا نص عربي طويل مع English words and `src/app.ts`.",
-    "参考链接：https://github.com/gazarrillo/slash-code。",
+    "参考链接：https://github.com/gazarrillo/slash。",
   ].join("\n\n"),
   "math and a link definition": [
     "Inline math $a+b$ and https://example.com/price/$5.",

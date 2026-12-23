@@ -33,23 +33,23 @@ export default defineConfig({
   title: "Slash Docs",
   description:
     "How to install, use, and run Slash, the open-source control plane for coding agents.",
-  logo: { image: "/logo.svg", text: "Slash", href: "https://github.com/gazarrillo/slash-code" },
-  github: { owner: "gazarrillo", repo: "slash-code", dir: "apps/docs" },
+  logo: { image: "/logo.svg", text: "Slash", href: "https://github.com/gazarrillo/slash" },
+  github: { owner: "gazarrillo", repo: "slash", dir: "apps/docs" },
   theme: { mode: "dark", toggle: false },
   content: { root: DOCS_ROOT },
   navigation: {
     sidebar: sidebarFromReadme(),
-    actions: [{ href: "https://github.com/gazarrillo/slash-code/releases", label: "Download" }],
+    actions: [{ href: "https://github.com/gazarrillo/slash/releases", label: "Download" }],
     // The footer lists GitHub as a text link.
     repo: false,
   },
   footer: {
     copyright: "MIT licensed. Based on T3 Code, © T3 Tools Inc.",
     links: [
-      { label: "GitHub", href: "https://github.com/gazarrillo/slash-code" },
-      { label: "Download", href: "https://github.com/gazarrillo/slash-code/releases" },
-      { label: "Privacy", href: "https://github.com/gazarrillo/slash-code/blob/main/PRIVACY.md" },
-      { label: "Security", href: "https://github.com/gazarrillo/slash-code/security" },
+      { label: "GitHub", href: "https://github.com/gazarrillo/slash" },
+      { label: "Download", href: "https://github.com/gazarrillo/slash/releases" },
+      { label: "Privacy", href: "https://github.com/gazarrillo/slash/blob/main/PRIVACY.md" },
+      { label: "Security", href: "https://github.com/gazarrillo/slash/security" },
     ],
   },
   ai: { openInChat: false },

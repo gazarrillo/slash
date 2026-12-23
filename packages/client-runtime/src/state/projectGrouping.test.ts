@@ -5,7 +5,7 @@ import {
   ProviderInstanceId,
   type ServerProvider,
   SourceControlProviderKind,
-} from "@t3tools/contracts";
+} from "@slashtools/contracts";
 import { mSource, type M } from "gt-i18n";
 import { describe, expect, it } from "vite-plus/test";
 
@@ -77,14 +77,14 @@ describe("load balancing shared project machines", () => {
   });
 });
 const repositoryIdentity = {
-  canonicalKey: "github.com/t3tools/slash-code",
+  canonicalKey: "github.com/slashtools/slashcode",
   locator: {
     source: "git-remote" as const,
     remoteName: "upstream",
-    remoteUrl: "https://github.com/t3tools/t3code.git",
+    remoteUrl: "https://github.com/slashtools/slashcode.git",
   },
   provider: SourceControlProviderKind.make("github"),
-  owner: "t3tools",
+  owner: "slashtools",
   name: "slash-code",
   displayName: "Slash",
 };
@@ -213,9 +213,9 @@ describe("buildProjectGroups", () => {
 
   it("preserves every physical clone as a selectable member in repository modes", () => {
     const projects = [
-      makeProject("slash-code", "/work/slash-code"),
-      makeProject("t3code-2", "/work/t3code-2"),
-      makeProject("t3code-3", "/work/t3code-3"),
+      makeProject("slash-code", "/work/slashcode"),
+      makeProject("slashcode-2", "/work/slashcode-2"),
+      makeProject("slashcode-3", "/work/slashcode-3"),
     ];
 
     for (const mode of ["repository", "repository_path"] as const) {
@@ -223,8 +223,8 @@ describe("buildProjectGroups", () => {
       expect(groups).toHaveLength(1);
       expect(groups[0]?.members.map((member) => member.project.id)).toEqual([
         "slash-code",
-        "t3code-2",
-        "t3code-3",
+        "slashcode-2",
+        "slashcode-3",
       ]);
       expect(groups[0]?.memberProjectRefs).toHaveLength(3);
     }
@@ -353,13 +353,13 @@ describe("buildProjectGroups", () => {
       settings: settings("repository_path"),
     });
     expect(groups.map((group) => group.key)).toEqual([
-      "github.com/t3tools/slash-code",
-      "github.com/t3tools/t3code::apps/web",
-      "github.com/t3tools/t3code::apps/api",
+      "github.com/slashtools/slashcode",
+      "github.com/slashtools/slashcode::apps/web",
+      "github.com/slashtools/slashcode::apps/api",
     ]);
     expect(isRepositoryRootProject(root)).toBe(true);
     expect(isRepositoryRootProject(web)).toBe(false);
-    expect(isSubfolderOfRepositoryGroup("github.com/t3tools/slash-code", web)).toBe(true);
+    expect(isSubfolderOfRepositoryGroup("github.com/slashtools/slashcode", web)).toBe(true);
   });
 
   it("does not treat other shares, sibling folders or POSIX `//` roots as UNC repository members", () => {
@@ -376,38 +376,38 @@ describe("buildProjectGroups", () => {
       }),
     ];
     for (const project of cases) {
-      expect(isSubfolderOfRepositoryGroup("github.com/t3tools/slash-code", project)).toBe(false);
+      expect(isSubfolderOfRepositoryGroup("github.com/slashtools/slashcode", project)).toBe(false);
     }
   });
 
   it("keeps a fork apart from its upstream checkout and labels it by its own remote", () => {
-    const fork = makeProject("fork", "/work/t3code-fork", {
+    const fork = makeProject("fork", "/work/slashcode-fork", {
       repositoryIdentity: {
         ...repositoryIdentity,
         origin: {
-          canonicalKey: "github.com/julius/t3code-fork",
-          displayName: "julius/t3code-fork",
+          canonicalKey: "github.com/julius/slashcode-fork",
+          displayName: "julius/slashcode-fork",
         },
       },
     });
-    const forkWorktree = makeProject("fork-2", "/work/t3code-fork-2", {
+    const forkWorktree = makeProject("fork-2", "/work/slashcode-fork-2", {
       repositoryIdentity: fork.repositoryIdentity,
     });
-    const projects = [makeProject("slash-code", "/work/slash-code"), fork, forkWorktree];
+    const projects = [makeProject("slash-code", "/work/slashcode"), fork, forkWorktree];
 
     const groups = buildProjectGroups({ projects, settings: settings("repository") });
     expect(groups.map((group) => group.key)).toEqual([
-      "github.com/t3tools/slash-code",
-      "github.com/julius/t3code-fork",
+      "github.com/slashtools/slashcode",
+      "github.com/julius/slashcode-fork",
     ]);
     expect(groups[1]?.members.map((member) => member.project.id)).toEqual(["fork", "fork-2"]);
-    expect(groups[1]?.label).toBe("julius/t3code-fork");
+    expect(groups[1]?.label).toBe("julius/slashcode-fork");
   });
 
   it("applies a physical-project override without dropping its siblings", () => {
-    const first = makeProject("slash-code", "/work/slash-code");
-    const second = makeProject("t3code-2", "/work/t3code-2");
-    const third = makeProject("t3code-3", "/work/t3code-3");
+    const first = makeProject("slash-code", "/work/slashcode");
+    const second = makeProject("slashcode-2", "/work/slashcode-2");
+    const third = makeProject("slashcode-3", "/work/slashcode-3");
     const groups = buildProjectGroups({
       projects: [first, second, third],
       settings: settings("repository", {
@@ -418,17 +418,17 @@ describe("buildProjectGroups", () => {
     expect(groups).toHaveLength(2);
     expect(groups.flatMap((group) => group.members.map((member) => member.project.id))).toEqual([
       "slash-code",
-      "t3code-3",
-      "t3code-2",
+      "slashcode-3",
+      "slashcode-2",
     ]);
   });
 
   it("dedupes stale registrations at one physical path using the freshest project", () => {
-    const stale = makeProject("stale", "/work/slash-code", {
+    const stale = makeProject("stale", "/work/slashcode", {
       repositoryIdentity: null,
       updatedAt: "2026-07-01T00:00:00.000Z",
     });
-    const fresh = makeProject("fresh", "/work/t3code/", {
+    const fresh = makeProject("fresh", "/work/slashcode/", {
       updatedAt: "2026-07-02T00:00:00.000Z",
     });
 
@@ -450,8 +450,8 @@ describe("project pins and archives", () => {
     buildProjectGroups({ projects, settings: settings("repository") })[0]!;
 
   it("keeps a project visible while its machines disagree", () => {
-    const local = makeProject("local", "/work/slash-code");
-    const other = makeProject("remote", "/work/slash-code", { environmentId: remote });
+    const local = makeProject("local", "/work/slashcode");
+    const other = makeProject("remote", "/work/slashcode", { environmentId: remote });
     const partial = group({ ...local, pinnedAt: at, archivedAt: at }, other);
     expect(partial).toMatchObject({ pinned: true, archived: false });
     expect(group({ ...local, archivedAt: at }, { ...other, archivedAt: at }).archived).toBe(true);

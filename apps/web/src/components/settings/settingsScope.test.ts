@@ -1,4 +1,4 @@
-import { EnvironmentId, ProjectId } from "@t3tools/contracts";
+import { EnvironmentId, ProjectId } from "@slashtools/contracts";
 import { describe, expect, it } from "vite-plus/test";
 
 import type {
@@ -82,7 +82,7 @@ describe("settings scope resolution", () => {
       kind: "checkout",
       checkout: second,
       environmentId: laptopId,
-      label: "t3code / Laptop · /repos/second",
+      label: "slashcode / Laptop · /repos/second",
       members: [second],
       environmentIds: [laptopId],
     });

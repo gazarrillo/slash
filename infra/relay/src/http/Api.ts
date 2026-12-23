@@ -19,8 +19,8 @@ import * as HttpServerResponse from "effect/http/HttpServerResponse";
 import * as HttpTraceContext from "effect/http/HttpTraceContext";
 import * as HttpApiBuilder from "effect/http-api/HttpApiBuilder";
 import * as HttpApiError from "effect/http-api/HttpApiError";
-import { encodeOAuthScope } from "@t3tools/shared/oauthScope";
-import * as HttpObservability from "@t3tools/shared/httpObservability";
+import { encodeOAuthScope } from "@slashtools/shared/oauthScope";
+import * as HttpObservability from "@slashtools/shared/httpObservability";
 
 import {
   RelayApi,
@@ -57,12 +57,12 @@ import {
   RelayHostRequestNotFoundError,
   RelayHostRequestRateLimitedError,
   RelayMobileDeviceNotRegisteredError,
-} from "@t3tools/contracts/relay";
+} from "@slashtools/contracts/relay";
 import {
   normalizeRelayIssuer,
   RELAY_MANAGED_TUNNEL_RECOVERY_TYP,
   verifyRelayJwt,
-} from "@t3tools/shared/relayJwt";
+} from "@slashtools/shared/relayJwt";
 
 import * as DeliveryAttempts from "../agentActivity/DeliveryAttempts.ts";
 import * as AgentActivityRows from "../agentActivity/AgentActivityRows.ts";
@@ -86,7 +86,7 @@ import * as ManagedTunnelLimits from "../environments/ManagedTunnelLimits.ts";
 import * as ManagedEndpointAllocations from "../environments/ManagedEndpointAllocations.ts";
 import * as EnvironmentPublishSignatures from "../environments/EnvironmentPublishSignatures.ts";
 import * as MobileRegistrations from "../agentActivity/MobileRegistrations.ts";
-import * as T3ChatAccounts from "../t3chat/T3ChatAccounts.ts";
+import * as SlashChatAccounts from "../slashchat/SlashChatAccounts.ts";
 import { withSpanAttributes } from "../observability.ts";
 import { isRelayHookPath, redactRelayHookUrl } from "../hooks/HookForwarder.ts";
 import * as RelayDb from "../db.ts";
@@ -606,10 +606,10 @@ export const verifyEnvironmentTunnelRecoveryProof = Effect.fn(
     publicKey: input.environmentPublicKey,
     token: input.proof,
     typ: RELAY_MANAGED_TUNNEL_RECOVERY_TYP,
-    issuer: `t3-env:${input.environmentId}`,
+    issuer: `slash-env:${input.environmentId}`,
     audience: normalizeRelayIssuer(config.relayIssuer),
   }).pipe(
-    // oxlint-disable-next-line t3code/require-error-cause -- auth failure; the response must not say why the proof was rejected
+    // oxlint-disable-next-line slashcode/require-error-cause -- auth failure; the response must not say why the proof was rejected
     Effect.mapError(() => new HttpApiError.Unauthorized({})),
   );
 
@@ -1079,7 +1079,7 @@ export const layerClientApi = HttpApiBuilder.group(
     const links = yield* EnvironmentLinks.EnvironmentLinks;
     const managedEndpointProvider = yield* ManagedEndpointProvider.ManagedEndpointProvider;
     const devices = yield* Devices.Devices;
-    const t3Chat = yield* T3ChatAccounts.T3ChatAccounts;
+    const slashChat = yield* SlashChatAccounts.SlashChatAccounts;
     const tunnelLimits = yield* ManagedTunnelLimits.ManagedTunnelLimits;
     const hostRequests = yield* HostRequests.HostRequests;
     return handlers
@@ -1230,12 +1230,12 @@ export const layerClientApi = HttpApiBuilder.group(
         }, mapRelayCommonApiErrors("not_authorized")),
       )
       .handle(
-        "getT3ChatLink",
-        Effect.fn("relay.api.client.getT3ChatLink")(function* () {
+        "getSlashChatLink",
+        Effect.fn("relay.api.client.getSlashChatLink")(function* () {
           yield* appendRelayCredentialResponseHeaders;
           const { userId } = yield* RelayClientPrincipal;
-          const link = t3Chat.available
-            ? yield* t3Chat
+          const link = slashChat.available
+            ? yield* slashChat
                 .getLink({ userId })
                 .pipe(Effect.catch(() => relayInternalErrorResponse("upstream_unavailable")))
             : null;
@@ -1243,19 +1243,19 @@ export const layerClientApi = HttpApiBuilder.group(
             .getOverride({ userId })
             .pipe(Effect.catch(() => relayInternalErrorResponse("internal_error")));
           return {
-            available: t3Chat.available,
+            available: slashChat.available,
             link,
             ...(maxTunnelsOverride === null ? {} : { maxTunnelsOverride }),
           };
         }, mapRelayCommonApiErrors("not_authorized")),
       )
       .handle(
-        "createT3ChatLinkRequest",
-        Effect.fn("relay.api.client.createT3ChatLinkRequest")(function* () {
+        "createSlashChatLinkRequest",
+        Effect.fn("relay.api.client.createSlashChatLinkRequest")(function* () {
           const { userId } = yield* RelayClientPrincipal;
-          const url = yield* t3Chat.createLinkUrl({ userId }).pipe(
+          const url = yield* slashChat.createLinkUrl({ userId }).pipe(
             Effect.catchTags({
-              T3ChatNotConfigured: () => relayInternalErrorResponse("internal_error"),
+              SlashChatNotConfigured: () => relayInternalErrorResponse("internal_error"),
               ClerkUserLookupFailed: () => relayInternalErrorResponse("upstream_unavailable"),
             }),
           );
@@ -1263,10 +1263,10 @@ export const layerClientApi = HttpApiBuilder.group(
         }, mapRelayCommonApiErrors("not_authorized")),
       )
       .handle(
-        "unlinkT3Chat",
-        Effect.fn("relay.api.client.unlinkT3Chat")(function* () {
+        "unlinkSlashChat",
+        Effect.fn("relay.api.client.unlinkSlashChat")(function* () {
           const { userId } = yield* RelayClientPrincipal;
-          yield* t3Chat
+          yield* slashChat
             .unlink({ userId })
             .pipe(Effect.catch(() => relayInternalErrorResponse("upstream_unavailable")));
           return { ok: true };

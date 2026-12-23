@@ -3,7 +3,7 @@ import {
   ProjectId,
   SourceControlProviderKind,
   type PullRequestListEntry,
-} from "@t3tools/contracts";
+} from "@slashtools/contracts";
 
 import {
   DEFAULT_PR_LIST_CONTROLS,
@@ -25,7 +25,7 @@ function entry(
     repository: "slash/code",
     number,
     title: `PR ${number}`,
-    url: `https://github.com/t3/code/pull/${number}`,
+    url: `https://github.com/slash/code/pull/${number}`,
     author: null,
     headBranch: "feature",
     baseBranch: "main",

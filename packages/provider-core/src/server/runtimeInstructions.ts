@@ -1,12 +1,12 @@
-import type { AgentFeedbackMode } from "@t3tools/contracts";
+import type { AgentFeedbackMode } from "@slashtools/contracts";
 
 import type { ProviderAdapterRuntimePolicy } from "./ProviderAdapter.ts";
 
 /** Omit feedback instructions when the tool is disabled. */
 export const AGENT_FEEDBACK_INSTRUCTIONS = {
   off: "",
-  "on-request": "Use `t3_feedback` only when the user asks you to send Slash feedback.",
-  auto: "`t3_feedback` reports are wanted and cheap. Send one, then continue, when a Slash tool or `slash` command fails or gives a wrong result, the user corrects how you use Slash, or a Slash capability you looked for is missing. Once per problem; also when the user asks. Only about Slash, never the user's code or other tools.",
+  "on-request": "Use `slash_feedback` only when the user asks you to send Slash feedback.",
+  auto: "`slash_feedback` reports are wanted and cheap. Send one, then continue, when a Slash tool or `slash` command fails or gives a wrong result, the user corrects how you use Slash, or a Slash capability you looked for is missing. Once per problem; also when the user asks. Only about Slash, never the user's code or other tools.",
 } satisfies Record<AgentFeedbackMode, string>;
 
 /** Session-invariant; harnesses with a native system-prompt append can carry it once per session. */

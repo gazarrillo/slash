@@ -12,14 +12,14 @@ import {
   type ServerConfig as ServerConfigSnapshot,
   type ServerProviderUsageWindow,
   type UsageSummary,
-} from "@t3tools/contracts";
+} from "@slashtools/contracts";
 import {
   collectHttpQuotaSources,
   collectLimitAccounts,
   remainingPercent,
-} from "@t3tools/shared/usageLimits";
-import { collectLimitNotices } from "@t3tools/shared/usageLimitsCopy";
-import { CacheSavings } from "@t3tools/shared/usageMerge";
+} from "@slashtools/shared/usageLimits";
+import { collectLimitNotices } from "@slashtools/shared/usageLimitsCopy";
+import { CacheSavings } from "@slashtools/shared/usageMerge";
 import * as Console from "effect/Console";
 import * as DateTime from "effect/DateTime";
 import * as Duration from "effect/Duration";

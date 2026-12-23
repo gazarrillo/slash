@@ -5,7 +5,7 @@ import {
   ProviderInstanceId,
   ThreadId,
   type ThreadPullRequestLink,
-} from "@t3tools/contracts";
+} from "@slashtools/contracts";
 import * as DateTime from "effect/DateTime";
 import * as Effect from "effect/Effect";
 import * as Schema from "effect/Schema";
@@ -129,7 +129,7 @@ describe("applyShellStreamEvent", () => {
 describe("reuseUnchangedThreadShells", () => {
   const link: ThreadPullRequestLink = {
     host: "github.com",
-    repository: "gazarrillo/slash-code",
+    repository: "gazarrillo/slash",
     number: 3,
     url: "https://github.com/pingdotgg/t3code/pull/3",
     source: "agent",
@@ -363,7 +363,7 @@ describe("decodeShellSnapshotDeferringPullRequests with compact wire", () => {
   const decodeHttp = Schema.decodeUnknownSync(Schema.toCodecJson(OrchestrationV2ShellHttpSnapshot));
   const link: ThreadPullRequestLink = {
     host: "github.com",
-    repository: "gazarrillo/slash-code",
+    repository: "gazarrillo/slash",
     number: 99,
     url: "https://github.com/pingdotgg/t3code/pull/99",
     source: "agent",

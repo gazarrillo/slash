@@ -1,5 +1,5 @@
-import { makeVoiceDecoder, hasM4aHeader } from "@t3tools/shared/m4a";
-import { encodeSpeechWav } from "@t3tools/shared/speech";
+import { makeVoiceDecoder, hasM4aHeader } from "@slashtools/shared/m4a";
+import { encodeSpeechWav } from "@slashtools/shared/speech";
 import {
   type ChatAttachment,
   type MessageId,
@@ -38,30 +38,30 @@ import {
   isRuntimeModeAbove,
   parseGoalCommand,
   type TurnTokenUsage,
-} from "@t3tools/contracts";
-import { imageMimeTypeFromBytes } from "@t3tools/shared/image";
-import { AgentScope, AgentScopeThreadId } from "@t3tools/shared/AgentScope";
-import { parseGrepOutput } from "@t3tools/shared/grepOutput";
-import * as HostProcess from "@t3tools/shared/HostProcess";
-import { HTML_RENDER_TOOL_NAME } from "@t3tools/shared/htmlRender";
+} from "@slashtools/contracts";
+import { imageMimeTypeFromBytes } from "@slashtools/shared/image";
+import { AgentScope, AgentScopeThreadId } from "@slashtools/shared/AgentScope";
+import { parseGrepOutput } from "@slashtools/shared/grepOutput";
+import * as HostProcess from "@slashtools/shared/HostProcess";
+import { HTML_RENDER_TOOL_NAME } from "@slashtools/shared/htmlRender";
 import {
   modelSelectionsEqual,
   SLASH_COMMAND_PATTERN,
   trimMessageText,
-} from "@t3tools/shared/model";
-import { looksLikeInterimNarration } from "@t3tools/shared/orchestrationV2Timeline";
-import { isSubstantiveReply } from "@t3tools/shared/turnFoldReplies";
-import { type SelfInvocation, selfInvocationArgs } from "@t3tools/shared/nodeRuntime";
-import { resolveT3McpToolId } from "@t3tools/shared/t3McpToolPresentation";
+} from "@slashtools/shared/model";
+import { looksLikeInterimNarration } from "@slashtools/shared/orchestrationV2Timeline";
+import { isSubstantiveReply } from "@slashtools/shared/turnFoldReplies";
+import { type SelfInvocation, selfInvocationArgs } from "@slashtools/shared/nodeRuntime";
+import { resolveSlashMcpToolId } from "@slashtools/shared/slashMcpToolPresentation";
 import {
   compactDynamicToolOutput,
-  compactT3McpToolOutput,
+  compactSlashMcpToolOutput,
   htmlRenderFromToolItem,
   mcpToolResultOutput,
   omitToolOutputImageData,
   toolOutputImages,
-} from "@t3tools/shared/toolOutput";
-import { SpawnExecutableResolution } from "@t3tools/shared/shell";
+} from "@slashtools/shared/toolOutput";
+import { SpawnExecutableResolution } from "@slashtools/shared/shell";
 import { FILE_HEADERS_ONLY, formatPatch, structuredPatch } from "diff";
 import * as Cause from "effect/Cause";
 import * as Clock from "effect/Clock";
@@ -93,17 +93,17 @@ import {
   formatReadToolLabel,
   formatSearchToolLabel,
   searchToolLabelParts,
-} from "@t3tools/shared/toolActivity";
-import { viewedImagePreviewPath } from "@t3tools/shared/mediaPreview";
-import * as ProviderHost from "@t3tools/provider-core/server/ProviderHost";
+} from "@slashtools/shared/toolActivity";
+import { viewedImagePreviewPath } from "@slashtools/shared/mediaPreview";
+import * as ProviderHost from "@slashtools/provider-core/server/ProviderHost";
 import {
   canSuggestPrompt,
   offerablePromptSuggestion,
-} from "@t3tools/provider-core/server/promptSuggestion";
+} from "@slashtools/provider-core/server/promptSuggestion";
 import { makeAcpMcpOverAcpBridge, type AcpMcpOverAcpBridge } from "./mcpOverAcpBridge.ts";
-import { mcpToolPresentation } from "@t3tools/provider-core/server/mcpToolPresentation";
-import * as McpProviderSessions from "@t3tools/provider-core/server/McpProviderSessions";
-import * as McpProviderSession from "@t3tools/provider-core/server/mcpSession";
+import { mcpToolPresentation } from "@slashtools/provider-core/server/mcpToolPresentation";
+import * as McpProviderSessions from "@slashtools/provider-core/server/McpProviderSessions";
+import * as McpProviderSession from "@slashtools/provider-core/server/mcpSession";
 import {
   applyAcpAgentTerminalUpdate,
   MAX_AGENT_TERMINAL_OUTPUT_CHARS,
@@ -157,36 +157,36 @@ import {
 } from "./sessionConfig.ts";
 import * as AcpSessionRuntime from "./AcpSessionRuntime.ts";
 import {
-  mayContainT3PromptInstructions,
-  startsWithT3PromptInstructions,
-  stripT3PromptInstructions,
-  t3RuntimeSuffixStart,
-  t3AcpPromptWithInstructions,
-  type T3AcpInstructionState,
-} from "@t3tools/provider-core/server/orchestrationInstructions";
-import { buildRuntimeInstructions } from "@t3tools/provider-core/server/runtimeInstructions";
-import * as IdAllocator from "@t3tools/provider-core/server/IdAllocator";
-import type * as ProviderContinuationRequests from "@t3tools/provider-core/server/ProviderContinuationRequests";
+  mayContainSlashPromptInstructions,
+  startsWithSlashPromptInstructions,
+  stripSlashPromptInstructions,
+  slashRuntimeSuffixStart,
+  slashAcpPromptWithInstructions,
+  type SlashAcpInstructionState,
+} from "@slashtools/provider-core/server/orchestrationInstructions";
+import { buildRuntimeInstructions } from "@slashtools/provider-core/server/runtimeInstructions";
+import * as IdAllocator from "@slashtools/provider-core/server/IdAllocator";
+import type * as ProviderContinuationRequests from "@slashtools/provider-core/server/ProviderContinuationRequests";
 import {
   type BackgroundWorkReport,
   backgroundWorkNotification,
-} from "@t3tools/provider-core/server/notification";
+} from "@slashtools/provider-core/server/notification";
 import {
   makeProviderFailure,
   makeProviderRetryTurnItem,
-} from "@t3tools/provider-core/server/failure";
-import { acpSelectionTransition } from "@t3tools/provider-core/server/selectionTransition";
+} from "@slashtools/provider-core/server/failure";
+import { acpSelectionTransition } from "@slashtools/provider-core/server/selectionTransition";
 import {
   hasWavHeader,
   isProviderNativeImageAttachment,
   providerMessageTextWithAttachmentPaths,
-} from "@t3tools/provider-core/server/attachmentPrompt";
+} from "@slashtools/provider-core/server/attachmentPrompt";
 import {
   makeSubagentChildThread,
   makeSubagentConversationArtifacts,
   subagentThreadTitle,
-} from "@t3tools/provider-core/server/subagentProjection";
-import * as ProviderAdapter from "@t3tools/provider-core/server/ProviderAdapter";
+} from "@slashtools/provider-core/server/subagentProjection";
+import * as ProviderAdapter from "@slashtools/provider-core/server/ProviderAdapter";
 
 export const ACP_PROTOCOL = "acp.ndjson-jsonrpc" as const;
 
@@ -1148,11 +1148,11 @@ const ACP_MCP_CALL_LAUNCHER = [
   "@echo off",
   "setlocal EnableExtensions DisableDelayedExpansion",
   'set "ELECTRON_RUN_AS_NODE=1"',
-  "if not defined T3_ACP_MCP_ENTRYPOINT goto packaged",
-  '"%T3_ACP_MCP_NODE%" "%T3_ACP_MCP_ENTRYPOINT%" acp-mcp-call %*',
+  "if not defined SLASH_ACP_MCP_ENTRYPOINT goto packaged",
+  '"%SLASH_ACP_MCP_NODE%" "%SLASH_ACP_MCP_ENTRYPOINT%" acp-mcp-call %*',
   "exit /b %errorlevel%",
   ":packaged",
-  '"%T3_ACP_MCP_NODE%" acp-mcp-call %*',
+  '"%SLASH_ACP_MCP_NODE%" acp-mcp-call %*',
   "",
 ].join("\r\n");
 
@@ -1218,12 +1218,12 @@ function acpMcpProcessEnvironment(
     // from its shell can find its Slash thread. Claude and Codex sessions set
     // the same variable (PortScanner.AGENT_THREAD_ENV; a string literal here
     // because this package cannot reach apps/server).
-    T3CODE_THREAD_ID: session.threadId,
-    T3_ACP_MCP_ENDPOINT: session.endpoint,
-    T3_ACP_MCP_AUTHORIZATION: session.authorizationHeader,
-    T3_ACP_MCP_NODE: self.command,
-    ...(self.entrypoint === undefined ? {} : { T3_ACP_MCP_ENTRYPOINT: self.entrypoint }),
-    ...(callLauncher === undefined ? {} : { T3_ACP_MCP_CALL: callLauncher }),
+    SLASHCODE_THREAD_ID: session.threadId,
+    SLASH_ACP_MCP_ENDPOINT: session.endpoint,
+    SLASH_ACP_MCP_AUTHORIZATION: session.authorizationHeader,
+    SLASH_ACP_MCP_NODE: self.command,
+    ...(self.entrypoint === undefined ? {} : { SLASH_ACP_MCP_ENTRYPOINT: self.entrypoint }),
+    ...(callLauncher === undefined ? {} : { SLASH_ACP_MCP_CALL: callLauncher }),
   };
 }
 
@@ -1260,10 +1260,10 @@ export function acpMcpContext(
       env: [
         { name: "ELECTRON_RUN_AS_NODE", value: "1" },
         {
-          name: "T3_ACP_MCP_ENDPOINT",
+          name: "SLASH_ACP_MCP_ENDPOINT",
           value: server.transport.type === "http" ? server.transport.url : "",
         },
-        { name: "T3_ACP_MCP_AUTHORIZATION", value: session.authorizationHeader },
+        { name: "SLASH_ACP_MCP_AUTHORIZATION", value: session.authorizationHeader },
       ],
     })),
   ];
@@ -1271,27 +1271,27 @@ export function acpMcpContext(
   return {
     servers: [
       {
-        name: "t3-code",
+        name: "slash-code",
         command: self.command,
         args: [...selfInvocationArgs(self, ["acp-mcp-bridge"])],
         env: [
           { name: "ELECTRON_RUN_AS_NODE", value: "1" },
-          { name: "T3_ACP_MCP_ENDPOINT", value: session.endpoint },
-          { name: "T3_ACP_MCP_AUTHORIZATION", value: session.authorizationHeader },
+          { name: "SLASH_ACP_MCP_ENDPOINT", value: session.endpoint },
+          { name: "SLASH_ACP_MCP_AUTHORIZATION", value: session.authorizationHeader },
           ...(bridgeToolExposure === undefined
             ? []
-            : [{ name: "T3_ACP_MCP_TOOL_EXPOSURE", value: bridgeToolExposure }]),
+            : [{ name: "SLASH_ACP_MCP_TOOL_EXPOSURE", value: bridgeToolExposure }]),
         ],
       },
       ...bridgedUserServers,
     ],
-    acpServers: [{ type: "acp", name: "t3-code", serverId: "t3-code" }, ...bridgedUserServers],
+    acpServers: [{ type: "acp", name: "slash-code", serverId: "slash-code" }, ...bridgedUserServers],
     httpServers:
       mcpOverHttp === true
         ? [
             {
               type: "http",
-              name: "t3-code",
+              name: "slash-code",
               url: session.endpoint,
               headers: [
                 { name: "Authorization", value: session.authorizationHeader },
@@ -2615,15 +2615,15 @@ const shownOffset = (parts: UncutUserText["parts"], uncutOffset: number): number
 
 /** Keep the display text's own unwrap when the cut left the envelope intact. */
 const unwrapLoadedUserText = (text: string, uncut: UncutUserText | undefined): string => {
-  if (uncut === undefined) return stripT3PromptInstructions(text);
-  if (!startsWithT3PromptInstructions(uncut.text)) {
+  if (uncut === undefined) return stripSlashPromptInstructions(text);
+  if (!startsWithSlashPromptInstructions(uncut.text)) {
     // The cut can clip a quoted block or split a real one: judge on the uncut text, cut only the block.
-    const end = t3RuntimeSuffixStart(uncut.text);
+    const end = slashRuntimeSuffixStart(uncut.text);
     return end === -1 ? text : text.slice(0, shownOffset(uncut.parts, end));
   }
-  const shown = stripT3PromptInstructions(text);
+  const shown = stripSlashPromptInstructions(text);
   if (shown !== text) return shown;
-  const recovered = stripT3PromptInstructions(uncut.text);
+  const recovered = stripSlashPromptInstructions(uncut.text);
   return recovered === uncut.text ? shown : boundedContentText(recovered);
 };
 
@@ -3113,7 +3113,7 @@ export const makeAcpAdapter = Effect.fn("makeAcpAdapter")(function* (options: Ac
         const configuredRuntimeMode = yield* Ref.make<
           ProviderAdapter.ProviderAdapterRuntimePolicy["runtimeMode"] | null
         >(null);
-        const promptInstructionStates = yield* Ref.make(new Map<string, T3AcpInstructionState>());
+        const promptInstructionStates = yield* Ref.make(new Map<string, SlashAcpInstructionState>());
         const promptRuntimeInstructions = yield* Ref.make(new Map<string, string>());
         const deliveredAppContext = yield* Ref.make(new Map<string, ReadonlyMap<string, string>>());
         // Unique markers keep delayed prompt completions from clearing later compactions.
@@ -3861,7 +3861,7 @@ export const makeAcpAdapter = Effect.fn("makeAcpAdapter")(function* (options: Ac
               ...(advertisePromptSuggestions ? { session: { promptSuggestions: {} } } : {}),
               ...(flavor.clientCapabilitiesMeta ? { _meta: flavor.clientCapabilitiesMeta } : {}),
             },
-            clientInfo: { name: "t3-code", version: "0.0.0" },
+            clientInfo: { name: "slash-code", version: "0.0.0" },
             onTermination: (error) =>
               Effect.sync(() => agentRequests.clear()).pipe(Effect.andThen(onTermination(error))),
             ...(promptInactivityTimeoutMillis === undefined
@@ -4811,7 +4811,7 @@ export const makeAcpAdapter = Effect.fn("makeAcpAdapter")(function* (options: Ac
                 providerTurnId: null,
                 nativeItemRef: { driver, nativeId: nativeItemId, strength: "weak" },
                 role: "user",
-                text: stripT3PromptInstructions(entry.text),
+                text: stripSlashPromptInstructions(entry.text),
                 ordinal,
                 now: entry.createdAt ?? now,
               });
@@ -6582,18 +6582,18 @@ export const makeAcpAdapter = Effect.fn("makeAcpAdapter")(function* (options: Ac
             const input =
               mcpIdentity.input ?? unknownRecord(rawInputRecord?.arguments) ?? rawInputRecord ?? {};
             let output = rawOutput === undefined ? undefined : acpMcpToolCallOutput(rawOutput);
-            const resolvedT3Tool = resolveT3McpToolId(toolName);
-            const isHtmlRender = resolvedT3Tool === HTML_RENDER_TOOL_NAME;
+            const resolvedSlashTool = resolveSlashMcpToolId(toolName);
+            const isHtmlRender = resolvedSlashTool === HTML_RENDER_TOOL_NAME;
             const isError =
               compactDynamicToolOutput(output)?.isError === true ||
               compactDynamicToolOutput(rawOutputRecord?.result)?.isError === true;
             const callInputKey =
-              resolvedT3Tool !== null && !isHtmlRender
-                ? `${toolCall.toolCallId}\0${resolvedT3Tool}\0${McpProviderSessions.hashToolInput(input)}`
+              resolvedSlashTool !== null && !isHtmlRender
+                ? `${toolCall.toolCallId}\0${resolvedSlashTool}\0${McpProviderSessions.hashToolInput(input)}`
                 : undefined;
             if (
               status === "completed" &&
-              resolvedT3Tool !== null &&
+              resolvedSlashTool !== null &&
               callInputKey !== undefined &&
               isError
             ) {
@@ -6617,7 +6617,7 @@ export const makeAcpAdapter = Effect.fn("makeAcpAdapter")(function* (options: Ac
               context.claimedToolResults.set(callInputKey, output);
             }
             if (
-              resolvedT3Tool !== null &&
+              resolvedSlashTool !== null &&
               (status === "failed" || (status === "completed" && isError))
             ) {
               // A failed call may have completed on Slash's MCP server before the provider lost its result.
@@ -6630,7 +6630,7 @@ export const makeAcpAdapter = Effect.fn("makeAcpAdapter")(function* (options: Ac
                   );
                 }
               } else if (callInputKey !== undefined) {
-                const reportedError = compactT3McpToolOutput(resolvedT3Tool, output);
+                const reportedError = compactSlashMcpToolOutput(resolvedSlashTool, output);
                 context.closedInputRecoveryKeys.add(callInputKey);
                 // Only drain when the failed call reported an explicit output to match;
                 // a bare failure without output must not consume a sibling's cached record.
@@ -6640,7 +6640,7 @@ export const makeAcpAdapter = Effect.fn("makeAcpAdapter")(function* (options: Ac
                 ) {
                   const drained = yield* mcpSessions.takeToolResult(
                     context.input.threadId,
-                    resolvedT3Tool,
+                    resolvedSlashTool,
                     input,
                     reportedError,
                   );
@@ -6671,11 +6671,11 @@ export const makeAcpAdapter = Effect.fn("makeAcpAdapter")(function* (options: Ac
             }
             if (
               status === "completed" &&
-              resolvedT3Tool !== null &&
+              resolvedSlashTool !== null &&
               callInputKey !== undefined &&
               !isError
             ) {
-              const reportedOutput = compactT3McpToolOutput(resolvedT3Tool, output);
+              const reportedOutput = compactSlashMcpToolOutput(resolvedSlashTool, output);
               // ACP runtimes may omit or summarize MCP results, including across repeated or
               // interleaved in_progress updates. Claims are keyed by (callId, tool, inputHash).
               const claimedOutput = context.claimedToolResults.get(callInputKey);
@@ -6684,7 +6684,7 @@ export const makeAcpAdapter = Effect.fn("makeAcpAdapter")(function* (options: Ac
                 if (!context.drainedToolResultKeys.has(callInputKey)) {
                   const drained = yield* mcpSessions.takeToolResult(
                     context.input.threadId,
-                    resolvedT3Tool,
+                    resolvedSlashTool,
                     input,
                     reportedOutput,
                   );
@@ -6702,7 +6702,7 @@ export const makeAcpAdapter = Effect.fn("makeAcpAdapter")(function* (options: Ac
                   context.closedInputRecoveryKeys.add(callInputKey);
                   recoveredOutput = yield* mcpSessions.takeToolResult(
                     context.input.threadId,
-                    resolvedT3Tool,
+                    resolvedSlashTool,
                     input,
                     undefined,
                   );
@@ -7053,7 +7053,7 @@ export const makeAcpAdapter = Effect.fn("makeAcpAdapter")(function* (options: Ac
                         ],
                       }
                     : undefined;
-                if (uncut !== undefined && mayContainT3PromptInstructions(uncut.text)) {
+                if (uncut !== undefined && mayContainSlashPromptInstructions(uncut.text)) {
                   current.uncutUserText.set(key, uncut);
                 } else {
                   current.uncutUserText.delete(key);
@@ -7878,8 +7878,8 @@ export const makeAcpAdapter = Effect.fn("makeAcpAdapter")(function* (options: Ac
                   // Unwrap before the display cut: the cut can drop the envelope's closing tag.
                   const shown =
                     content.type === "text"
-                      ? boundedContentText(stripT3PromptInstructions(content.text))
-                      : stripT3PromptInstructions(display);
+                      ? boundedContentText(stripSlashPromptInstructions(content.text))
+                      : stripSlashPromptInstructions(display);
                   return shown.length === 0 ? [] : [shown];
                 })
                 .join("\n");
@@ -11182,11 +11182,11 @@ export const makeAcpAdapter = Effect.fn("makeAcpAdapter")(function* (options: Ac
           const toolExposure = mcpToolExposureMode(flavor.deferMcpTools);
           const instructionState = {
             interactionMode: turnInput.runtimePolicy.interactionMode,
-            hasT3Mcp: mcpSession !== undefined,
+            hasSlashMcp: mcpSession !== undefined,
             hasDeviceTools: mcpSession?.capabilities?.has("device") === true,
             hasBrowserTools: mcpSession?.capabilities?.has("preview") === true,
             ...(toolExposure === undefined ? {} : { toolExposure }),
-          } satisfies T3AcpInstructionState;
+          } satisfies SlashAcpInstructionState;
           const userText =
             flavor.rewriteUserText === undefined
               ? turnInput.message.text
@@ -11221,7 +11221,7 @@ export const makeAcpAdapter = Effect.fn("makeAcpAdapter")(function* (options: Ac
           );
           const text = isNativeSlashCommand
             ? messageText
-            : t3AcpPromptWithInstructions({
+            : slashAcpPromptWithInstructions({
                 prompt: messageText,
                 state: instructionState,
                 ...(previousInstructionState === undefined || compactionMarker !== undefined
@@ -11234,7 +11234,7 @@ export const makeAcpAdapter = Effect.fn("makeAcpAdapter")(function* (options: Ac
             (option) => option.type === "select" && option.category === "thought_level",
           );
           const runtimeInstructions = buildRuntimeInstructions({
-            agentFeedback: instructionState.hasT3Mcp ? (turnInput.agentFeedback ?? "off") : "off",
+            agentFeedback: instructionState.hasSlashMcp ? (turnInput.agentFeedback ?? "off") : "off",
             harness: flavor.runtimeHarness ?? driver,
             model: turnInput.modelSelection.model,
             reasoningEffort:

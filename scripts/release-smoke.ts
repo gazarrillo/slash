@@ -17,22 +17,22 @@ const workspaceFiles = [
   "apps/desktop/package.json",
   "apps/web/package.json",
   "apps/mobile/package.json",
-  "apps/mobile/modules/t3-highlights/package.json",
-  "apps/mobile/modules/t3-source-text/package.json",
-  "apps/mobile/modules/t3-review-diff/package.json",
-  "apps/mobile/modules/t3-terminal/package.json",
+  "apps/mobile/modules/slash-highlights/package.json",
+  "apps/mobile/modules/slash-source-text/package.json",
+  "apps/mobile/modules/slash-review-diff/package.json",
+  "apps/mobile/modules/slash-terminal/package.json",
   "apps/mobile-nitro/package.json",
-  "apps/mobile-nitro/Modules/T3Clerk/package.json",
-  "apps/mobile-nitro/Modules/T3Highlights/package.json",
-  "apps/mobile-nitro/Modules/T3Markdown/package.json",
-  "apps/mobile-nitro/Modules/T3Platform/package.json",
-  "apps/mobile-nitro/Modules/T3ReviewDiff/package.json",
-  "apps/mobile-nitro/Modules/T3Terminal/package.json",
-  "apps/mobile-nitro/Modules/T3UIKit/package.json",
-  "apps/mobile-nitro/Modules/T3Voice/package.json",
+  "apps/mobile-nitro/Modules/SlashClerk/package.json",
+  "apps/mobile-nitro/Modules/SlashHighlights/package.json",
+  "apps/mobile-nitro/Modules/SlashMarkdown/package.json",
+  "apps/mobile-nitro/Modules/SlashPlatform/package.json",
+  "apps/mobile-nitro/Modules/SlashReviewDiff/package.json",
+  "apps/mobile-nitro/Modules/SlashTerminal/package.json",
+  "apps/mobile-nitro/Modules/SlashUIKit/package.json",
+  "apps/mobile-nitro/Modules/SlashVoice/package.json",
   "apps/docs/package.json",
   "infra/relay/package.json",
-  "oxlint-plugin-t3code/package.json",
+  "oxlint-plugin-slashcode/package.json",
   "packages/audio-cpp/package.json",
   "packages/client-runtime/package.json",
   "packages/contracts/package.json",
@@ -230,7 +230,7 @@ function assertMissing(path: string, message: string): void {
   }
 }
 
-const tempRoot = NodeFS.mkdtempSync(NodePath.join(NodeOS.tmpdir(), "t3-release-smoke-"));
+const tempRoot = NodeFS.mkdtempSync(NodePath.join(NodeOS.tmpdir(), "slash-release-smoke-"));
 
 try {
   copyWorkspaceManifestFixture(tempRoot);

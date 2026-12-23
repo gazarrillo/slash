@@ -1,25 +1,25 @@
 import { useAtomValue } from "@effect/atom-react";
-import { errorDisplayMessage } from "@t3tools/client-runtime/errors";
+import { errorDisplayMessage } from "@slashtools/client-runtime/errors";
 import {
   buildHomeProjectScopes,
   type HomeProjectScope,
   sortHomeProjectScopes,
-} from "@t3tools/client-runtime/state/home-project-scopes";
+} from "@slashtools/client-runtime/state/home-project-scopes";
 import {
   isPickableProjectMember,
   isRepositoryRootProject,
   pickableProjectGroups,
-} from "@t3tools/client-runtime/state/project-grouping";
-import { isScratchProject } from "@t3tools/client-runtime/state/projects";
+} from "@slashtools/client-runtime/state/project-grouping";
+import { isScratchProject } from "@slashtools/client-runtime/state/projects";
 import {
   isAtomCommandInterrupted,
   runAtomCommand,
   squashAtomCommandFailure,
-} from "@t3tools/client-runtime/state/runtime";
-import type { EnvironmentProject } from "@t3tools/client-runtime/state/shell";
-import type { EnvironmentId } from "@t3tools/contracts";
-import { foldLatinDiacritics } from "@t3tools/shared/path";
-import { graphemeCutIndex } from "@t3tools/shared/String";
+} from "@slashtools/client-runtime/state/runtime";
+import type { EnvironmentProject } from "@slashtools/client-runtime/state/shell";
+import type { EnvironmentId } from "@slashtools/contracts";
+import { foldLatinDiacritics } from "@slashtools/shared/path";
+import { graphemeCutIndex } from "@slashtools/shared/String";
 import { msg, part, plural } from "gt-i18n";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { type StackNavigationProp, useNavigation } from "nitro-ui-navigation";

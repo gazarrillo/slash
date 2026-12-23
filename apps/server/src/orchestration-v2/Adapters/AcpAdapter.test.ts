@@ -17,12 +17,12 @@ import {
   type ProviderUserInputAnswers,
   type RuntimeMode,
   ThreadId,
-} from "@t3tools/contracts";
+} from "@slashtools/contracts";
 import {
   ACP_EMPTY_OPTION_VALUE,
   ACP_LITERAL_EMPTY_OPTION_VALUE,
-} from "@t3tools/provider-acp/server/sessionConfig";
-import type * as AcpSessionRuntime from "@t3tools/provider-acp/server/AcpSessionRuntime";
+} from "@slashtools/provider-acp/server/sessionConfig";
+import type * as AcpSessionRuntime from "@slashtools/provider-acp/server/AcpSessionRuntime";
 import {
   AcpProviderCapabilities,
   type AcpAdapterExtensionContext,
@@ -33,7 +33,7 @@ import {
   acpScopedNativeId,
   acpToolCallDiffPatch,
   makeAcpAdapter,
-} from "@t3tools/provider-acp/server/adapter";
+} from "@slashtools/provider-acp/server/adapter";
 import {
   acpRequestError,
   acpTransportError,
@@ -42,7 +42,7 @@ import {
   type FakeAcpRuntimeAttachment,
   type FakeAcpRuntimeController,
   type FakeAcpRuntimeOptions,
-} from "@t3tools/provider-acp/testing";
+} from "@slashtools/provider-acp/testing";
 import {
   acpRegistryPromptFailure,
   extractCopilotSubagentUpdate,
@@ -51,17 +51,17 @@ import {
   normalizeDevinSessionUpdate,
   normalizeDevinToolCall,
   registerMistralVibeAcpExtensions,
-} from "@t3tools/provider-acp-registry/testing";
-import * as IdAllocator from "@t3tools/provider-core/server/IdAllocator";
-import { t3AcpPromptWithInstructions } from "@t3tools/provider-core/server/orchestrationInstructions";
-import { buildRuntimeInstructions } from "@t3tools/provider-core/server/runtimeInstructions";
-import * as McpProviderSessions from "@t3tools/provider-core/server/McpProviderSessions";
-import * as ProviderAdapter from "@t3tools/provider-core/server/ProviderAdapter";
-import type * as ProviderContinuationRequests from "@t3tools/provider-core/server/ProviderContinuationRequests";
-import * as ProviderHost from "@t3tools/provider-core/server/ProviderHost";
-import * as AdapterHarness from "@t3tools/provider-testing/adapterHarness";
-import { resolveSelfInvocation } from "@t3tools/shared/nodeRuntime";
-import { SpawnExecutableResolution } from "@t3tools/shared/shell";
+} from "@slashtools/provider-acp-registry/testing";
+import * as IdAllocator from "@slashtools/provider-core/server/IdAllocator";
+import { slashAcpPromptWithInstructions } from "@slashtools/provider-core/server/orchestrationInstructions";
+import { buildRuntimeInstructions } from "@slashtools/provider-core/server/runtimeInstructions";
+import * as McpProviderSessions from "@slashtools/provider-core/server/McpProviderSessions";
+import * as ProviderAdapter from "@slashtools/provider-core/server/ProviderAdapter";
+import type * as ProviderContinuationRequests from "@slashtools/provider-core/server/ProviderContinuationRequests";
+import * as ProviderHost from "@slashtools/provider-core/server/ProviderHost";
+import * as AdapterHarness from "@slashtools/provider-testing/adapterHarness";
+import { resolveSelfInvocation } from "@slashtools/shared/nodeRuntime";
+import { SpawnExecutableResolution } from "@slashtools/shared/shell";
 import * as Cause from "effect/Cause";
 import * as Clock from "effect/Clock";
 import * as DateTime from "effect/DateTime";
@@ -1006,7 +1006,7 @@ describe("AcpAdapter", () => {
 
         const cmd = yield* runTurn("/compact");
         assert.isTrue(cmd.prompt.startsWith("/compact"));
-        assert.notInclude(cmd.prompt, "<t3_code_instructions>");
+        assert.notInclude(cmd.prompt, "<slash_code_instructions>");
         assert.equal(cmd.textBlockCount, 1);
 
         const wsCmd = yield* runTurn("  /repro-skill");
@@ -2147,7 +2147,7 @@ describe("AcpAdapter", () => {
           (i) =>
             i.threadId === task?.childThreadId &&
             i.type === "dynamic_tool" &&
-            i.toolName === "t3-code.task_status",
+            i.toolName === "slash-code.task_status",
         ),
       );
       for (const tid of [acp.threadId, task?.childThreadId]) {
@@ -2548,8 +2548,8 @@ describe("AcpAdapter", () => {
         assert.deepEqual(
           (acp.controller().attachedInput().mcpServers ?? []).map((s) => s.name),
           includeUnbridgedHttp
-            ? ["t3-code", "linear", "local", "sentry", "notes"]
-            : ["t3-code", "local", "notes"],
+            ? ["slash-code", "linear", "local", "sentry", "notes"]
+            : ["slash-code", "local", "notes"],
         );
         assert.deepEqual(
           acp
@@ -2767,9 +2767,9 @@ describe("AcpAdapter", () => {
                     type: "search",
                     query: "slash",
                     sources: [
-                      { type: "url", url: "https://t3.codes" },
-                      { type: "url", url: "https://t3.codes" },
-                      { type: "url", url: "https://github.com/gazarrillo/slash-code" },
+                      { type: "url", url: "https://slash-code.invalid" },
+                      { type: "url", url: "https://slash-code.invalid" },
+                      { type: "url", url: "https://github.com/gazarrillo/slash" },
                     ],
                   },
                   id: "grok-web-search",
@@ -2777,12 +2777,12 @@ describe("AcpAdapter", () => {
                 },
               }),
               u.done("grok-web-fetch", {
-                title: "Fetch: https://t3.codes",
+                title: "Fetch: https://slash-code.invalid",
                 kind: "fetch",
-                rawInput: { variant: "WebFetch", url: "https://t3.codes" },
+                rawInput: { variant: "WebFetch", url: "https://slash-code.invalid" },
                 rawOutput: {
                   type: "WebFetch",
-                  Content: { url: "https://t3.codes", content: "Slash page" },
+                  Content: { url: "https://slash-code.invalid", content: "Slash page" },
                 },
                 content: [{ type: "content", content: { type: "text", text: "Slash page" } }],
               }),
@@ -2946,7 +2946,7 @@ describe("AcpAdapter", () => {
           "completed",
           "Web search: t3 code",
           ["slash"],
-          [{ url: "https://t3.codes" }, { url: "https://github.com/gazarrillo/slash-code" }],
+          [{ url: "https://slash-code.invalid" }, { url: "https://github.com/gazarrillo/slash" }],
         ],
         [
           "antigravity-web-search",
@@ -2986,9 +2986,9 @@ describe("AcpAdapter", () => {
         (c) => c.type === "web_search" && c.nativeItemRef?.nativeId?.endsWith("grok-web-fetch"),
       );
       assert.deepEqual(fetchItem?.type === "web_search" ? fetchItem.results : null, [
-        { url: "https://t3.codes", snippet: "Slash page" },
+        { url: "https://slash-code.invalid", snippet: "Slash page" },
       ]);
-      assert.equal(fetchItem?.title, "Fetch: https://t3.codes");
+      assert.equal(fetchItem?.title, "Fetch: https://slash-code.invalid");
 
       const completedCompaction = items.find(
         (i) =>
@@ -3081,11 +3081,11 @@ describe("AcpAdapter", () => {
           // agy 1.6 replays Slash's whole prompt envelope as one user_message_chunk on session/load.
           onStart: Effect.fn("longReplay.onStart")(function* (ctrl) {
             const target = ctrl.attachedInput().resumeSessionId ?? "fresh";
-            const envelope = t3AcpPromptWithInstructions({
+            const envelope = slashAcpPromptWithInstructions({
               prompt,
               state: {
                 interactionMode: "default",
-                hasT3Mcp: false,
+                hasSlashMcp: false,
                 hasDeviceTools: false,
                 hasBrowserTools: false,
               },
@@ -3111,12 +3111,12 @@ describe("AcpAdapter", () => {
     Effect.gen(function* () {
       const state = {
         interactionMode: "default",
-        hasT3Mcp: false,
+        hasSlashMcp: false,
         hasDeviceTools: false,
         hasBrowserTools: false,
       } as const;
       const prompt = `${"x".repeat(79_997)}END`;
-      const envelope = t3AcpPromptWithInstructions({ prompt, state });
+      const envelope = slashAcpPromptWithInstructions({ prompt, state });
       const runtimeBlock = `\n${buildRuntimeInstructions({ harness: "acp", model: "default" })}`;
       const replayed = (chunks: ReadonlyArray<string>) =>
         Effect.gen(function* () {
@@ -3766,7 +3766,7 @@ describe("AcpAdapter", () => {
       assert.equal(forked.forkedFrom?.providerThreadId, sourceProviderThread.id);
       assert.deepEqual(forkActivation?.mcpServers, [
         {
-          name: "t3-code",
+          name: "slash-code",
           command: process.execPath,
           args: [
             process.argv[1] === undefined ? "t3" : NodePath.resolve(process.argv[1]),
@@ -3774,8 +3774,8 @@ describe("AcpAdapter", () => {
           ],
           env: [
             { name: "ELECTRON_RUN_AS_NODE", value: "1" },
-            { name: "T3_ACP_MCP_ENDPOINT", value: "http://127.0.0.1:43123/mcp" },
-            { name: "T3_ACP_MCP_AUTHORIZATION", value: "Bearer target-thread-token" },
+            { name: "SLASH_ACP_MCP_ENDPOINT", value: "http://127.0.0.1:43123/mcp" },
+            { name: "SLASH_ACP_MCP_AUTHORIZATION", value: "Bearer target-thread-token" },
           ],
         },
       ]);
@@ -3794,14 +3794,14 @@ describe("AcpAdapter", () => {
       assert.equal(
         yield* runEnvTerminal(
           "mock-child-session-without-credential-scope",
-          "process.stdout.write(process.env.T3_ACP_MCP_AUTHORIZATION ?? '')",
+          "process.stdout.write(process.env.SLASH_ACP_MCP_AUTHORIZATION ?? '')",
         ),
         "",
       );
       assert.equal(
         yield* runEnvTerminal(
           `${SESSION_ID}-fork`,
-          "process.stdout.write(`${process.env.T3CODE_THREAD_ID ?? ''}\n${process.env.T3_ACP_MCP_AUTHORIZATION ?? ''}`)",
+          "process.stdout.write(`${process.env.SLASHCODE_THREAD_ID ?? ''}\n${process.env.SLASH_ACP_MCP_AUTHORIZATION ?? ''}`)",
         ),
         "thread-acp-native-fork-target\nBearer target-thread-token",
       );
@@ -3854,7 +3854,7 @@ describe("AcpAdapter", () => {
         threadId,
         runtime: {
           onPrompt: Effect.fn("sseStop.onPrompt")(function* (_p, _o, ctrl) {
-            const conn = yield* ctrl.mcpConnect({ serverId: "t3-code" });
+            const conn = yield* ctrl.mcpConnect({ serverId: "slash-code" });
             yield* ctrl
               .mcpMessage({
                 connectionId: conn.connectionId,
@@ -3975,8 +3975,8 @@ describe("AcpAdapter", () => {
       Effect.gen(function* () {
         const fs = yield* FileSystem.FileSystem;
         const path = yield* Path.Path;
-        const workspace = yield* fs.makeTempDirectoryScoped({ prefix: "t3-acp-edit-cwd-" });
-        const elsewhere = yield* fs.makeTempDirectoryScoped({ prefix: "t3-acp-edit-out-" });
+        const workspace = yield* fs.makeTempDirectoryScoped({ prefix: "slash-acp-edit-cwd-" });
+        const elsewhere = yield* fs.makeTempDirectoryScoped({ prefix: "slash-acp-edit-out-" });
         const inside = path.join(workspace, "src", "a.ts");
         const outside = path.join(elsewhere, "b.ts");
         const options = [
@@ -4114,17 +4114,17 @@ describe("AcpAdapter", () => {
       });
       assert.isString(rolledBack.providerThread.nativeThreadRef?.nativeId);
       assert.equal(
-        acp.runtimeInputs[1]?.processEnvironment?.T3_ACP_MCP_AUTHORIZATION,
+        acp.runtimeInputs[1]?.processEnvironment?.SLASH_ACP_MCP_AUTHORIZATION,
         "Bearer rollback-target-token",
       );
       assert.equal(
-        acp.runtimeInputs[1]?.processEnvironment?.T3CODE_THREAD_ID,
+        acp.runtimeInputs[1]?.processEnvironment?.SLASHCODE_THREAD_ID,
         "thread-acp-rollback-session-target",
       );
       const mcp = acp.runtimeInputs[1]?.mcpServers?.[0];
       assert.equal(
         (mcp !== undefined && "env" in mcp && Array.isArray(mcp.env) ? mcp.env : undefined)?.find(
-          (v) => v.name === "T3_ACP_MCP_AUTHORIZATION",
+          (v) => v.name === "SLASH_ACP_MCP_AUTHORIZATION",
         )?.value,
         "Bearer rollback-target-token",
       );
@@ -5264,7 +5264,7 @@ describe("AcpAdapter", () => {
       assert.equal(lookups, 2);
       assert.deepEqual(
         opened.runtimeInputs[0]?.mcpServers?.flatMap((server) =>
-          "command" in server && server.name !== "t3-code" ? [server.command] : [],
+          "command" in server && server.name !== "slash-code" ? [server.command] : [],
         ),
         ["/resolved/srv1-bin", "missing-bin"],
       );
@@ -5274,7 +5274,7 @@ describe("AcpAdapter", () => {
         command: process.execPath,
         args: [
           "-e",
-          "process.stdout.write(`${process.env.T3CODE_THREAD_ID}|${process.env.T3_ACP_MCP_AUTHORIZATION}`)",
+          "process.stdout.write(`${process.env.SLASHCODE_THREAD_ID}|${process.env.SLASH_ACP_MCP_AUTHORIZATION}`)",
         ],
       });
       yield* controller.terminalWaitForExit({

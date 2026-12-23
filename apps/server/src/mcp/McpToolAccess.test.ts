@@ -15,7 +15,7 @@ import {
   RuntimeMode,
   ThreadId,
   TurnItemId,
-} from "@t3tools/contracts";
+} from "@slashtools/contracts";
 import * as Cause from "effect/Cause";
 import * as DateTime from "effect/DateTime";
 import * as Effect from "effect/Effect";
@@ -27,7 +27,7 @@ import * as Sink from "effect/Sink";
 import * as Stream from "effect/Stream";
 import { McpSchema, McpServer, Tool, Toolkit } from "effect/ai";
 
-import * as ProviderContinuationRequests from "@t3tools/provider-core/server/ProviderContinuationRequests";
+import * as ProviderContinuationRequests from "@slashtools/provider-core/server/ProviderContinuationRequests";
 
 import * as McpToolkitSupport from "../../testkit/McpToolkitSupport.ts";
 import * as ProjectionStore from "../orchestration-v2/ProjectionStore.ts";
@@ -188,7 +188,7 @@ const seedUnknownOwnerSubagent = (
 
 const makeSeededThreadsLayer = () => {
   const layerBase = McpToolkitSupport.makeMcpTestBaseLayer({
-    prefix: "t3-mcp-tool-access-",
+    prefix: "slash-mcp-tool-access-",
     name: "mcp-tool-access",
     environmentDescriptor: descriptorOf(here, "Here"),
   });
@@ -627,7 +627,7 @@ const makeLinkedProbeServer = () => {
     PeerMcpClient.PeerMcpClient,
     PeerMcpClient.PeerMcpClient.of({
       call: (input) =>
-        // oxlint-disable-next-line t3code/no-inline-schema-compile -- each tool call carries its own response schema
+        // oxlint-disable-next-line slashcode/no-inline-schema-compile -- each tool call carries its own response schema
         Schema.decodeEffect(input.success)({
           ran: `${input.tool} in ${input.environmentId}`,
         }).pipe(Effect.orDie),

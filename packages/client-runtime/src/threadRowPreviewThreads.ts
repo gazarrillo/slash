@@ -9,7 +9,7 @@ import {
   RunId,
   RuntimeRequestId,
   ThreadId,
-} from "@t3tools/contracts";
+} from "@slashtools/contracts";
 import * as DateTime from "effect/DateTime";
 import { mSource, msg, type M } from "gt-i18n";
 
@@ -244,7 +244,7 @@ function previewProjects(
       updatedAt: "2026-01-01T00:00:00.000Z",
     }) satisfies EnvironmentProject;
   return [
-    project("preview-project-app", "slash-code", "T3", "blue"),
+    project("preview-project-app", "slash-code", "Slash", "blue"),
     project("preview-project-site", "website", "WS", "emerald"),
   ];
 }
@@ -325,7 +325,7 @@ function previewThread(
       ? [
           {
             host: "github.com",
-            repository: "gazarrillo/slash-code",
+            repository: "gazarrillo/slash",
             number: spec.pullRequest.number,
             url: `https://github.com/pingdotgg/t3code/pull/${spec.pullRequest.number}`,
             source: "manual",
@@ -346,7 +346,7 @@ function previewThread(
     issues: Array.from({ length: spec.issues }, (_, issue) => ({
       tracker: IssueTrackerKind.make("github"),
       host: "github.com",
-      scope: "gazarrillo/slash-code",
+      scope: "gazarrillo/slash",
       key: String(41 + issue),
       projectId: project.id,
       url: `https://github.com/pingdotgg/t3code/issues/${41 + issue}`,

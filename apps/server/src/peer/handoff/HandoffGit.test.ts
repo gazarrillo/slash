@@ -72,7 +72,7 @@ const status = (cwd: string) =>
 const repos = Effect.gen(function* () {
   const fileSystem = yield* FileSystem.FileSystem;
   const path = yield* Path.Path;
-  const root = yield* fileSystem.makeTempDirectoryScoped({ prefix: "t3-handoff-git-" });
+  const root = yield* fileSystem.makeTempDirectoryScoped({ prefix: "slash-handoff-git-" });
   const origin = path.join(root, "origin.git");
   const seed = path.join(root, "seed");
   yield* fileSystem.makeDirectory(seed);
@@ -697,7 +697,7 @@ it.layer(layer)("handing a thread's git work to another checkout", (it) => {
           assert.match(failed.message, /Push the submodule commits/);
           assert.isFalse(yield* fileSystem.exists(worktree));
           assert.equal(yield* sh(box, ["for-each-ref", "refs/heads/unpushed-module"]), "");
-          assert.equal(yield* sh(box, ["for-each-ref", "refs/slash-code"]), "");
+          assert.equal(yield* sh(box, ["for-each-ref", "refs/slashcode"]), "");
           assert.equal(
             yield* fileSystem.readFileString(path.join(box, ".git", "config")),
             boxConfigBefore,
@@ -1081,14 +1081,14 @@ it.layer(layer)("handing a thread's git work to another checkout", (it) => {
           yield* fileSystem.makeDirectory(templateDir, { recursive: true });
           yield* fileSystem.writeFileString(
             path.join(templateDir, "config"),
-            `[hook "t3template"]\n\tevent = reference-transaction\n\tcommand = touch "${hookMarker}"\n`,
+            `[hook "slashtemplate"]\n\tevent = reference-transaction\n\tcommand = touch "${hookMarker}"\n`,
           );
           yield* fileSystem.writeFileString(
             scopedHookConfig,
-            `[hook "t3scoped"]\n\tevent = post-checkout\n\tcommand = touch "${hookMarker}"\n`,
+            `[hook "slashscoped"]\n\tevent = post-checkout\n\tcommand = touch "${hookMarker}"\n`,
           );
-          yield* sh(relBox, ["config", "hook.t3test.event", "post-checkout"]);
-          yield* sh(relBox, ["config", "hook.t3test.command", `touch "${hookMarker}"`]);
+          yield* sh(relBox, ["config", "hook.slashtest.event", "post-checkout"]);
+          yield* sh(relBox, ["config", "hook.slashtest.command", `touch "${hookMarker}"`]);
           yield* sh(relBox, ["config", "includeIf.onbranch:rel-branch.path", scopedHookConfig]);
 
           const baseProcesses = yield* VcsProcess.VcsProcess;
@@ -1125,7 +1125,7 @@ it.layer(layer)("handing a thread's git work to another checkout", (it) => {
             "export const rel = 42;\n",
           );
           const subConfig = yield* sh(path.join(worktree, "rel"), ["config", "--local", "--list"]);
-          assert.notInclude(subConfig, "t3template");
+          assert.notInclude(subConfig, "slashtemplate");
           assert.isFalse(yield* fileSystem.exists(hookMarker));
         }),
       ),
@@ -1419,7 +1419,7 @@ it.layer(layer)("handing a thread's git work to another checkout", (it) => {
         const [carried, nothing] = packed.extras;
         assert.isTrue(carried?.uncommitted);
         assert.isNull(nothing?.commit);
-        assert.equal(yield* sh(laptop, ["for-each-ref", "refs/slash-code"]), "");
+        assert.equal(yield* sh(laptop, ["for-each-ref", "refs/slashcode"]), "");
         assert.deepEqual(yield* status(busy), ["?? scratch.txt"]);
 
         const worktree = path.join(root, "box-worktree");
@@ -1440,7 +1440,7 @@ it.layer(layer)("handing a thread's git work to another checkout", (it) => {
         );
         assert.equal(yield* sh(box, ["show", `${branch}:scratch.txt`]), "half done");
         assert.equal(yield* sh(box, ["show", `${branch}:bisect.md`]), "# first bad commit");
-        assert.equal(yield* sh(box, ["for-each-ref", "refs/slash-code"]), "");
+        assert.equal(yield* sh(box, ["for-each-ref", "refs/slashcode"]), "");
         assert.equal(
           (yield* sh(box, ["worktree", "list", "--porcelain"])).split("worktree ").length,
           3,
@@ -1487,7 +1487,7 @@ it.layer(layer)("handing a thread's git work to another checkout", (it) => {
         assert.match(refused.message, /subagent work/);
         yield* applied.undo;
         assert.equal(yield* sh(box, ["branch", "--list", "slash/moved/*"]), "");
-        assert.equal(yield* sh(box, ["for-each-ref", "refs/slash-code"]), "");
+        assert.equal(yield* sh(box, ["for-each-ref", "refs/slashcode"]), "");
 
         // The worktree now matches the parent, but the index still holds a new file.
         yield* fileSystem.writeFileString(path.join(idle, "index.md"), "staged only");
@@ -1526,7 +1526,7 @@ it.layer(layer)("handing a thread's git work to another checkout", (it) => {
         assert.equal(packed.branch, "fix/login");
         // Packing leaves the laptop's own staging and refs as they were.
         assert.equal(yield* sh(laptop, ["diff", "--cached", "--name-only"]), stagedBefore);
-        assert.equal(yield* sh(laptop, ["for-each-ref", "refs/slash-code"]), "");
+        assert.equal(yield* sh(laptop, ["for-each-ref", "refs/slashcode"]), "");
 
         const worktree = path.join(root, "box-worktree");
         const applied = yield* handoff.apply({
@@ -1560,7 +1560,7 @@ it.layer(layer)("handing a thread's git work to another checkout", (it) => {
         ]);
         // Ignored files stay where they were.
         assert.isFalse(yield* fileSystem.exists(path.join(worktree, ".env")));
-        assert.equal(yield* sh(box, ["for-each-ref", "refs/slash-code"]), "");
+        assert.equal(yield* sh(box, ["for-each-ref", "refs/slashcode"]), "");
       }),
     ),
   );
@@ -1665,7 +1665,7 @@ it.layer(layer)("handing a thread's git work to another checkout", (it) => {
 
         // The first try got as far as fetching its snapshot, then the app quit.
         const first = yield* handoff.pack({ cwd: laptop, handoffId: "retry", outDir });
-        const ref = "refs/t3code/handoff/retry/snapshot";
+        const ref = "refs/slashcode/handoff/retry/snapshot";
         yield* sh(box, ["fetch", "--quiet", "--no-tags", first.bundlePath, `${ref}:${ref}`]);
         assert.equal(yield* sh(box, ["rev-parse", ref]), first.snapshot);
 
@@ -1691,7 +1691,7 @@ it.layer(layer)("handing a thread's git work to another checkout", (it) => {
           yield* fileSystem.readFileString(path.join(worktree, "app.ts")),
           "export const version = 4;\n",
         );
-        assert.equal(yield* sh(box, ["for-each-ref", "refs/slash-code"]), "");
+        assert.equal(yield* sh(box, ["for-each-ref", "refs/slashcode"]), "");
       }),
     ),
   );
@@ -1729,7 +1729,7 @@ it.layer(layer)("handing a thread's git work to another checkout", (it) => {
         assert.equal(refused._tag, "HandoffBranchDivergedError");
         assert.equal(yield* sh(box, ["rev-parse", "fix/login"]), boxBranch);
         assert.equal(yield* sh(box, ["worktree", "list", "--porcelain"]), worktreesBefore);
-        assert.equal(yield* sh(box, ["for-each-ref", "refs/slash-code"]), "");
+        assert.equal(yield* sh(box, ["for-each-ref", "refs/slashcode"]), "");
         assert.isFalse(yield* fileSystem.exists(path.join(root, "box-worktree")));
       }),
     ),
@@ -1821,7 +1821,7 @@ it.layer(layer)("handing a thread's git work to another checkout", (it) => {
           .pipe(Effect.flip);
         assert.equal(failed._tag, "HandoffGitStepError");
         assert.equal(yield* sh(box, ["rev-parse", "fix/login"]), before);
-        assert.equal(yield* sh(box, ["for-each-ref", "refs/slash-code"]), "");
+        assert.equal(yield* sh(box, ["for-each-ref", "refs/slashcode"]), "");
         assert.equal(yield* fileSystem.readFileString(path.join(taken, "keep.txt")), "mine\n");
 
         // With a free path it moves forward and applies.
@@ -1882,7 +1882,7 @@ it.layer(layer)("handing a thread's git work to another checkout", (it) => {
         const fileSystem = yield* FileSystem.FileSystem;
         const path = yield* Path.Path;
         // A developer's global core.hooksPath must not receive the hooks this test installs.
-        const home = yield* fileSystem.makeTempDirectoryScoped({ prefix: "t3-handoff-home-" });
+        const home = yield* fileSystem.makeTempDirectoryScoped({ prefix: "slash-handoff-home-" });
         const globalHooks = path.join(home, "global-hooks");
         yield* fileSystem.makeDirectory(globalHooks);
         yield* fileSystem.writeFileString(

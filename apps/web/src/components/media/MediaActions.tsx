@@ -1,16 +1,16 @@
-import { thrownErrorMessage } from "@t3tools/client-runtime/errors";
+import { thrownErrorMessage } from "@slashtools/client-runtime/errors";
 import { contextMenuSourceOf } from "../../contextMenuSource";
 import {
   formatFilePathForClipboard,
   type MediaActionId,
-} from "@t3tools/client-runtime/media-actions";
+} from "@slashtools/client-runtime/media-actions";
 import {
   mediaReferenceFileName,
   type MediaReference,
-} from "@t3tools/client-runtime/media-reference";
-import { resolveAssetUrl } from "@t3tools/client-runtime/state/assets";
-import { previewFileMimeType } from "@t3tools/client-runtime/state/attachments";
-import { settlePromise, squashAtomCommandFailure } from "@t3tools/client-runtime/state/runtime";
+} from "@slashtools/client-runtime/media-reference";
+import { resolveAssetUrl } from "@slashtools/client-runtime/state/assets";
+import { previewFileMimeType } from "@slashtools/client-runtime/state/attachments";
+import { settlePromise, squashAtomCommandFailure } from "@slashtools/client-runtime/state/runtime";
 import {
   AuthFilesystemReadScope,
   type AssetResource,
@@ -19,7 +19,7 @@ import {
   sessionGrantsScope,
   type SessionGrantInput,
   type ContextMenuSource,
-} from "@t3tools/contracts";
+} from "@slashtools/contracts";
 import { AsyncResult } from "effect/reactivity";
 import { useMessages, msg } from "gt-react";
 import { useRef, useState, type ReactElement } from "react";

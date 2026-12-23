@@ -1,18 +1,18 @@
-import { foldSearchText } from "@t3tools/shared/path";
+import { foldSearchText } from "@slashtools/shared/path";
 import { useAtomRefresh, useAtomValue } from "@effect/atom-react";
-import { connectionCatalogDisplayUrl } from "@t3tools/client-runtime/connection";
-import { errorDisplayMessage } from "@t3tools/client-runtime/errors";
+import { connectionCatalogDisplayUrl } from "@slashtools/client-runtime/connection";
+import { errorDisplayMessage } from "@slashtools/client-runtime/errors";
 import {
   configuredSecretSources,
   secretRequestReference,
-} from "@t3tools/client-runtime/secret-request";
+} from "@slashtools/client-runtime/secret-request";
 import {
   runAtomCommand,
   squashAtomCommandFailure,
   type AtomCommand,
-} from "@t3tools/client-runtime/state/runtime";
-import { speechLanguageLabel } from "@t3tools/client-runtime/speech-model-search";
-import { hasFeatureFlag } from "@t3tools/client-runtime/state/server";
+} from "@slashtools/client-runtime/state/runtime";
+import { speechLanguageLabel } from "@slashtools/client-runtime/speech-model-search";
+import { hasFeatureFlag } from "@slashtools/client-runtime/state/server";
 import {
   AuthFilesystemReadScope,
   AuthProvidersManageScope,
@@ -29,10 +29,10 @@ import {
   type SecretProviderId,
   type SettingsSecretValue,
   type SpeechBenchmarkTier,
-} from "@t3tools/contracts";
-import { formatBytes } from "@t3tools/shared/formatBytes";
-import { chooseSetupSpeechModel, speechModelDownloadPercent } from "@t3tools/shared/speech";
-import { cloudSpeechDisclosure } from "@t3tools/shared/speechCopy";
+} from "@slashtools/contracts";
+import { formatBytes } from "@slashtools/shared/formatBytes";
+import { chooseSetupSpeechModel, speechModelDownloadPercent } from "@slashtools/shared/speech";
+import { cloudSpeechDisclosure } from "@slashtools/shared/speechCopy";
 import { AsyncResult } from "effect/reactivity";
 import * as Schema from "effect/Schema";
 import { msg, part, plural, type Msg } from "gt-i18n";
@@ -42,7 +42,7 @@ import { type StackNavigationProp, useNavigation, useRoute } from "nitro-ui-navi
 import { Text, TextInput, View } from "nitro-ui-renderer";
 
 import { useLocale, useMessages } from "../../i18n/messages.ts";
-import { t3Platform } from "../../platform/native.ts";
+import { slashPlatform } from "../../platform/native.ts";
 import type { SettingsRoutes } from "../../routes.ts";
 import { useIsFocused } from "../../lib/screenState.ts";
 import { environmentPresentations } from "../../state/environments.ts";
@@ -850,7 +850,7 @@ export function VoiceScreen() {
                   .requestMicrophonePermission()
                   .then(() => setPermission(readMicPermission()));
               } else {
-                t3Platform().openAppSettings();
+                slashPlatform().openAppSettings();
               }
             }}
           />

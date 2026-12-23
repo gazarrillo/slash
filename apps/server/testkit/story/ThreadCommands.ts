@@ -18,7 +18,7 @@ import {
   type RuntimeMode,
   RuntimeRequestId,
   ThreadId,
-} from "@t3tools/contracts";
+} from "@slashtools/contracts";
 import * as DateTime from "effect/DateTime";
 import * as Effect from "effect/Effect";
 
@@ -645,7 +645,7 @@ export const Thread = {
         commandId: ctx.nextCommandId("watch-pr"),
         threadId: tid,
         host: "github.com",
-        repository: "gazarrillo/slash-code",
+        repository: "gazarrillo/slash",
         number,
         watching: true,
         link: { url: `https://github.com/pingdotgg/t3code/pull/${number}`, source: "agent" },
@@ -662,7 +662,7 @@ export const Thread = {
         commandId: ctx.nextCommandId("unwatch-pr"),
         threadId: tid,
         host: "github.com",
-        repository: "gazarrillo/slash-code",
+        repository: "gazarrillo/slash",
         number,
         watching: false,
         link: { url: `https://github.com/pingdotgg/t3code/pull/${number}`, source: "agent" },

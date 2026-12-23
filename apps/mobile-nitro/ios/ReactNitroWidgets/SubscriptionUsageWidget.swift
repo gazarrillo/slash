@@ -161,10 +161,10 @@ private struct SubscriptionUsageWidgetView: View {
     let subscriptionRemainingText = text?.subscriptionRemaining ?? "Subscription remaining"
     let percentLeftTemplate = text?.percentLeft ?? "{remaining}% left"
     let notApplicableText = text?.notApplicable ?? "N/A"
-    let openAppText = text?.openApp ?? "Open T3"
+    let openAppText = text?.openApp ?? "Open Slash"
     let noLimitsText = text?.noLimits ?? "No subscription limits available."
     let asOfTemplate = text?.asOf ?? "As of {time}"
-    let tapToConnectText = text?.tapToConnect ?? "Tap to connect in T3"
+    let tapToConnectText = text?.tapToConnect ?? "Tap to connect in Slash"
     let moreInApp = text?.moreInApp ?? [:]
 
     let providers = props?.providers ?? [
@@ -410,7 +410,7 @@ private struct SubscriptionUsageWidgetView: View {
         }
 
         if !compact && !stale && hiddenCount > 0 {
-          Text(moreInApp[String(hiddenCount)] ?? "\(hiddenCount) more in T3")
+          Text(moreInApp[String(hiddenCount)] ?? "\(hiddenCount) more in Slash")
             .font(.caption2)
             .foregroundStyle(secondaryColor)
             .lineLimit(1)

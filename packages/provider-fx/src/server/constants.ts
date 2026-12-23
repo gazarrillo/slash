@@ -3,8 +3,8 @@ import {
   type OrchestrationV2ProviderCapabilities,
   type ProviderOptionDescriptor,
   type RuntimeMode,
-} from "@t3tools/contracts";
-import { AcpProviderCapabilities } from "@t3tools/provider-acp/server/capabilities";
+} from "@slashtools/contracts";
+import { AcpProviderCapabilities } from "@slashtools/provider-acp/server/capabilities";
 
 export const FX_DRIVER_KIND = ProviderDriverKind.make("fx");
 /** Slash's slug for "Default": the model `fx status` reports, never an fx model id. */

@@ -143,7 +143,7 @@ const detachedChildProfile = (input: {
   Effect.gen(function* () {
     const fs = yield* FileSystem.FileSystem;
     const path = yield* Path.Path;
-    const profile = yield* fs.makeTempDirectoryScoped({ prefix: "t3-agy-stopped-" });
+    const profile = yield* fs.makeTempDirectoryScoped({ prefix: "slash-agy-stopped-" });
     const write = (segments: ReadonlyArray<string>, body: string) => {
       const file = path.join(profile, "antigravity-acp", "brain", ...segments);
       return fs
@@ -327,7 +327,7 @@ it.layer(NodeServices.layer)("readAntigravityChildWork", (it) => {
     Effect.gen(function* () {
       const fs = yield* FileSystem.FileSystem;
       const path = yield* Path.Path;
-      const outside = yield* fs.makeTempDirectoryScoped({ prefix: "t3-agy-outside-" });
+      const outside = yield* fs.makeTempDirectoryScoped({ prefix: "slash-agy-outside-" });
       const secret = path.join(outside, "transcript.jsonl");
       yield* fs.writeFileString(secret, JSON.stringify(transcriptLines[3]) + "\n");
       const named = yield* makeProfile({
@@ -394,7 +394,7 @@ it.layer(NodeServices.layer)("readAntigravityChildWork", (it) => {
     Effect.gen(function* () {
       const fs = yield* FileSystem.FileSystem;
       const path = yield* Path.Path;
-      const profile = yield* fs.makeTempDirectoryScoped({ prefix: "t3-agy-detached-" });
+      const profile = yield* fs.makeTempDirectoryScoped({ prefix: "slash-agy-detached-" });
       const sibling = "b468c0e1-d2f3-4a5b-6c7d-8e9f0a1b2c3d";
       const writeJson = (segments: ReadonlyArray<string>, value: unknown) => {
         const file = path.join(profile, "antigravity-acp", "brain", ...segments);
@@ -548,7 +548,7 @@ it.layer(NodeServices.layer)("readAntigravityChildWork", (it) => {
     Effect.gen(function* () {
       const fs = yield* FileSystem.FileSystem;
       const path = yield* Path.Path;
-      const profile = yield* fs.makeTempDirectoryScoped({ prefix: "t3-agy-killed-" });
+      const profile = yield* fs.makeTempDirectoryScoped({ prefix: "slash-agy-killed-" });
       const killed = "0a591388-d9d9-439d-a2a0-90932fd25b39";
       const writeJson = (segments: ReadonlyArray<string>, value: unknown) => {
         const file = path.join(profile, "antigravity-acp", "brain", ...segments);
@@ -590,7 +590,7 @@ it.layer(NodeServices.layer)("readAntigravityChildWork", (it) => {
     Effect.gen(function* () {
       const fs = yield* FileSystem.FileSystem;
       const path = yield* Path.Path;
-      const profile = yield* fs.makeTempDirectoryScoped({ prefix: "t3-agy-idle-" });
+      const profile = yield* fs.makeTempDirectoryScoped({ prefix: "slash-agy-idle-" });
       const writeJson = (segments: ReadonlyArray<string>, value: unknown) => {
         const file = path.join(profile, "antigravity-acp", "brain", ...segments);
         return fs
@@ -642,7 +642,7 @@ it.layer(NodeServices.layer)("readAntigravityChildWork", (it) => {
       Effect.gen(function* () {
         const fs = yield* FileSystem.FileSystem;
         const path = yield* Path.Path;
-        const profile = yield* fs.makeTempDirectoryScoped({ prefix: "t3-agy-long-session-" });
+        const profile = yield* fs.makeTempDirectoryScoped({ prefix: "slash-agy-long-session-" });
         const writeJson = (segments: ReadonlyArray<string>, value: unknown) => {
           const file = path.join(profile, "antigravity-acp", "brain", ...segments);
           return fs
@@ -800,7 +800,7 @@ it.layer(NodeServices.layer)("readAntigravityChildWork", (it) => {
       Effect.gen(function* () {
         const fs = yield* FileSystem.FileSystem;
         const path = yield* Path.Path;
-        const profile = yield* fs.makeTempDirectoryScoped({ prefix: "t3-agy-pending-reply-" });
+        const profile = yield* fs.makeTempDirectoryScoped({ prefix: "slash-agy-pending-reply-" });
         const write = (segments: ReadonlyArray<string>, body: string) => {
           const file = path.join(
             profile,
@@ -884,7 +884,7 @@ it.layer(NodeServices.layer)("readAntigravityChildWork", (it) => {
         expect(yield* pending()).toBe(false);
 
         // Symlinked transcript fails closed.
-        const outside = yield* fs.makeTempDirectoryScoped({ prefix: "t3-agy-pending-outside-" });
+        const outside = yield* fs.makeTempDirectoryScoped({ prefix: "slash-agy-pending-outside-" });
         const external = path.join(outside, "transcript.jsonl");
         yield* fs.writeFileString(
           external,
@@ -1261,7 +1261,7 @@ it.layer(NodeServices.layer)("readAntigravityChildWork", (it) => {
       Effect.gen(function* () {
         const fs = yield* FileSystem.FileSystem;
         const path = yield* Path.Path;
-        const profile = yield* fs.makeTempDirectoryScoped({ prefix: "t3-agy-transcript-" });
+        const profile = yield* fs.makeTempDirectoryScoped({ prefix: "slash-agy-transcript-" });
         const write = (segments: ReadonlyArray<string>, body: string) => {
           const file = path.join(profile, "antigravity-acp", "brain", ...segments);
           return fs
@@ -1665,7 +1665,7 @@ it.layer(NodeServices.layer)("readAntigravityChildWork", (it) => {
       Effect.gen(function* () {
         const fs = yield* FileSystem.FileSystem;
         const path = yield* Path.Path;
-        const profile = yield* fs.makeTempDirectoryScoped({ prefix: "t3-agy-swarm-activity-" });
+        const profile = yield* fs.makeTempDirectoryScoped({ prefix: "slash-agy-swarm-activity-" });
         const workerOne = "11111111-1111-4000-8000-111111111111";
         const workerTwo = "22222222-2222-4000-8000-222222222222";
         const brainFile = (segments: ReadonlyArray<string>) =>

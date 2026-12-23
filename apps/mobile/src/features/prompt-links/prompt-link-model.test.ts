@@ -1,4 +1,4 @@
-import { parseNewThreadLink } from "@t3tools/client-runtime/prompt-links";
+import { parseNewThreadLink } from "@slashtools/client-runtime/prompt-links";
 import { describe, expect, it } from "vite-plus/test";
 
 import {
@@ -11,7 +11,7 @@ describe("promptLinkSearchFromParams", () => {
   it("round-trips decoded route params into the shared parser", () => {
     const search = promptLinkSearchFromParams({
       prompt: "Fix the bug & add tests = done?",
-      repo: ["gazarrillo/slash-code", "ignored/second"],
+      repo: ["gazarrillo/slash", "ignored/second"],
       provider: "codex",
       screen: "NewTask",
     });
@@ -23,8 +23,8 @@ describe("promptLinkSearchFromParams", () => {
         prompt: { text: "Fix the bug & add tests = done?", hiddenCharacters: 0 },
         repository: {
           host: "github.com",
-          path: "gazarrillo/slash-code",
-          url: "https://github.com/gazarrillo/slash-code",
+          path: "gazarrillo/slash",
+          url: "https://github.com/gazarrillo/slash",
         },
         provider: "codex",
         model: null,
@@ -34,7 +34,7 @@ describe("promptLinkSearchFromParams", () => {
 });
 
 describe("stepPendingPromptLink", () => {
-  const waiting = "repo=t3tools%2Ft3code";
+  const waiting = "repo=slashtools%2Ft3code";
 
   it("holds a link on its screen until its target is ready, then resolves it once", () => {
     expect(stepPendingPromptLink(waiting, { screenOnStack: true, ready: false })).toEqual({

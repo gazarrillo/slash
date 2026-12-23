@@ -1,4 +1,4 @@
-import type { DesktopUpdateState } from "@t3tools/contracts";
+import type { DesktopUpdateState } from "@slashtools/contracts";
 import { describe, expect, it } from "vite-plus/test";
 import type { ServerClientSessionRecord } from "~/environments/primary";
 import {
@@ -48,8 +48,8 @@ describe("resolveCurrentOriginPairingUrl", () => {
     ["http://0.0.0.0:3773/settings", null],
     ["http://[::]:3773/settings", null],
     ["http://[::ffff:0.0.0.0]:3773/settings", null],
-    ["http://t3.localhost:3773/settings/connections", null],
-    ["http://t3.localhost.:3773/settings", null],
+    ["http://slash.localhost:3773/settings/connections", null],
+    ["http://slash.localhost.:3773/settings", null],
     ["https://host.example.ts.net/settings", "https://host.example.ts.net/pair#token=abc"],
   ])("from %s", (href, expected) => {
     expect(resolveCurrentOriginPairingUrl("abc", href)).toBe(expected);

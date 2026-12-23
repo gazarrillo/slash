@@ -1,6 +1,6 @@
 import { useAtomMount, useAtomValue } from "@effect/atom-react";
-import { resolveChangeRequestLinkTarget } from "@t3tools/client-runtime/change-request-links";
-import { type AtomCommandResult, runAtomCommand } from "@t3tools/client-runtime/state/runtime";
+import { resolveChangeRequestLinkTarget } from "@slashtools/client-runtime/change-request-links";
+import { type AtomCommandResult, runAtomCommand } from "@slashtools/client-runtime/state/runtime";
 import {
   changeRequestTerminologyFor,
   createVcsStatusRevalidationAtomFamily,
@@ -10,7 +10,7 @@ import {
   type RunVcsStackedActionInput,
   type VcsActionOperation,
   vcsActionLabelText,
-} from "@t3tools/client-runtime/state/vcs";
+} from "@slashtools/client-runtime/state/vcs";
 import {
   AuthOrchestrationOperateScope,
   AuthSourceControlWriteScope,
@@ -20,8 +20,8 @@ import {
   type VcsListRefsInput,
   type VcsRef,
   type VcsStatusResult,
-} from "@t3tools/contracts";
-import { resolveAutoFeatureBranchName, sanitizeFeatureBranchName } from "@t3tools/shared/git";
+} from "@slashtools/contracts";
+import { resolveAutoFeatureBranchName, sanitizeFeatureBranchName } from "@slashtools/shared/git";
 import { Atom, AsyncResult } from "effect/reactivity";
 import { msg, select } from "gt-i18n";
 import type { StackNavigationProp } from "nitro-ui-navigation";

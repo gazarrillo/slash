@@ -1,7 +1,7 @@
 // oxlint-disable-next-line effecttsgo/node-builtin-import -- Effect's Crypto has no generateKeyPairSync.
 import * as NodeCrypto from "node:crypto";
-import { EnvironmentId, type ManagedPolicyDocument } from "@t3tools/contracts";
-import { RELAY_MINT_REQUEST_TYP, signRelayJwt } from "@t3tools/shared/relayJwt";
+import { EnvironmentId, type ManagedPolicyDocument } from "@slashtools/contracts";
+import { RELAY_MINT_REQUEST_TYP, signRelayJwt } from "@slashtools/shared/relayJwt";
 import { assert, it } from "@effect/vitest";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
@@ -89,7 +89,7 @@ const makeEndpointRuntimeLayer = (appliedConfigs: Array<unknown>) =>
   );
 
 const makeBaseLayer = (policy?: ManagedPolicyDocument) => {
-  const layerConfig = ServerConfig.layerTest(process.cwd(), { prefix: "t3-cloud-link-" }).pipe(
+  const layerConfig = ServerConfig.layerTest(process.cwd(), { prefix: "slash-cloud-link-" }).pipe(
     Layer.provide(NodeServices.layer),
   );
   return Layer.mergeAll(
@@ -315,7 +315,7 @@ it.effect("mints a Slash Connect credential under the host's device approval set
         typ: RELAY_MINT_REQUEST_TYP,
         payload: {
           iss: "https://relay.test",
-          aud: "t3-env:environment-1",
+          aud: "slash-env:environment-1",
           sub: "cloud-user-1",
           // Longer than a file name can be, and not one: the marker is named by a digest.
           jti: "../mint-jti-1".padEnd(300, "x"),
@@ -392,7 +392,7 @@ it.effect("clears and cancels pending host enrollment on unlink and skips stale 
               },
               endpointRuntime: null,
               relayIssuer: "https://relay.test",
-              environmentCredential: "t3env_new_credential",
+              environmentCredential: "slashenv_new_credential",
               cloudMintPublicKey: cloudMintKeys.publicKey,
             });
           }
@@ -462,7 +462,7 @@ it.effect("keeps a new link retryable when the tunnel config cannot be saved", (
         .applyRelayConfig({
           relayUrl: "https://relay.test",
           cloudUserId: "cloud-user-2",
-          environmentCredential: "t3env_new_credential",
+          environmentCredential: "slashenv_new_credential",
           cloudMintPublicKey: cloudMintKeys.publicKey,
           endpointRuntime: { providerKind: "cloudflare_tunnel", connectorToken: "test-token" },
         })

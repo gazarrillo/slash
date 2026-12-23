@@ -1,6 +1,6 @@
 import * as NodeServices from "@effect/platform-node/NodeServices";
 import { assert, it } from "@effect/vitest";
-import * as HostProcess from "@t3tools/shared/HostProcess";
+import * as HostProcess from "@slashtools/shared/HostProcess";
 import * as Deferred from "effect/Deferred";
 import * as Effect from "effect/Effect";
 import * as Fiber from "effect/Fiber";
@@ -18,7 +18,7 @@ const VERSION = packageJson.version;
 const setup = Effect.gen(function* () {
   const fs = yield* FileSystem.FileSystem;
   const path = yield* Path.Path;
-  const root = yield* fs.makeTempDirectoryScoped({ prefix: "t3-install-" });
+  const root = yield* fs.makeTempDirectoryScoped({ prefix: "slash-install-" });
   const runtimeDir = path.join(root, ".slash/runtime");
   const executable = path.join(runtimeDir, "versions", VERSION, "slash");
   yield* fs.makeDirectory(path.dirname(executable), { recursive: true });
@@ -39,8 +39,8 @@ const setup = Effect.gen(function* () {
       Effect.provideService(HostProcess.Environment, {
         PATH: "/usr/bin",
         SHELL: "/bin/zsh",
-        T3CODE_INSTALL_BIN_DIR: binDir,
-        T3CODE_NPM_LAUNCHER_PATH: path.join(npmPackage, "bin/t3.mjs"),
+        SLASHCODE_INSTALL_BIN_DIR: binDir,
+        SLASHCODE_NPM_LAUNCHER_PATH: path.join(npmPackage, "bin/slash.mjs"),
         ...env,
       }),
     );
@@ -132,7 +132,7 @@ it.layer(NodeServices.layer)("slash install", (it) => {
       yield* provide(installCli());
       assert.equal(yield* fs.readFileString(link), posixLauncherScript(executable));
 
-      // install.sh can have written the script through a symlinked T3CODE_HOME.
+      // install.sh can have written the script through a symlinked SLASHCODE_HOME.
       yield* fs.makeDirectory(path.dirname(older));
       yield* fs.writeFileString(older, "", { mode: 0o755 });
       yield* fs.symlink(path.join(root, ".slash"), alias);
@@ -293,7 +293,7 @@ it.layer(NodeServices.layer)("slash install", (it) => {
         yield* replaced(fs.writeFileString(link, posixLauncherScript(pruned)));
         yield* replaced(fs.symlink(path.relative(binDir, pruned), link));
         yield* replaced(fs.symlink(desktop, link));
-        // install.sh writes `/cwd/./home/...` for a relative T3CODE_HOME.
+        // install.sh writes `/cwd/./home/...` for a relative SLASHCODE_HOME.
         yield* replaced(
           fs.writeFileString(
             link,

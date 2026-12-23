@@ -5,7 +5,7 @@ import {
   type ServerSettingsError,
   type ServerTelemetryStatus,
   TelemetryLockedError,
-} from "@t3tools/contracts";
+} from "@slashtools/contracts";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
@@ -47,7 +47,7 @@ export class AnalyticsService extends Context.Service<
       observedBy: "server" | "client",
     ) => Effect.Effect<void, never, Scope.Scope>;
   }
->()("t3/telemetry/AnalyticsService") {}
+>()("slash/telemetry/AnalyticsService") {}
 
 const OFF: ServerTelemetryStatus = {
   effectiveTier: "off",

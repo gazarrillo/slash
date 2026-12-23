@@ -1,16 +1,16 @@
-import { errorDisplayMessage } from "@t3tools/client-runtime/errors";
+import { errorDisplayMessage } from "@slashtools/client-runtime/errors";
 import {
   isAtomCommandInterrupted,
   runAtomCommand,
   squashAtomCommandFailure,
-} from "@t3tools/client-runtime/state/runtime";
-import type { AuthClientPresentationMetadata, EnvironmentId } from "@t3tools/contracts";
+} from "@slashtools/client-runtime/state/runtime";
+import type { AuthClientPresentationMetadata, EnvironmentId } from "@slashtools/contracts";
 import { msg } from "gt-i18n";
 import { Platform } from "nitro-ui-core";
 
 import { m as mNow } from "../../i18n/messages.ts";
 import { openNewChatWithDraft } from "../../navigation/rootNavigation.ts";
-import { t3Platform } from "../../platform/native.ts";
+import { slashPlatform } from "../../platform/native.ts";
 import { setComposerDraftText } from "../../state/composerDrafts.ts";
 import { beginNewChat, newChatDraftAtom, selectNewChatProject } from "../../state/newChat.ts";
 import { projectEnvironment } from "../../state/projects.ts";
@@ -21,11 +21,11 @@ import { copyText, showAlert } from "../../ui/uikit.ts";
 const CLI_COMMAND = "npx slash-code triage";
 
 function nitroClientMetadata(): AuthClientPresentationMetadata {
-  const build = t3Platform().getAppBuild();
+  const build = slashPlatform().getAppBuild();
   const osMajorVersion = Number.parseInt(build.systemVersion.split(".")[0] ?? "", 10);
   const deviceModel = build.deviceName.trim();
   return {
-    // oxlint-disable-next-line t3code/no-untranslated-copy -- product name
+    // oxlint-disable-next-line slashcode/no-untranslated-copy -- product name
     label: "Slash Mobile",
     deviceType: "mobile",
     ...(Platform.OS === "ios"

@@ -12,7 +12,7 @@ import { ProviderDriverKind, ProviderInstanceId } from "./providerInstance.ts";
 /**
  * MCP servers and skill switches that Slash applies to every provider session.
  *
- * A server here is injected into each session next to the built-in `t3-code`
+ * A server here is injected into each session next to the built-in `slash-code`
  * server; Slash never writes a provider's own config files. Servers a provider
  * already loads from its own config keep working untouched.
  */
@@ -25,11 +25,11 @@ import { ProviderDriverKind, ProviderInstanceId } from "./providerInstance.ts";
 const MCP_SERVER_NAME_PATTERN = /^[a-z][a-z0-9_-]*$/;
 const MCP_SERVER_NAME_MAX_CHARS = 48;
 /** Slash's own server, which every session already gets. */
-const T3_MCP_SERVER_NAME = "t3-code";
-/** Reserved for Slash's own servers: Codex also gets a direct-only `t3-code-direct`. */
+const SLASH_MCP_SERVER_NAME = "slash-code";
+/** Reserved for Slash's own servers: Codex also gets a direct-only `slash-code-direct`. */
 const RESERVED_MCP_SERVER_NAMES: ReadonlySet<string> = new Set([
-  T3_MCP_SERVER_NAME,
-  "t3-code-direct",
+  SLASH_MCP_SERVER_NAME,
+  "slash-code-direct",
 ]);
 
 export const McpServerName = TrimmedNonEmptyString.check(

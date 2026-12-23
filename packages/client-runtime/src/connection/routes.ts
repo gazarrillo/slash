@@ -4,8 +4,8 @@ import {
   isSharedAddressSpaceHost,
   isTailnetHost,
   normalizeHostname,
-} from "@t3tools/shared/hostClassification";
-import type { DesktopSshEnvironmentTarget } from "@t3tools/contracts";
+} from "@slashtools/shared/hostClassification";
+import type { DesktopSshEnvironmentTarget } from "@slashtools/contracts";
 import * as Option from "effect/Option";
 
 import {
@@ -182,14 +182,14 @@ export function isDirectUploadConnection(
 }
 
 /** The kind of route that holds uploads to the usual size cap; null when direct or not connected. */
-export type IndirectUploadRoute = "t3-connect" | "other";
+export type IndirectUploadRoute = "slash-connect" | "other";
 
 export function indirectUploadRoute(
   connection: Pick<PreparedConnection, "target" | "httpBaseUrl"> | null,
   tailscalePeer = false,
 ): IndirectUploadRoute | null {
   if (connection === null || isDirectUploadConnection(connection, tailscalePeer)) return null;
-  return connection.target._tag === "RelayConnectionTarget" ? "t3-connect" : "other";
+  return connection.target._tag === "RelayConnectionTarget" ? "slash-connect" : "other";
 }
 
 /** A loopback or LAN host answers within a few seconds or is not there. */
@@ -260,13 +260,13 @@ function routeAddressKey(route: ConnectionRoute): string | null {
   }
 }
 
-const T3_CONNECT_NAME = "Slash Connect";
+const SLASH_CONNECT_NAME = "Slash Connect";
 
 /** @public */
 export function connectionRouteLabelText(route: ConnectionRoute, resolve: M = mSource): string {
   switch (connectionRouteKind(route)) {
     case "relay":
-      return T3_CONNECT_NAME;
+      return SLASH_CONNECT_NAME;
     case "loopback":
       return resolve(msg("This device"));
     case "lan":
@@ -327,8 +327,8 @@ export function mergeLearnedRoutes(input: {
   const authorization =
     active._tag === "RelayConnectionTarget" ||
     (activeProfile?._tag === "BearerConnectionProfile" &&
-      activeProfile.authorization === "t3-connect")
-      ? ("t3-connect" as const)
+      activeProfile.authorization === "slash-connect")
+      ? ("slash-connect" as const)
       : undefined;
   const sharedCredential =
     authorization === undefined && active._tag === "BearerConnectionTarget"
@@ -445,7 +445,7 @@ export function sendsTokenInClear(
   tailscale?: boolean,
 ): boolean {
   const profile = Option.getOrNull(route.profile);
-  if (profile?._tag !== "BearerConnectionProfile" || profile.authorization === "t3-connect") {
+  if (profile?._tag !== "BearerConnectionProfile" || profile.authorization === "slash-connect") {
     return false;
   }
   if ((tailscale ?? profile.network === "tailscale") || !profile.httpBaseUrl.startsWith("http:")) {
@@ -517,7 +517,7 @@ export function isRelayLearnedRoute(route: ConnectionRoute): boolean {
   return (
     profile?._tag === "BearerConnectionProfile" &&
     profile.learned === true &&
-    profile.authorization === "t3-connect"
+    profile.authorization === "slash-connect"
   );
 }
 
@@ -531,7 +531,7 @@ export function signsInThroughConnect(route: ConnectionRoute | undefined): boole
 
 export function isPairedOverConnect(route: ConnectionRoute): boolean {
   const profile = Option.getOrNull(route.profile);
-  return profile?._tag === "BearerConnectionProfile" && profile.pairedOver === "t3-connect";
+  return profile?._tag === "BearerConnectionProfile" && profile.pairedOver === "slash-connect";
 }
 
 /**

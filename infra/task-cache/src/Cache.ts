@@ -27,7 +27,7 @@ export class Bindings extends Context.Service<
     readonly readLimit: Cloudflare.RateLimit;
     readonly storeLimit: Cloudflare.RateLimit;
   }
->()("@t3tools/task-cache/Cache/Bindings") {}
+>()("@slashtools/task-cache/Cache/Bindings") {}
 
 export class Cache extends Context.Service<
   Cache,
@@ -38,7 +38,7 @@ export class Cache extends Context.Service<
     ) => Effect.Effect<Response>;
     readonly cleanup: Effect.Effect<void, CacheError>;
   }
->()("@t3tools/task-cache/Cache") {}
+>()("@slashtools/task-cache/Cache") {}
 
 const make = Effect.gen(function* () {
   const bindings = yield* Bindings;
@@ -77,7 +77,7 @@ const make = Effect.gen(function* () {
   const checkLimit = Effect.fn("TaskCache.checkLimit")(function* (operation: string) {
     const allowed = yield* protocol("rate_limit", () =>
       (operation === "store" ? bindings.storeLimit : bindings.readLimit).limit({
-        key: `t3code:${operation.startsWith("blob/") ? "blob" : operation}`,
+        key: `slashcode:${operation.startsWith("blob/") ? "blob" : operation}`,
       }),
     );
     if (!allowed.success) return yield* new CacheError({ status: 429, reason: "rate_limit" });
@@ -86,7 +86,7 @@ const make = Effect.gen(function* () {
   const handle = Effect.fn("TaskCache.handle")(
     function* (request: Request, context: Pick<Cloudflare.ExecutionContext, "waitUntil">) {
       const url = new URL(request.url);
-      const route = /^\/projects\/t3code\/(fetch|store|telemetry|blob\/([0-9a-f-]{36}))$/.exec(
+      const route = /^\/projects\/slashcode\/(fetch|store|telemetry|blob\/([0-9a-f-]{36}))$/.exec(
         url.pathname,
       );
       const operation = route?.[1] ?? "unknown";

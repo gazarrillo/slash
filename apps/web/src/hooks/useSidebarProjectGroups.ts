@@ -2,14 +2,14 @@ import { useAtomValue } from "@effect/atom-react";
 import {
   getProjectOrderKey,
   selectProjectGroupingSettings,
-} from "@t3tools/client-runtime/state/project-grouping";
-import { filterVisibleThreadListThreads } from "@t3tools/client-runtime/state/thread-list";
+} from "@slashtools/client-runtime/state/project-grouping";
+import { filterVisibleThreadListThreads } from "@slashtools/client-runtime/state/thread-list";
 import {
   getThreadSortTimestamp,
   toSortableTimestamp,
-} from "@t3tools/client-runtime/state/thread-sort";
-import type { EnvironmentId, ProjectId, ScopedProjectRef } from "@t3tools/contracts";
-import type { SidebarProjectSortOrder } from "@t3tools/contracts/settings";
+} from "@slashtools/client-runtime/state/thread-sort";
+import type { EnvironmentId, ProjectId, ScopedProjectRef } from "@slashtools/contracts";
+import type { SidebarProjectSortOrder } from "@slashtools/contracts/settings";
 import { Atom } from "effect/reactivity";
 import { useMessages } from "gt-react";
 

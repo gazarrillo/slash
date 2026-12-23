@@ -1,4 +1,4 @@
-import { PdfView as NativePdfView } from "app-t3uikit";
+import { PdfView as NativePdfView } from "app-slashuikit";
 import { useLayoutEffect, useRef, useState } from "react";
 import { registerView, type SharedViewProps, viewPropsSetters } from "nitro-ui-renderer";
 

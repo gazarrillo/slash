@@ -27,10 +27,10 @@ import {
   parsePermissionRequest,
   parseSessionUpdateEvent,
   withTrackedPermissionToolCall,
-} from "@t3tools/provider-acp/server/runtimeModel";
-import { acpToolCallDiffPatch } from "@t3tools/provider-acp/server/adapter";
-import { acpChangedPathsOfToolCall } from "@t3tools/provider-acp/server/clientPolicy";
-import { MAX_TOOL_OUTPUT_IMAGE_BASE64_LENGTH, toolOutputImages } from "@t3tools/shared/toolOutput";
+} from "@slashtools/provider-acp/server/runtimeModel";
+import { acpToolCallDiffPatch } from "@slashtools/provider-acp/server/adapter";
+import { acpChangedPathsOfToolCall } from "@slashtools/provider-acp/server/clientPolicy";
+import { MAX_TOOL_OUTPUT_IMAGE_BASE64_LENGTH, toolOutputImages } from "@slashtools/shared/toolOutput";
 
 const isSessionNotification = Schema.is(AcpWireSchema.SessionNotification);
 
@@ -1046,14 +1046,14 @@ describe("Antigravity served reads", () => {
   });
 
   it("drops agy's toolSummary from Slash MCP call arguments only", () => {
-    const t3Call = normalizeAntigravityToolCall(
+    const slashCall = normalizeAntigravityToolCall(
       parseToolUpdate(
         normalizeAntigravitySessionUpdate({
           sessionId: "session-1",
           update: {
             sessionUpdate: "tool_call",
-            toolCallId: "call_t3_send",
-            title: "Run mcp_t3-code_send_to_user",
+            toolCallId: "call_slash_send",
+            title: "Run mcp_slash-code_send_to_user",
             kind: "other",
             status: "in_progress",
             rawInput: { message: "Hello", toolSummary: "Send greeting" },
@@ -1061,16 +1061,16 @@ describe("Antigravity served reads", () => {
         }),
       ).toolCall,
     );
-    expect(t3Call.data.rawInput).toEqual({ message: "Hello" });
+    expect(slashCall.data.rawInput).toEqual({ message: "Hello" });
 
-    const proxiedT3Call = normalizeAntigravityToolCall(
+    const proxiedSlashCall = normalizeAntigravityToolCall(
       parseToolUpdate(
         normalizeAntigravitySessionUpdate({
           sessionId: "session-1",
           update: {
             sessionUpdate: "tool_call",
-            toolCallId: "call_t3_proxy_send",
-            title: "Run mcp_t3-code_tool_call",
+            toolCallId: "call_slash_proxy_send",
+            title: "Run mcp_slash-code_tool_call",
             kind: "other",
             status: "in_progress",
             rawInput: {
@@ -1082,23 +1082,23 @@ describe("Antigravity served reads", () => {
         }),
       ).toolCall,
     );
-    expect(proxiedT3Call.data.rawInput).toEqual({
+    expect(proxiedSlashCall.data.rawInput).toEqual({
       name: "send_to_user",
       arguments: { message: "Hello" },
     });
 
-    const callMcpProxiedT3Call = normalizeAntigravityToolCall(
+    const callMcpProxiedSlashCall = normalizeAntigravityToolCall(
       parseToolUpdate(
         normalizeAntigravitySessionUpdate({
           sessionId: "session-1",
           update: {
             sessionUpdate: "tool_call",
-            toolCallId: "call_t3_call_mcp_proxy_send",
+            toolCallId: "call_slash_call_mcp_proxy_send",
             title: "MCP Tool tool_call",
             kind: "execute",
             status: "in_progress",
             rawInput: {
-              ServerName: "t3-code",
+              ServerName: "slash-code",
               ToolName: "tool_call",
               Arguments: {
                 name: "send_to_user",
@@ -1110,8 +1110,8 @@ describe("Antigravity served reads", () => {
         }),
       ).toolCall,
     );
-    expect(callMcpProxiedT3Call.data.rawInput).toEqual({
-      ServerName: "t3-code",
+    expect(callMcpProxiedSlashCall.data.rawInput).toEqual({
+      ServerName: "slash-code",
       ToolName: "tool_call",
       Arguments: {
         name: "send_to_user",

@@ -1,9 +1,9 @@
-import { writeFakeCli } from "@t3tools/provider-testing/fakeCli";
+import { writeFakeCli } from "@slashtools/provider-testing/fakeCli";
 import { expect } from "e2e";
 
-import { T3_HOME } from "../e2e.config.ts";
+import { SLASH_HOME } from "../e2e.config.ts";
 import { run } from "./shell.ts";
-import { makeState, runPromise, test, WEB } from "./t3.ts";
+import { makeState, runPromise, test, WEB } from "./slash.ts";
 
 const HOST = "forgejo.scenario.invalid";
 
@@ -62,12 +62,12 @@ send(rows);
 test(
   "Loading older pull requests recovers a repository after a temporary error",
   WEB,
-  async ({ t3, app, screen }) => {
-    const seed = await t3.project("Pagination fixtures");
-    writeFakeCli({ directory: `${T3_HOME}/bin`, name: "gt", source: forgejoCli });
-    const { cli } = makeState(T3_HOME);
+  async ({ slash, app, screen }) => {
+    const seed = await slash.project("Pagination fixtures");
+    writeFakeCli({ directory: `${SLASH_HOME}/bin`, name: "gt", source: forgejoCli });
+    const { cli } = makeState(SLASH_HOME);
     for (const name of ["steady", "flaky"]) {
-      const repository = `${T3_HOME}/${name}`;
+      const repository = `${SLASH_HOME}/${name}`;
       await runPromise(run("git", ["clone", "--quiet", seed, repository]));
       await runPromise(
         run("git", ["remote", "set-url", "origin", `https://${HOST}/demo/${name}.git`], {
@@ -77,9 +77,9 @@ test(
       const added = await runPromise(cli(["project", "add", repository]));
       const id = /Added project (\S+) /.exec(added.stdout)?.[1];
       if (!id) throw new Error("The fixture project was not added.");
-      t3.trackProject(id);
+      slash.trackProject(id);
     }
-    await t3.open(`/pull-requests?host=${HOST}`);
+    await slash.open(`/pull-requests?host=${HOST}`);
     await screen.getByText("Flaky change 1", { exact: true }).waitFor();
     await screen.getByText("Steady change 1", { exact: true }).waitFor();
 

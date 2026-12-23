@@ -1,0 +1,12 @@
+{
+  "environment": "bare",
+  "cxxNamespace": ["app", "slashterminal"],
+  "apple": {
+    "moduleName": "SlashTerminal"
+  },
+  "android": {
+    "namespace": ["app", "slashterminal"],
+    "cxxLibName": "SlashTerminal"
+  },
+  "ignorePaths": ["**/node_modules", "**/.build", "**/.swiftpm", "**/Vendor"]
+}

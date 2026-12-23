@@ -15,9 +15,9 @@ import {
   PullRequestOperationError,
   SourceControlProviderKind,
   ThreadId,
-} from "@t3tools/contracts";
-import type * as ProviderAdapter from "@t3tools/provider-core/server/ProviderAdapter";
-import { fakePullRequestProvider } from "@t3tools/source-control-testing/fakeSourceControlDriver";
+} from "@slashtools/contracts";
+import type * as ProviderAdapter from "@slashtools/provider-core/server/ProviderAdapter";
+import { fakePullRequestProvider } from "@slashtools/source-control-testing/fakeSourceControlDriver";
 import * as DateTime from "effect/DateTime";
 import * as Deferred from "effect/Deferred";
 import * as Effect from "effect/Effect";
@@ -138,7 +138,7 @@ const watchedPullRequestDetail = (input: {
     projectId: input.projectId,
     projectTitle: "Watch wake",
     workspaceRoot: "/workspace/watch",
-    repository: "gazarrillo/slash-code",
+    repository: "gazarrillo/slash",
     number: input.number,
     title: "Watched pull request",
     body: "",
@@ -219,7 +219,7 @@ it.layer(layerTest)("PullRequestWatchReactor", (it) => {
       const key = {
         tracker: IssueTrackerKind.make("github"),
         host: "GitHub.com",
-        scope: "Pingdotgg/T3code",
+        scope: "Pingdotgg/Slashcode",
         key: "42",
       };
       yield* orchestrator.dispatch({
@@ -240,7 +240,7 @@ it.layer(layerTest)("PullRequestWatchReactor", (it) => {
         threadId,
         ...key,
         host: "github.com",
-        scope: "gazarrillo/slash-code",
+        scope: "gazarrillo/slash",
         projectId,
         url: "https://github.com/pingdotgg/t3code/issues/42",
         displayKey: "#42",
@@ -260,7 +260,7 @@ it.layer(layerTest)("PullRequestWatchReactor", (it) => {
         [
           {
             host: "github.com",
-            scope: "Pingdotgg/T3code",
+            scope: "Pingdotgg/Slashcode",
             key: "42",
             source: "manual",
             title: "Issue links",
@@ -298,7 +298,7 @@ it.layer(layerTest)("PullRequestWatchReactor", (it) => {
         branch: null,
         worktreePath: null,
       });
-      const key = { host: "github.com", repository: "gazarrillo/slash-code", number: 7 };
+      const key = { host: "github.com", repository: "gazarrillo/slash", number: 7 };
       const url = "https://github.com/pingdotgg/t3code/pull/7";
       const watchOf = Effect.map(
         orchestrator.getThreadShell(threadId),
@@ -420,7 +420,7 @@ it.layer(layerTest)("PullRequestWatchReactor", (it) => {
         type: "thread.pull-request.watch" as const,
         threadId,
         host: "github.com",
-        repository: "gazarrillo/slash-code",
+        repository: "gazarrillo/slash",
         number: 7,
         watching: true,
         link: { url: "https://github.com/pingdotgg/t3code/pull/7", source: "agent" as const },
@@ -486,7 +486,7 @@ it.layer(layerTest)("PullRequestWatchReactor", (it) => {
         commandId: CommandId.make("pr-watch-merged-start"),
         threadId,
         host: "github.com",
-        repository: "gazarrillo/slash-code",
+        repository: "gazarrillo/slash",
         number: 15,
         watching: true,
         link: { url: "https://github.com/pingdotgg/t3code/pull/15", source: "agent" },
@@ -579,7 +579,7 @@ it.layer(layerTest)("PullRequestWatchReactor", (it) => {
           commandId: CommandId.make(`pr-watch-told-${id}`),
           threadId,
           host: "github.com",
-          repository: "gazarrillo/slash-code",
+          repository: "gazarrillo/slash",
           number: 12,
           watching: on,
           link: { url: "https://github.com/pingdotgg/t3code/pull/12", source: "agent" },
@@ -694,7 +694,7 @@ it.layer(layerTest)("PullRequestWatchReactor", (it) => {
           commandId: CommandId.make(`pr-watch-owed-${initialStatus}-${id}`),
           threadId,
           host: "github.com",
-          repository: "gazarrillo/slash-code",
+          repository: "gazarrillo/slash",
           number: 12,
           watching: on,
           link: { url: "https://github.com/pingdotgg/t3code/pull/12", source: "agent" },
@@ -703,7 +703,7 @@ it.layer(layerTest)("PullRequestWatchReactor", (it) => {
 
       let remainingStatus: "pending" | "action-required" | "success" = initialStatus;
       const approval = initialStatus === "action-required";
-      const runUrl = "https://github.com/gazarrillo/slash-code/actions/runs/123";
+      const runUrl = "https://github.com/gazarrillo/slash/actions/runs/123";
       const host = Layer.mergeAll(
         NodeServices.layer,
         NodeCrypto.layer,
@@ -964,7 +964,7 @@ it.layer(layerTest)("PullRequestWatchReactor", (it) => {
           branch: null,
           worktreePath: null,
         });
-        const key = { host: "github.com", repository: "gazarrillo/slash-code", number: 15 };
+        const key = { host: "github.com", repository: "gazarrillo/slash", number: 15 };
         yield* orchestrator.dispatch({
           type: "thread.pull-request.watch",
           commandId: CommandId.make("pr-watch-host-event-start"),
@@ -1156,7 +1156,7 @@ it.layer(layerTest)("PullRequestWatchReactor", (it) => {
         branch: null,
         worktreePath: null,
       });
-      const key = { host: "github.com", repository: "gazarrillo/slash-code", number: 7 };
+      const key = { host: "github.com", repository: "gazarrillo/slash", number: 7 };
       const url = "https://github.com/pingdotgg/t3code/pull/7";
       yield* orchestrator.dispatch({
         type: "thread.pull-request.link",
@@ -1393,7 +1393,7 @@ it.layer(layerTest)("PullRequestWatchReactor", (it) => {
       branch: null,
       worktreePath: process.cwd(),
     });
-    const key = { host: "github.com", repository: "gazarrillo/slash-code", number: 7 };
+    const key = { host: "github.com", repository: "gazarrillo/slash", number: 7 };
     yield* orchestrator.dispatch({
       type: "thread.pull-request.watch",
       commandId: CommandId.make(`${threadId}-watch`),

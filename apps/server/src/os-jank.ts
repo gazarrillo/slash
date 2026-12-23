@@ -1,4 +1,4 @@
-import * as HostProcess from "@t3tools/shared/HostProcess";
+import * as HostProcess from "@slashtools/shared/HostProcess";
 import {
   buildEnvironmentCaptureCommand,
   extractEnvironmentValues,
@@ -16,7 +16,7 @@ import {
   setWindowsPath,
   WindowsPathRegistry,
   WindowsShellEnvironment,
-} from "@t3tools/shared/shell";
+} from "@slashtools/shared/shell";
 import * as Context from "effect/Context";
 import * as Duration from "effect/Duration";
 import * as Effect from "effect/Effect";
@@ -49,17 +49,17 @@ const LOGIN_SHELL_ENV_NAMES = [
   "__MISE_DIFF",
   "FNM_MULTISHELL_PATH",
   "JAVA_HOME",
-  "T3CODE_FEATURE_FLAGS",
+  "SLASHCODE_FEATURE_FLAGS",
 ] as const;
 const LOGIN_SHELL_TIMEOUT = Duration.seconds(5);
 const SLOW_LOGIN_SHELL_TIMEOUT = Duration.seconds(20);
 
-export const PosixShellProbe = Context.Reference<PosixProbe>("t3/os-jank/PosixShellProbe", {
+export const PosixShellProbe = Context.Reference<PosixProbe>("slash/os-jank/PosixShellProbe", {
   defaultValue: () => runPosixProbe,
 });
 
 export const PosixAccountShell = Context.Reference<() => string | undefined>(
-  "t3/os-jank/PosixAccountShell",
+  "slash/os-jank/PosixAccountShell",
   { defaultValue: () => readUserLoginShell },
 );
 
@@ -101,8 +101,8 @@ function applyLoginShellEnvironment(
     env.JAVA_HOME = shellEnvironment.JAVA_HOME;
   }
   // A headless server (systemd, launchd) reads no profile, yet flags belong where users export them.
-  if (env.T3CODE_FEATURE_FLAGS === undefined && shellEnvironment.T3CODE_FEATURE_FLAGS) {
-    env.T3CODE_FEATURE_FLAGS = shellEnvironment.T3CODE_FEATURE_FLAGS;
+  if (env.SLASHCODE_FEATURE_FLAGS === undefined && shellEnvironment.SLASHCODE_FEATURE_FLAGS) {
+    env.SLASHCODE_FEATURE_FLAGS = shellEnvironment.SLASHCODE_FEATURE_FLAGS;
   }
 }
 

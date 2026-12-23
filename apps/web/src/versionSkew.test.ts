@@ -17,14 +17,14 @@ describe("versionSkew", () => {
     ).toBe("npm install --global --prefix '/opt/maria'\\''s node' slash-code@0.0.45");
     expect(
       manualServerUpdateCommand("0.0.45", {
-        kind: "t3-launcher",
-        launcher: "t3",
+        kind: "slash-launcher",
+        launcher: "slash",
         baseDir: "/home/u/.slash",
       }),
-    ).toBe("'t3' update --base-dir '/home/u/.slash' 0.0.45");
+    ).toBe("'slash' update --base-dir '/home/u/.slash' 0.0.45");
     expect(
       manualServerUpdateCommand("0.0.45", {
-        kind: "t3-launcher",
+        kind: "slash-launcher",
         launcher: "/opt/maria's bin/slash",
         baseDir: "/data/slash home",
       }),

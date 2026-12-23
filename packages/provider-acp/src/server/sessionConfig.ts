@@ -1,4 +1,4 @@
-import type { ProviderOptionChoice, ProviderOptionDescriptor } from "@t3tools/contracts";
+import type { ProviderOptionChoice, ProviderOptionDescriptor } from "@slashtools/contracts";
 import type * as EffectAcpSchema from "effect-acp/compat";
 
 export interface AcpSessionMode {
@@ -66,10 +66,10 @@ export function parseSessionModeState(
   };
 }
 
-export const ACP_SESSION_MODE_OPTION_ID = "_t3/session-mode";
+export const ACP_SESSION_MODE_OPTION_ID = "_slash/session-mode";
 
 /** Encodes a valid empty ACP choice as a non-empty Slash ID; map back before applying. */
-export const ACP_EMPTY_OPTION_VALUE = "_t3/empty";
+export const ACP_EMPTY_OPTION_VALUE = "_slash/empty";
 
 const MAX_OPTION_DESCRIPTORS = 16;
 const MAX_OPTION_CHOICES = 64;

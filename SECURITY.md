@@ -1,13 +1,13 @@
 # Security
 
 Report vulnerabilities privately at
-https://github.com/gazarrillo/slash-code/security/advisories/new.
+https://github.com/gazarrillo/slash/security/advisories/new.
 
 The rest of this file is for agents and maintainers auditing Slash or triaging
 reports. It defines who is trusted with what, which boundaries a real finding
 crosses, and what is intended. The reasoning behind each boundary lives in
 [environment auth](docs/internals/04_environment-auth.md),
-[Slash Connect](docs/internals/06_t3-connect.md), and
+[Slash Connect](docs/internals/06_slash-connect.md), and
 [remote environments](docs/internals/05_remote.md); read those before reporting
 in their area.
 
@@ -29,8 +29,8 @@ revocation and ceilings hold, not what a full-scope session can do once issued.
 | Full-scope client (desktop, paired browser or phone, `slash auth session issue`, Slash Connect device) | Pairing, token exchange, Connect mint                                    | Everything the server's OS user can do. This is the default grant.                                                                                                                                                       |
 | Narrow client                                                                                    | Pairing link with explicit scopes                                        | Only the RPCs and routes its scopes allow. Can never widen its own grant.                                                                                                                                                |
 | MCP client (outside agent, subject `mcp-client`)                                                 | OAuth on `/mcp`                                                          | Only `/mcp`, within a read-only grant or a runtime-mode ceiling. Every other route rejects it.                                                                                                                           |
-| Linked environment (peer link)                                                                   | OAuth client `t3code-peer-link`                                          | Work it starts carries its `linkOrigin` and never exceeds the access it was paired with. A thread moved here arrives the same way; only a user of this environment can adopt it, which lifts that limit for that thread. |
-| Agent run by T3                                                                                  | Thread's runtime mode and thread credential                              | Within its runtime mode, managed policy, and the MCP access declared per tool.                                                                                                                                           |
+| Linked environment (peer link)                                                                   | OAuth client `slashcode-peer-link`                                          | Work it starts carries its `linkOrigin` and never exceeds the access it was paired with. A thread moved here arrives the same way; only a user of this environment can adopt it, which lifts that limit for that thread. |
+| Agent run by Slash                                                                                  | Thread's runtime mode and thread credential                              | Within its runtime mode, managed policy, and the MCP access declared per tool.                                                                                                                                           |
 | Guest link                                                                                       | HMAC token for one share                                                 | Read one thread and propose messages. Never a session; no RPC, WebSocket, or MCP path accepts it.                                                                                                                        |
 | Signed asset URL                                                                                 | Minted with `filesystem:read`                                            | One file, by device and inode identity, until it expires.                                                                                                                                                                |
 | Webhook sender                                                                                   | A task's webhook URL, plus its signing secret when the task requires one | Start that one task's run with content of its choosing. Nothing in the request is trusted beyond the signature check.                                                                                                    |
@@ -48,7 +48,7 @@ revocation and ceilings hold, not what a full-scope session can do once issued.
    `mcp-client` session reaching a non-`/mcp` route; a read-only MCP grant
    calling a write tool.
 3. **Mode or policy escalation.** An agent, MCP client, or peer link acting
-   above its runtime-mode ceiling, `linkOrigin`, `T3-Mode-Limit`, or managed
+   above its runtime-mode ceiling, `linkOrigin`, `Slash-Mode-Limit`, or managed
    policy.
 4. **Guest escape.** A guest token reading another thread, acting beyond
    proposing messages, or surviving a closed or replaced share.
@@ -87,7 +87,7 @@ revocation and ceilings hold, not what a full-scope session can do once issued.
 - `filesystem:read` reads anything the server's OS user can read, including
   paths outside projects.
 - Plain HTTP on a LAN or tailnet. Slash Connect devices use it when they can reach
-  the host on a private network, unless `T3CODE_HOST` keeps the server on
+  the host on a private network, unless `SLASHCODE_HOST` keeps the server on
   loopback. DPoP protects their credentials there, not the traffic. `slash serve`
   warns when advertising a non-loopback HTTP address. The iOS app allows
   arbitrary loads so it can reach these addresses.
@@ -111,7 +111,7 @@ revocation and ceilings hold, not what a full-scope session can do once issued.
   the environment relinks. It is a finding when a dropped key still verifies,
   when an environment follows a manifest no trusted key signed, or when a
   relink leaves keys from the earlier link trusted.
-- `T3CODE_DEV_AUTH_TOKEN` and dev startup URLs are administrative by design and
+- `SLASHCODE_DEV_AUTH_TOKEN` and dev startup URLs are administrative by design and
   ignored outside development servers.
 - A webhook URL is a credential for one task. Unless the task requires a
   signature, whoever holds the URL can start that task's run, and the request's

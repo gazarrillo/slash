@@ -1,11 +1,11 @@
 import { useAtomValue } from "@effect/atom-react";
-import { errorDisplayMessage } from "@t3tools/client-runtime/errors";
+import { errorDisplayMessage } from "@slashtools/client-runtime/errors";
 import {
   isAtomCommandInterrupted,
   squashAtomCommandFailure,
-} from "@t3tools/client-runtime/state/runtime";
-import type { EnvironmentId } from "@t3tools/contracts";
-import { proposedPlanTitle, stripDisplayedPlanMarkdown } from "@t3tools/shared/proposedPlanText";
+} from "@slashtools/client-runtime/state/runtime";
+import type { EnvironmentId } from "@slashtools/contracts";
+import { proposedPlanTitle, stripDisplayedPlanMarkdown } from "@slashtools/shared/proposedPlanText";
 import { useMessages, useGT } from "gt-react-native";
 
 import { useRef, useState, type ReactNode } from "react";
@@ -61,7 +61,7 @@ export function ProposedPlanCard(props: {
   return (
     <View className="mb-3 gap-3 rounded-[20px] border border-border bg-card-alt p-4">
       <View className="flex-row items-center gap-2">
-        <Text accessibilityRole="header" className="flex-1 font-t3-bold text-base text-foreground">
+        <Text accessibilityRole="header" className="flex-1 font-slash-bold text-base text-foreground">
           {proposedPlanTitle(props.markdown) ?? gt`Proposed plan`}
         </Text>
         <CopyTextButton accessibilityLabel={gt`Copy plan`} text={contents} />

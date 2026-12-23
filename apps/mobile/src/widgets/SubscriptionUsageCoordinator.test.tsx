@@ -19,7 +19,7 @@ vi.mock("react-native", () => ({
 }));
 
 vi.mock("expo-linking", () => ({
-  createURL: (path: string) => `t3://${path}`,
+  createURL: (path: string) => `slash://${path}`,
 }));
 
 vi.mock("../features/settings/appearance/AppearancePreferencesProvider", () => ({

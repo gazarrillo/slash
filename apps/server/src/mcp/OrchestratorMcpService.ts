@@ -1,4 +1,4 @@
-import { graphemePrefix } from "@t3tools/shared/graphemes";
+import { graphemePrefix } from "@slashtools/shared/graphemes";
 
 import {
   CommandId,
@@ -75,17 +75,17 @@ import {
   resolveProjectProviderInstanceEnabled,
   liveQuestionRequestIds,
   SECRET_REQUEST_UNSAVED_NOTE,
-} from "@t3tools/contracts";
-import { expandAssistantCitationsForProvider } from "@t3tools/shared/assistantCitations";
-import { getProviderOptionCurrentValue, withLegacyUltracodeEffort } from "@t3tools/shared/model";
-import { foldSearchText } from "@t3tools/shared/path";
-import { backgroundWorkHoldsCompletion } from "@t3tools/shared/orchestrationV2PendingBackgroundWork";
-import { runRanAfter } from "@t3tools/shared/orchestrationV2ThreadError";
-import { resolveProjectSettings } from "@t3tools/shared/projectSettings";
-import { resolveModelFavoriteSlug } from "@t3tools/shared/serverSettings";
-import { formatThreadLink } from "@t3tools/shared/threadLinks";
-import { threadPullRequestUpdatedAtMs } from "@t3tools/shared/threadPullRequests";
-import { fileChangeOperation } from "@t3tools/shared/toolActivity";
+} from "@slashtools/contracts";
+import { expandAssistantCitationsForProvider } from "@slashtools/shared/assistantCitations";
+import { getProviderOptionCurrentValue, withLegacyUltracodeEffort } from "@slashtools/shared/model";
+import { foldSearchText } from "@slashtools/shared/path";
+import { backgroundWorkHoldsCompletion } from "@slashtools/shared/orchestrationV2PendingBackgroundWork";
+import { runRanAfter } from "@slashtools/shared/orchestrationV2ThreadError";
+import { resolveProjectSettings } from "@slashtools/shared/projectSettings";
+import { resolveModelFavoriteSlug } from "@slashtools/shared/serverSettings";
+import { formatThreadLink } from "@slashtools/shared/threadLinks";
+import { threadPullRequestUpdatedAtMs } from "@slashtools/shared/threadPullRequests";
+import { fileChangeOperation } from "@slashtools/shared/toolActivity";
 import {
   normalizeThreadPullRequestKey,
   visibleThreadPullRequests,
@@ -112,7 +112,7 @@ import {
   delegatedTaskProgress,
   delegatedTaskReportRuns,
   monitorUpdateRunIds,
-} from "@t3tools/provider-core/server/subagentProjection";
+} from "@slashtools/provider-core/server/subagentProjection";
 import {
   DispatchModeLimit,
   type DispatchModeRefusal,
@@ -282,7 +282,7 @@ export interface OrchestratorMcpServiceShape {
 export class OrchestratorMcpService extends Context.Service<
   OrchestratorMcpService,
   OrchestratorMcpServiceShape
->()("t3/mcp/OrchestratorMcpService") {}
+>()("slash/mcp/OrchestratorMcpService") {}
 
 export const isThreadManagementError = Schema.is(ThreadManagementService.ThreadManagementError);
 

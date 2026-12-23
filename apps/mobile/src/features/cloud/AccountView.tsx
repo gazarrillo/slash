@@ -7,14 +7,14 @@ import {
 import { useEffect, useState } from "react";
 import { View } from "react-native";
 
-import { T3ConnectProfilePage } from "./T3ConnectProfilePage";
+import { SlashConnectProfilePage } from "./SlashConnectProfilePage";
 
 const USER_PROFILE_CUSTOM_PAGES = [
   {
-    path: "t3-connect",
+    path: "slash-connect",
     label: "Slash Connect",
     icon: "globe",
-    content: <T3ConnectProfilePage />,
+    content: <SlashConnectProfilePage />,
   },
 ] satisfies UserProfileCustomPage[];
 
@@ -29,7 +29,7 @@ export function AccountView(props: { readonly onClose: () => void }) {
 
   // Clerk reports sign-in and sign-out only through its auth store (the native views and the
   // Slash Connect page can each change it), so this follows that store.
-  // oxlint-disable-next-line t3code/no-unreasoned-state-sync -- closes the sheet when Clerk's auth store reports a sign-in or sign-out
+  // oxlint-disable-next-line slashcode/no-unreasoned-state-sync -- closes the sheet when Clerk's auth store reports a sign-in or sign-out
   useEffect(() => {
     if (shownSignedIn !== null && isLoaded && (isSignedIn === true) !== shownSignedIn) onClose();
   }, [isLoaded, isSignedIn, onClose, shownSignedIn]);

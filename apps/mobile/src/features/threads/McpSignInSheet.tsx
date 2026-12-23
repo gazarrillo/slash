@@ -5,15 +5,15 @@ import {
   type ProjectId,
   type ProviderThreadId,
   type ThreadId,
-} from "@t3tools/contracts";
-import { errorDisplayMessage } from "@t3tools/client-runtime/errors";
-import { writeAgentMcpServerOff } from "@t3tools/client-runtime/state/server";
-import { isT3McpServer } from "@t3tools/shared/agentTools";
+} from "@slashtools/contracts";
+import { errorDisplayMessage } from "@slashtools/client-runtime/errors";
+import { writeAgentMcpServerOff } from "@slashtools/client-runtime/state/server";
+import { isSlashMcpServer } from "@slashtools/shared/agentTools";
 import {
   type AtomCommandResult,
   isAtomCommandInterrupted,
   squashAtomCommandFailure,
-} from "@t3tools/client-runtime/state/runtime";
+} from "@slashtools/client-runtime/state/runtime";
 import * as Haptics from "expo-haptics";
 import { msg, T, useGT, useMessages } from "gt-react-native";
 import { useRef, useState } from "react";
@@ -84,7 +84,7 @@ export function McpSignInSheet(props: {
   // A server Slash gives agents is switched in Settings; the agent's own one is turned off.
   // Codex config overrides split keys on every dot, so a dotted name cannot be turned off there.
   const ownServer =
-    !gateway && settings != null && !isT3McpServer(settings, server) && !server.includes(".");
+    !gateway && settings != null && !isSlashMcpServer(settings, server) && !server.includes(".");
   const updateSettings = useAtomCommand(serverEnvironment.updateSettings, {
     label: "stop MCP sign-in notices",
     reportFailure: false,

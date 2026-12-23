@@ -1,30 +1,30 @@
 import {
   collectComposerModelMentions,
   type ComposerModelMentionOccurrence,
-} from "@t3tools/client-runtime/composer-model-mentions";
-import { pastedSecretReferenceFiles } from "@t3tools/client-runtime/secret-request";
-import { formatAttachmentSize } from "@t3tools/client-runtime/state/attachments";
-import type { ComposerContextRecord } from "@t3tools/contracts";
+} from "@slashtools/client-runtime/composer-model-mentions";
+import { pastedSecretReferenceFiles } from "@slashtools/client-runtime/secret-request";
+import { formatAttachmentSize } from "@slashtools/client-runtime/state/attachments";
+import type { ComposerContextRecord } from "@slashtools/contracts";
 import {
   assistantCitationLabel,
   collectAssistantCitations,
-} from "@t3tools/shared/assistantCitations";
-import { collectComposerContextReferences } from "@t3tools/shared/composerContextReferences";
+} from "@slashtools/shared/assistantCitations";
+import { collectComposerContextReferences } from "@slashtools/shared/composerContextReferences";
 import {
   collectComposerInlineTokens,
   composerMathRanges,
   type ComposerInlineToken,
-} from "@t3tools/shared/composerInlineTokens";
-import { imageMimeType } from "@t3tools/shared/image";
-import { resolveMarkdownFileIcon } from "@t3tools/shared/markdownFileIcon";
-import { markdownMathRanges } from "@t3tools/shared/markdownMath";
+} from "@slashtools/shared/composerInlineTokens";
+import { imageMimeType } from "@slashtools/shared/image";
+import { resolveMarkdownFileIcon } from "@slashtools/shared/markdownFileIcon";
+import { markdownMathRanges } from "@slashtools/shared/markdownMath";
 import {
   flattenThemeColor,
   isDarkThemeColor,
   themeAccentWithContrast,
-} from "@t3tools/shared/mobileTheme";
-import { fileDisplayName } from "@t3tools/shared/path";
-import { videoMimeType } from "@t3tools/shared/video";
+} from "@slashtools/shared/mobileTheme";
+import { fileDisplayName } from "@slashtools/shared/path";
+import { videoMimeType } from "@slashtools/shared/video";
 import { msg } from "gt-i18n";
 
 import { currentFormattingLocale, m as mNow, type MessageResolver } from "../../i18n/messages.ts";

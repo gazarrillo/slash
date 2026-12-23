@@ -112,11 +112,11 @@ describe("cloneUrlForProtocol", () => {
   });
 
   it("switches between scp-style SSH and HTTPS", () => {
-    expect(cloneUrlForProtocol("git@github.com:gazarrillo/slash-code.git", "https")).toBe(
-      "https://github.com/gazarrillo/slash-code.git",
+    expect(cloneUrlForProtocol("git@github.com:gazarrillo/slash.git", "https")).toBe(
+      "https://github.com/gazarrillo/slash.git",
     );
-    expect(cloneUrlForProtocol("https://github.com/gazarrillo/slash-code.git", "ssh")).toBe(
-      "git@github.com:gazarrillo/slash-code.git",
+    expect(cloneUrlForProtocol("https://github.com/gazarrillo/slash.git", "ssh")).toBe(
+      "git@github.com:gazarrillo/slash.git",
     );
     expect(cloneUrlForProtocol("ssh://git@gitlab.com/group/sub/repo.git", "https")).toBe(
       "https://gitlab.com/group/sub/repo.git",

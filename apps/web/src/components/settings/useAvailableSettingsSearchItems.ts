@@ -1,8 +1,8 @@
-import { hasToolsSettings } from "@t3tools/client-runtime/tools-settings";
+import { hasToolsSettings } from "@slashtools/client-runtime/tools-settings";
 import { useAtomValue } from "@effect/atom-react";
 import { useMessages } from "gt-react";
-import { hasFeatureFlag } from "@t3tools/client-runtime/state/server";
-import { AuthEnvironmentMaintainScope } from "@t3tools/contracts";
+import { hasFeatureFlag } from "@slashtools/client-runtime/state/server";
+import { AuthEnvironmentMaintainScope } from "@slashtools/contracts";
 
 import { usePrimaryCloudLinkState } from "~/cloud/cloudLinkState";
 import { hasCloudPublicConfig } from "~/cloud/publicConfig";

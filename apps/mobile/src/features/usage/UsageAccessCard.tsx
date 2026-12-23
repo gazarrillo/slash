@@ -1,16 +1,16 @@
-import { errorDisplayMessage } from "@t3tools/client-runtime/errors";
-import { resolveProviderInstanceDisplayName } from "@t3tools/client-runtime/state/provider-instance-display";
-import { usageAccessReadsLabel } from "@t3tools/client-runtime/state/usage-access";
+import { errorDisplayMessage } from "@slashtools/client-runtime/errors";
+import { resolveProviderInstanceDisplayName } from "@slashtools/client-runtime/state/provider-instance-display";
+import { usageAccessReadsLabel } from "@slashtools/client-runtime/state/usage-access";
 import {
   isAtomCommandInterrupted,
   squashAtomCommandFailure,
-} from "@t3tools/client-runtime/state/runtime";
+} from "@slashtools/client-runtime/state/runtime";
 import {
   withProviderUsageAccess,
   type EnvironmentId,
   type ProviderUsageAccess,
   type UsageAccessRequest,
-} from "@t3tools/contracts";
+} from "@slashtools/contracts";
 import { useAtomValue } from "@effect/atom-react";
 import { useGT, useMessages } from "gt-react-native";
 import { useState } from "react";

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Slash App Testing"
+  short_description: "Test web and desktop in Slash's Browser panel"
+  default_prompt: "Use $test-slash-app to verify the affected web or desktop flow through Slash's Browser panel."

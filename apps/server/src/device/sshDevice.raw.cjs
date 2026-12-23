@@ -1,4 +1,4 @@
-// oxlint-disable t3code/no-global-process-runtime -- The SSH host runs this script without Slash dependencies.
+// oxlint-disable slashcode/no-global-process-runtime -- The SSH host runs this script without Slash dependencies.
 const fs = require("node:fs");
 const path = require("node:path");
 const os = require("node:os");

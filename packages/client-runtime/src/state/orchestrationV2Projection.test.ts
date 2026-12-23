@@ -20,7 +20,7 @@ import {
   RunId,
   ThreadId,
   TurnItemId,
-} from "@t3tools/contracts";
+} from "@slashtools/contracts";
 import * as DateTime from "effect/DateTime";
 
 import {
@@ -120,7 +120,7 @@ describe("applyOrchestrationV2ProjectionEvent", () => {
   it("applies a compact PR sync without replacing other links or thread metadata", () => {
     const link = (number: number): ThreadPullRequestLink => ({
       host: "github.com",
-      repository: "gazarrillo/slash-code",
+      repository: "gazarrillo/slash",
       number,
       url: `https://github.com/pingdotgg/t3code/pull/${number}`,
       source: "manual",

@@ -12,19 +12,19 @@ Install the `slash` command to `~/.local/bin`:
 
 ```bash
 # macOS / Linux
-curl -fsSL https://raw.githubusercontent.com/gazarrillo/slash-code/main/scripts/install.sh | sh
+curl -fsSL https://raw.githubusercontent.com/gazarrillo/slash/main/scripts/install.sh | sh
 ```
 
 ```powershell
 # Windows (PowerShell)
-irm https://raw.githubusercontent.com/gazarrillo/slash-code/main/scripts/install.ps1 | iex
+irm https://raw.githubusercontent.com/gazarrillo/slash/main/scripts/install.ps1 | iex
 ```
 
-Set `T3CODE_CHANNEL=nightly` for nightly builds or `T3CODE_VERSION=<ver>` to pin a version. To try once without installing, run `npx slash-code@latest` (requires Node.js; always runs the latest stable release).
+Set `SLASHCODE_CHANNEL=nightly` for nightly builds or `SLASHCODE_VERSION=<ver>` to pin a version. To try once without installing, run `npx slash-code@latest` (requires Node.js; always runs the latest stable release).
 
 | Task                          | Command                                                                 |
 | ----------------------------- | ----------------------------------------------------------------------- |
-| Start server and open web app | `slash` (or `t3 ./my-project`)                                             |
+| Start server and open web app | `slash` (or `slash ./my-project`)                                             |
 | Start server without browser  | `slash serve`                                                              |
 | Set up remote access          | `slash up` ([Remote access](./remote-access.md))                           |
 | Run in the background         | `slash service install` ([Background service](./background-service.md))    |
@@ -36,32 +36,32 @@ If `slash` reports a server is already running, connect with `slash pair` or pas
 
 ### Intel Macs
 
-There is no standalone `slash` binary for Intel Macs—use the desktop app, or build a server from source with `vp` ([development runbook](https://github.com/gazarrillo/slash-code/blob/main/docs/operations/00_development.md#first-checkout)):
+There is no standalone `slash` binary for Intel Macs—use the desktop app, or build a server from source with `vp` ([development runbook](https://github.com/gazarrillo/slash/blob/main/docs/operations/00_development.md#first-checkout)):
 
 ```bash
-git clone https://github.com/gazarrillo/slash-code
-cd t3code && vp i && vp run build:desktop
+git clone https://github.com/gazarrillo/slash
+cd slashcode && vp i && vp run build:desktop
 node apps/server/dist/bin.mjs
 ```
 
 ## Desktop app
 
-Choose your installer on the [download page](https://github.com/gazarrillo/slash-code/releases) or install via a package manager:
+Choose your installer on the [download page](https://github.com/gazarrillo/slash/releases) or install via a package manager:
 
 | Platform                | Command                                                          |
 | ----------------------- | ---------------------------------------------------------------- |
-| macOS                   | `brew install --cask t3-code`                                    |
-| Windows                 | `winget install T3Tools.T3Code` or `scoop install extras/t3code` |
+| macOS                   | `brew install --cask slash-code`                                    |
+| Windows                 | `winget install SlashTools.SlashCode` or `scoop install extras/slashcode` |
 | Debian / Ubuntu         | `sudo apt install ./Slash-*.deb`                               |
-| Arch Linux              | `yay -S t3code-bin` (or `yay -S t3code-nightly-bin`)             |
-| Nix (flakes, Nix 2.30+) | `nix profile add github:NixOS/nixpkgs/nixos-unstable#t3code`     |
+| Arch Linux              | `yay -S slashcode-bin` (or `yay -S slashcode-nightly-bin`)             |
+| Nix (flakes, Nix 2.30+) | `nix profile add github:NixOS/nixpkgs/nixos-unstable#slashcode`     |
 
 If you haven't added the Extras bucket, run `scoop bucket add extras` before installing with Scoop.
 
 - **Ubuntu and Debian**: Install the `.deb` package. Slash asks for your password when it installs an update.
 - **Linux AppImage**: Make the file executable and run it directly (`chmod +x ./Slash-*.AppImage && ./Slash-*.AppImage`). Extracted copies cannot update themselves. If you already extracted the app, point your shortcut to the original AppImage. On Ubuntu or Debian, you can also install the `.deb` and use its launcher.
 - **Arch Linux**: Update AUR packages with your AUR helper (`yay -Syu`).
-- **NixOS / Home Manager**: Add `pkgs.t3code` to `environment.systemPackages` or `home.packages` (`t3code-desktop` launches the app; `slash` is included). Update via Nix rather than the in-app updater.
+- **NixOS / Home Manager**: Add `pkgs.slashcode` to `environment.systemPackages` or `home.packages` (`slashcode-desktop` launches the app; `slash` is included). Update via Nix rather than the in-app updater.
 
 ### The `slash` command
 
@@ -75,9 +75,9 @@ Select a WSL distro in **Settings → Sharing & access** to run agents and proje
 
 ## Mobile app
 
-Install from the [App Store](https://apps.apple.com/us/app/t3-code-remote-claude-more/id6787819824) or [Google Play](https://play.google.com/store/apps/details?id=io.github.gazarrillo.slashcode) (QR codes are also in **Settings → About → Mobile app**). The mobile app connects to a server on another machine via [remote access](./remote-access.md).
+Install from the [App Store](https://apps.apple.com/us/app/slash-code-remote-claude-more/id6787819824) or [Google Play](https://play.google.com/store/apps/details?id=io.github.gazarrillo.slashcode) (QR codes are also in **Settings → About → Mobile app**). The mobile app connects to a server on another machine via [remote access](./remote-access.md).
 
-- Store builds work with both Stable and Nightly servers. Optional Android beta APKs are under [Android beta releases](https://github.com/gazarrillo/slash-code/releases?q=android-beta-).
+- Store builds work with both Stable and Nightly servers. Optional Android beta APKs are under [Android beta releases](https://github.com/gazarrillo/slash/releases?q=android-beta-).
 - If the mobile app crashes on launch, open **Settings → Diagnostics** on the next launch to copy recent startup crash reports.
 
 ## Providers
@@ -106,21 +106,21 @@ Open **Settings → Providers** (web or desktop), select the environment, and en
 If a working CLI times out during Slash's readiness check, increase its probe deadline (in milliseconds) in the server's environment (or systemd override / `service.env`) and restart:
 
 ```bash
-T3CODE_CODEX_PROBE_TIMEOUT_MS=60000 T3CODE_CLAUDE_PROBE_TIMEOUT_MS=60000 slash serve
+SLASHCODE_CODEX_PROBE_TIMEOUT_MS=60000 SLASHCODE_CLAUDE_PROBE_TIMEOUT_MS=60000 slash serve
 ```
 
 | Provider     | Environment variable                   |
 | ------------ | -------------------------------------- |
-| Codex        | `T3CODE_CODEX_PROBE_TIMEOUT_MS`        |
-| Claude       | `T3CODE_CLAUDE_PROBE_TIMEOUT_MS`       |
-| Grok Build   | `T3CODE_CURSOR_PROBE_TIMEOUT_MS`       |
-| Antigravity  | `T3CODE_ANTIGRAVITY_PROBE_TIMEOUT_MS`  |
-| Kiro         | `T3CODE_KIRO_PROBE_TIMEOUT_MS`         |
-| fx           | `T3CODE_FX_PROBE_TIMEOUT_MS`           |
-| Pi           | `T3CODE_PI_PROBE_TIMEOUT_MS`           |
-| Muse Code    | `T3CODE_MUSE_PROBE_TIMEOUT_MS`         |
-| OpenCode     | `T3CODE_OPENCODE_PROBE_TIMEOUT_MS`     |
-| ACP Registry | `T3CODE_ACP_REGISTRY_PROBE_TIMEOUT_MS` |
+| Codex        | `SLASHCODE_CODEX_PROBE_TIMEOUT_MS`        |
+| Claude       | `SLASHCODE_CLAUDE_PROBE_TIMEOUT_MS`       |
+| Grok Build   | `SLASHCODE_CURSOR_PROBE_TIMEOUT_MS`       |
+| Antigravity  | `SLASHCODE_ANTIGRAVITY_PROBE_TIMEOUT_MS`  |
+| Kiro         | `SLASHCODE_KIRO_PROBE_TIMEOUT_MS`         |
+| fx           | `SLASHCODE_FX_PROBE_TIMEOUT_MS`           |
+| Pi           | `SLASHCODE_PI_PROBE_TIMEOUT_MS`           |
+| Muse Code    | `SLASHCODE_MUSE_PROBE_TIMEOUT_MS`         |
+| OpenCode     | `SLASHCODE_OPENCODE_PROBE_TIMEOUT_MS`     |
+| ACP Registry | `SLASHCODE_ACP_REGISTRY_PROBE_TIMEOUT_MS` |
 
 ## Next steps
 

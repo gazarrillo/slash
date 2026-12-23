@@ -1,5 +1,5 @@
 import type * as EffectAcpSchema from "effect-acp/compat";
-import type { ProviderApprovalOption, RuntimeMode } from "@t3tools/contracts";
+import type { ProviderApprovalOption, RuntimeMode } from "@slashtools/contracts";
 import type { KiroSettings } from "../settings.ts";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
@@ -12,13 +12,13 @@ import {
   unknownRecord,
   type AcpPermissionDisposition,
   type AcpRuntimePolicy,
-} from "@t3tools/provider-acp/server/clientPolicy";
-import type { AcpApprovalPresentation } from "@t3tools/provider-acp/server/adapter";
+} from "@slashtools/provider-acp/server/clientPolicy";
+import type { AcpApprovalPresentation } from "@slashtools/provider-acp/server/adapter";
 import {
   extractPermissionFilePaths,
   type AcpPermissionRequest,
-} from "@t3tools/provider-acp/server/runtimeModel";
-import * as AcpSessionRuntime from "@t3tools/provider-acp/server/AcpSessionRuntime";
+} from "@slashtools/provider-acp/server/runtimeModel";
+import * as AcpSessionRuntime from "@slashtools/provider-acp/server/AcpSessionRuntime";
 
 /**
  * Kiro's default engine is a v2 server this driver does not speak, so V3 is
@@ -29,7 +29,7 @@ const KIRO_ACP_ARGS = ["acp", "--agent-engine=v3", "--auth-method=cli"] as const
 
 /**
  * Kiro's `autopilot` session option. Off (Supervised), Kiro also asks the user
- * to review a turn's file changes before it ends. Sessions start "on", so T3
+ * to review a turn's file changes before it ends. Sessions start "on", so Slash
  * sets it from the thread's runtime mode.
  */
 export const KIRO_AUTOPILOT_CONFIG_ID = "autopilot";

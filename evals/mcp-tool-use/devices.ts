@@ -2,7 +2,7 @@
 /**
  * Slash's device tools over a case's world. McpHttpServer's device toolkit runs Slash's handlers on its
  * DeviceService, whose hosts are fakes holding the world's devices, so every result and error the
- * agent sees is T3's. Launcher files go to a file system that keeps nothing.
+ * agent sees is Slash's. Launcher files go to a file system that keeps nothing.
  */
 import * as NodeCrypto from "node:crypto";
 import * as NodeFS from "node:fs";
@@ -18,8 +18,8 @@ import {
   LOCAL_DEVICE_HOST_LABEL,
   ProviderInstanceId,
   ThreadId,
-} from "@t3tools/contracts";
-import * as HostProcess from "@t3tools/shared/HostProcess";
+} from "@slashtools/contracts";
+import * as HostProcess from "@slashtools/shared/HostProcess";
 import * as ByteSize from "effect/ByteSize";
 import * as Context from "effect/Context";
 import * as Digest from "effect/crypto/Digest";
@@ -30,7 +30,7 @@ import * as Option from "effect/Option";
 import * as Path from "effect/Path";
 import * as References from "effect/References";
 import * as Schema from "effect/Schema";
-// oxlint-disable-next-line t3code/no-raw-mcp-registration -- the eval calls the device tools McpHttpServer registered and registers none.
+// oxlint-disable-next-line slashcode/no-raw-mcp-registration -- the eval calls the device tools McpHttpServer registered and registers none.
 import { McpSchema, McpServer } from "effect/ai";
 
 import * as ServerConfig from "../../apps/server/src/config.ts";
@@ -93,7 +93,7 @@ export interface AgentDeviceOwner {
   readonly session: string;
 }
 
-/** One sample's device tools, answered by T3. */
+/** One sample's device tools, answered by Slash. */
 export interface DeviceTools {
   /** Runs one call as Slash does. A `failure` is raised in Slash's DeviceService during the call. */
   readonly call: (
@@ -538,7 +538,7 @@ const decodeDeviceError = Schema.decodeUnknownOption(DeviceError);
 export const deviceFailure = (mock: unknown) => Option.getOrUndefined(decodeDeviceError(mock));
 
 const Injected = Context.Reference<DeviceError | undefined>(
-  "@t3tools/evals/mcp-tool-use/devices/Injected",
+  "@slashtools/evals/mcp-tool-use/devices/Injected",
   { defaultValue: () => undefined },
 );
 const failing = <A, R>(effect: Effect.Effect<A, DeviceError, R>) =>
