@@ -213,7 +213,7 @@ describe("DesktopLinuxUrlHandler", () => {
     for (const dir of ["/home/alice/Applications", '/home/al ice/My "100%" $Apps\\x']) {
       const previous = dir + "/" + from;
       const previousEntry = DesktopLinuxUrlHandler.renderUrlHandlerDesktopEntry({
-        displayName: "Slash (Beta)",
+        displayName: "Slash",
         execTarget: previous,
         scheme: "slash-code",
       });
@@ -304,7 +304,7 @@ describe("DesktopLinuxUrlHandler", () => {
     const execPath = process.execPath;
 
     return Effect.gen(function* () {
-      process.execPath = "/opt/Slash (Beta)/slashcode";
+      process.execPath = "/opt/Slash/slashcode";
       yield* runRegister(recorded, { environment: { appImagePath: Option.none() } });
 
       // xdg-open's generic path takes the first Exec word without unquoting it.

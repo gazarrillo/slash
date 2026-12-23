@@ -6,7 +6,7 @@ Slash runs coding agents on your computer (or server) and lets you control them 
 
 You need at least one installed, authenticated coding agent (provider) before starting a thread. You can launch Slash first and set up providers from the [Welcome page](./welcome-page.md) or **Settings → Providers**.
 
-> Slash has no published release yet, so the installers below do not work until the first one is on the [releases page](https://github.com/gazarrillo/slash/releases). Until then, build it from source with the steps under [Intel Macs](#intel-macs), which work on any computer.
+> The [releases page](https://github.com/gazarrillo/slash/releases) has a [desktop app](#desktop-app) for Macs with Apple silicon. There is no build for Windows, Linux or Intel Macs yet, and the command line installers below do not work yet. On those, build Slash from source with the steps under [Intel Macs](#intel-macs), which work on any computer.
 
 ## Command line
 
@@ -49,6 +49,8 @@ node apps/server/dist/bin.mjs
 ## Desktop app
 
 Choose your installer on the [download page](https://github.com/gazarrillo/slash/releases). Slash is not in Homebrew, winget, Scoop, the AUR or Nix; a package with its name there is not ours.
+
+- **Mac**: Open the `.dmg` and drag Slash into Applications. The app is not notarized by Apple, so macOS blocks it the first time. Try to open it once, then choose **System Settings → Privacy & Security → Open Anyway**. It cannot update itself; download new versions from the releases page.
 
 - **Ubuntu and Debian**: Install the `.deb` package. Slash asks for your password when it installs an update.
 - **Linux AppImage**: Make the file executable and run it directly (`chmod +x ./Slash-*.AppImage && ./Slash-*.AppImage`). Extracted copies cannot update themselves. If you already extracted the app, point your shortcut to the original AppImage. On Ubuntu or Debian, you can also install the `.deb` and use its launcher.

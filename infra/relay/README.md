@@ -146,7 +146,7 @@ GitHub environment) and runs `test:live` against it before deploying `prod`. Sta
 release builds both resolve their static public config from the `production` GitHub environment.
 Labeling a same-repository PR `relay:preview` deploys a `pr-<number>` stage, verifies it with
 `test:live`, and the cleanup workflow tears it down; see
-[`relay-preview.yml`](../../.github/workflows/relay-preview.yml). Developers can deploy personal
+`relay-preview.yml`. Developers can deploy personal
 non-production stages locally with any stage name other than `prod`.
 
 The repository must define these Actions variables shared by relay deployments:

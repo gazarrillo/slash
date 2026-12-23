@@ -8,6 +8,10 @@ Slash runs Claude Code, Codex, OpenCode and any [ACP](./docs/user/providers-acp.
 
 > **Slash is an unofficial fork of [T3 Code](https://github.com/pingdotgg/t3code).** It is not affiliated with, endorsed by, or maintained by T3 Tools, Inc.
 
+## Download
+
+Get the Mac app (Apple silicon) from the [releases page](https://github.com/gazarrillo/slash/releases/latest). It is not notarized by Apple, so macOS blocks it the first time: try to open it once, then choose **System Settings → Privacy & Security → Open Anyway**.
+
 ## Run it from source
 
 Install [Vite+](https://viteplus.dev/guide/), then:

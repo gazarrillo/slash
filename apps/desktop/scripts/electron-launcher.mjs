@@ -13,7 +13,7 @@ const repoRoot = NodePath.resolve(desktopDir, "..", "..");
 const devBundleIdSuffix = NodePath.basename(repoRoot)
   .toLowerCase()
   .replaceAll(/[^a-z0-9]+/g, "");
-const APP_DISPLAY_NAME = isDevelopment ? "Slash (Dev)" : "Slash (Beta)";
+const APP_DISPLAY_NAME = isDevelopment ? "Slash (Dev)" : "Slash";
 const APP_BUNDLE_ID = isDevelopment
   ? `io.github.gazarrillo.slashcode.dev.${devBundleIdSuffix || "local"}`
   : "io.github.gazarrillo.slashcode";

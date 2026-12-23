@@ -57,5 +57,4 @@ Turn on **Automatically update provider CLIs** in **Settings → Providers → A
   1. Stop the service: `systemctl --user stop slashcode`.
   2. Copy the database file that the message names, with any `-wal` and `-shm` files beside it. For the default Slash home: `mkdir -m 700 ~/slash-backup && cp ~/.slash/userdata/statev2.sqlite* ~/slash-backup/`. Versions before 0.1.0 use `state.sqlite` instead of `statev2.sqlite`.
   3. Run the command from the message (`slash update --yes --base-dir <Slash home>`). It returns right away and the service finishes the upgrade; follow "Upgrading database (N of M)" in `userdata/logs/boot-service.log` in that Slash home. If the upgrade is interrupted, finished steps are kept and only the interrupted one starts over. Later updates can run from the app again, however long the database upgrade takes.
-- **macOS Alpha → Beta**: Open `/Applications/Slash (Beta).app` manually and re-pin it to the Dock.
 - **Desktop won't start?** If the recovery window reports an incompatible migration history, use the build that last wrote to the database or install a compatible update. Select **Update** if available or **Copy details** for a bug report.
