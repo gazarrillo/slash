@@ -51,7 +51,7 @@ type Observe = (
       ]
 ) => void;
 
-export class HistoryReads extends Context.Reference<Observe | null>("slash/diagnostics/HistoryReads", {
+export class HistoryReads extends Context.Reference<Observe | null>("slash-code/diagnostics/HistoryReads", {
   defaultValue: () => null,
 }) {}
 

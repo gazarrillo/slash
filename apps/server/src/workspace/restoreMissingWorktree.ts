@@ -472,7 +472,7 @@ export class ThreadWorktreeRestore extends Context.Service<
       options: { readonly recreated: boolean },
     ) => Effect.Effect<A | undefined, E, R>;
   }
->()("slash/workspace/restoreMissingWorktree/ThreadWorktreeRestore") {}
+>()("slash-code/workspace/restoreMissingWorktree/ThreadWorktreeRestore") {}
 
 // Turn start restores under the same lease, so concurrent restores see each other's worktree.
 export const layerThreadWorktreeRestore = Layer.effect(

@@ -92,7 +92,7 @@ export class BackgroundCompactions extends Context.Service<
       predicate: (source: BackgroundCompactionSource | BackgroundCompactionStart) => boolean,
     ) => Effect.Effect<ReadonlyArray<Entry>>;
   }
->()("slash/orchestration-v2/BackgroundCompactionService/BackgroundCompactions") {}
+>()("slash-code/orchestration-v2/BackgroundCompactionService/BackgroundCompactions") {}
 
 const sourceOf = (entry: Entry): BackgroundCompactionSource | BackgroundCompactionStart =>
   entry.state === "starting" || entry.state === "preparing" ? entry.source : entry;

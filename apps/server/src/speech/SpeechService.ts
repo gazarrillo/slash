@@ -173,7 +173,7 @@ const DEFAULT_STREAM_WIRE: SpeechStreamWire = { audioEncoding: "float32", partia
 export const NativeSpeechRuntime = Context.Reference<{
   readonly loadNativeSpeechModel: typeof loadNativeSpeechModel;
   readonly listNativeSpeechGpuDevices: typeof listNativeSpeechGpuDevices;
-}>("slash/speech/NativeSpeechRuntime", {
+}>("slash-code/speech/NativeSpeechRuntime", {
   defaultValue: () => ({
     loadNativeSpeechModel,
     listNativeSpeechGpuDevices,
@@ -211,7 +211,7 @@ export class SpeechService extends Context.Service<
       timeout: SpeechModelUnloadTimeout,
     ) => Effect.Effect<EnvironmentSpeechStatus, SpeechError>;
   }
->()("slash/speech/SpeechService") {}
+>()("slash-code/speech/SpeechService") {}
 
 const countCue = (text: string, cue: string) => {
   if (!cue) return 0;

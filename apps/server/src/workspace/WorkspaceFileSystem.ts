@@ -59,7 +59,7 @@ const realpathWithFallback = (target: string) =>
   });
 
 export const Realpath = Context.Reference<(target: string) => Promise<string>>(
-  "slash/workspace/WorkspaceFileSystem/Realpath",
+  "slash-code/workspace/WorkspaceFileSystem/Realpath",
   {
     defaultValue: () => realpathWithFallback,
   },
@@ -175,7 +175,7 @@ export class WorkspaceFileSystem extends Context.Service<
       | KnownWorkspaces.UnknownWorkspaceError
     >;
   }
->()("slash/workspace/WorkspaceFileSystem") {}
+>()("slash-code/workspace/WorkspaceFileSystem") {}
 
 const UTF8_BOM = "\uFEFF";
 

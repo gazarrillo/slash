@@ -668,7 +668,7 @@ export class ThreadSearch extends Context.Service<
       readonly messageThreadIds: ReadonlyArray<ThreadId>;
     }) => Effect.Effect<ReadonlyArray<ThreadId>, ThreadSearchError>;
   }
->()("slash/orchestration-v2/ThreadSearch") {}
+>()("slash-code/orchestration-v2/ThreadSearch") {}
 
 // Title rows a client gets per search: the best ones, since a common word can match every thread.
 // Each message hit gets its row: lists show every hit, and the search already caps the hits.

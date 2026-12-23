@@ -42,7 +42,7 @@ import { withoutParentSpan } from "../serverActivation.ts";
 
 export const ProcessGroupSignaler = Context.Reference<
   (pgid: number, signal: "SIGTERM" | "SIGKILL") => void
->("slash/preview/PortScanner/ProcessGroupSignaler", {
+>("slash-code/preview/PortScanner/ProcessGroupSignaler", {
   defaultValue: () => signalProcessGroup,
 });
 
@@ -91,7 +91,7 @@ export class PortDiscovery extends Context.Service<
      */
     readonly hasAgentServerForThreads: (threadIds: ReadonlySet<ThreadId>) => Effect.Effect<boolean>;
   }
->()("slash/preview/PortScanner/PortDiscovery") {}
+>()("slash-code/preview/PortScanner/PortDiscovery") {}
 
 /**
  * Agents launch with this set to their thread, and every job they start inherits it, so a

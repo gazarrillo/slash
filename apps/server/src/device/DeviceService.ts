@@ -299,7 +299,7 @@ export class DeviceService extends Context.Service<
       idle: Effect.Effect<boolean>,
     ) => Effect.Effect<boolean, DeviceError>;
   }
->()("slash/device/DeviceService") {}
+>()("slash-code/device/DeviceService") {}
 
 // Opening one pool model or AVD twice gives two devices; then the opened-as id names neither.
 const sessionsOpenedBy = (sessions: ReadonlyArray<DeviceSession>, deviceId: DeviceId) => {

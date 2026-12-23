@@ -125,7 +125,7 @@ export const isAliasOfUpstreamHead = (
   (branch.endsWith(`/${upstreamBranch}`) && upstreamRef.endsWith(`/${branch}`));
 const gitProcesses = Semaphore.makeUnsafe(8);
 const reviewDiffGitProcesses = Semaphore.makeUnsafe(4);
-const ReviewDiffGitWork = Context.Reference<boolean>("slash/vcs/ReviewDiffGitWork", {
+const ReviewDiffGitWork = Context.Reference<boolean>("slash-code/vcs/ReviewDiffGitWork", {
   defaultValue: () => false,
 });
 const backgroundGitProcesses = Semaphore.makeUnsafe(2);

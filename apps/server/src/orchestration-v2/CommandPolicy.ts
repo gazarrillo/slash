@@ -21,7 +21,7 @@ import * as Layer from "effect/Layer";
 import * as Schema from "effect/Schema";
 
 export const CanRememberProjectApproval = Context.Reference<boolean>(
-  "slash/orchestration-v2/CanRememberProjectApproval",
+  "slash-code/orchestration-v2/CanRememberProjectApproval",
   { defaultValue: () => false },
 );
 
@@ -336,7 +336,7 @@ export interface CommandPolicyV2Shape {
 }
 
 export class CommandPolicyV2 extends Context.Service<CommandPolicyV2, CommandPolicyV2Shape>()(
-  "slash/orchestration-v2/CommandPolicy/CommandPolicyV2",
+  "slash-code/orchestration-v2/CommandPolicy/CommandPolicyV2",
 ) {}
 
 function unsupported(

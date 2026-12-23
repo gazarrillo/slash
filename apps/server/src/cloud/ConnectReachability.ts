@@ -276,7 +276,7 @@ const canOpenTcp = (host: string, port: number) =>
 
 export const TcpConnector = Context.Reference<
   (host: string, port: number) => Effect.Effect<boolean>
->("slash/cloud/ConnectReachability/TcpConnector", {
+>("slash-code/cloud/ConnectReachability/TcpConnector", {
   defaultValue: () => canOpenTcp,
 });
 
@@ -299,7 +299,7 @@ export class ConnectReachability extends Context.Service<
       tunnel: CheckedTunnel,
     ) => Effect.Effect<Option.Option<EnvironmentConnectReachability>>;
   }
->()("slash/cloud/ConnectReachability") {}
+>()("slash-code/cloud/ConnectReachability") {}
 
 const make = Effect.gen(function* () {
   const runtime = yield* ManagedEndpointRuntime.CloudManagedEndpointRuntime;

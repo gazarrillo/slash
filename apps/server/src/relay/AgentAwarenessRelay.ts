@@ -69,7 +69,7 @@ export class AgentAwarenessRelay extends Context.Service<
     readonly forgetLink: Effect.Effect<void>;
     readonly start: () => Effect.Effect<void, never, Scope.Scope>;
   }
->()("slash/relay/AgentAwarenessRelay") {}
+>()("slash-code/relay/AgentAwarenessRelay") {}
 
 function eventThreadId(event: OrchestrationV2DomainEvent): ThreadId {
   return event.threadId;

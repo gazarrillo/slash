@@ -46,7 +46,7 @@ export class RunFinalizationObserver extends Context.Reference<{
     readonly threadId: ThreadId;
     readonly cwds: ReadonlyArray<string>;
   }) => Effect.Effect<void>;
-}>("slash/orchestration-v2/RunFinalizationObserver", {
+}>("slash-code/orchestration-v2/RunFinalizationObserver", {
   defaultValue: () => ({
     refresh: () => Effect.void,
     refreshAfterTurn: () => Effect.void,
@@ -63,7 +63,7 @@ export class RunFinalizationService extends Context.Service<
       readonly scopeId: CheckpointScopeId;
     }) => Effect.Effect<void, RunFinalizationError>;
   }
->()("slash/orchestration-v2/RunFinalizationService") {}
+>()("slash-code/orchestration-v2/RunFinalizationService") {}
 
 const make = Effect.gen(function* () {
   const checkpointCapture = yield* CheckpointCapture.CheckpointCaptureServiceV2;

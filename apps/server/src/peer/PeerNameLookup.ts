@@ -30,7 +30,7 @@ export interface PeerNameResolver {
 
 /** Replaces the worker process. Tests set it to hold a lookup the way a slow resolver does. */
 export const Resolver = Context.Reference<PeerNameResolver | undefined>(
-  "slash/peer/PeerNameLookup/Resolver",
+  "slash-code/peer/PeerNameLookup/Resolver",
   { defaultValue: () => undefined },
 );
 

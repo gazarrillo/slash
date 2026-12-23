@@ -886,7 +886,7 @@ export class BootService extends Context.Service<
     readonly uninstall: Effect.Effect<boolean, BootServiceError>;
     readonly status: Effect.Effect<BootServiceStatus, BootServiceError>;
   }
->()("slash/cloud/bootService") {}
+>()("slash-code/cloud/bootService") {}
 
 export interface BootServiceHost {
   readonly execPath: string;

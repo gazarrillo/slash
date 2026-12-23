@@ -148,7 +148,7 @@ export const validateAttachmentUploadToken = Effect.fn("AttachmentUpload.validat
 const LARGE_UPLOAD_FREE_SPACE_RESERVE_BYTES = 1024 * 1024 * 1024;
 
 export const FreeDiskBytes = Context.Reference<(directory: string) => Effect.Effect<number>>(
-  "slash/assets/AttachmentUpload/FreeDiskBytes",
+  "slash-code/assets/AttachmentUpload/FreeDiskBytes",
   {
     defaultValue: () => (directory) =>
       Effect.promise(() =>

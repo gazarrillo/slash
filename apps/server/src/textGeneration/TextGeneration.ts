@@ -38,7 +38,7 @@ export type {
 } from "@slashtools/provider-core/server/textGeneration";
 
 export class TextGeneration extends Context.Service<TextGeneration, ProviderTextGeneration>()(
-  "slash/textGeneration/TextGeneration",
+  "slash-code/textGeneration/TextGeneration",
 ) {}
 
 type TextGenerationOp =

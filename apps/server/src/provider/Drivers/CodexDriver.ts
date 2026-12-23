@@ -186,7 +186,7 @@ export type CodexDriverEnv =
 
 export const CodexHomeParentWatcher = Context.Reference<
   (path: string, ready: Deferred.Deferred<void>) => Stream.Stream<unknown, unknown>
->("slash/provider/Drivers/CodexDriver/CodexHomeParentWatcher", {
+>("slash-code/provider/Drivers/CodexDriver/CodexHomeParentWatcher", {
   defaultValue: () => watchDirectoryEntry,
 });
 

@@ -57,7 +57,7 @@ interface Sample {
 export class CodexSampleUsage extends Context.Service<
   CodexSampleUsage,
   { readonly record: (sample: Sample) => Effect.Effect<void, CodexSampleUsageWriteError> }
->()("slash/usage/CodexSampleUsage") {}
+>()("slash-code/usage/CodexSampleUsage") {}
 
 const make = Effect.gen(function* () {
   const fs = yield* FileSystem.FileSystem;

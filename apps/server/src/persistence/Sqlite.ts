@@ -25,7 +25,7 @@ import * as ServerOwnership from "../serverOwnership.ts";
 const WAL_SIZE_LIMIT_BYTES = 128 * 1024 * 1024;
 
 export const SqliteClientLayer = Context.Reference<typeof NodeSqliteClient.layer>(
-  "slash/persistence/Sqlite/SqliteClientLayer",
+  "slash-code/persistence/Sqlite/SqliteClientLayer",
   { defaultValue: () => NodeSqliteClient.layer },
 );
 

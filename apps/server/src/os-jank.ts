@@ -54,12 +54,12 @@ const LOGIN_SHELL_ENV_NAMES = [
 const LOGIN_SHELL_TIMEOUT = Duration.seconds(5);
 const SLOW_LOGIN_SHELL_TIMEOUT = Duration.seconds(20);
 
-export const PosixShellProbe = Context.Reference<PosixProbe>("slash/os-jank/PosixShellProbe", {
+export const PosixShellProbe = Context.Reference<PosixProbe>("slash-code/os-jank/PosixShellProbe", {
   defaultValue: () => runPosixProbe,
 });
 
 export const PosixAccountShell = Context.Reference<() => string | undefined>(
-  "slash/os-jank/PosixAccountShell",
+  "slash-code/os-jank/PosixAccountShell",
   { defaultValue: () => readUserLoginShell },
 );
 

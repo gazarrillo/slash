@@ -388,7 +388,7 @@ export class DelegateLaunches extends Context.Service<
     ) => Effect.Effect<void>;
     readonly finish: (attemptId: RunAttemptId, succeeded: boolean) => Effect.Effect<void>;
   }
->()("slash/orchestration-v2/DelegateLaunches") {}
+>()("slash-code/orchestration-v2/DelegateLaunches") {}
 
 const make = Effect.gen(function* () {
   const instances = yield* ProviderInstanceRegistry.ProviderInstanceRegistry;

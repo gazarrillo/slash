@@ -40,7 +40,7 @@ export class PendingSettleScripts extends Context.Service<
     /** Whether the table still queues it: a workspace move deletes the row in its own write. */
     readonly isPersisted: (threadId: ThreadId) => Effect.Effect<boolean, SqlError.SqlError>;
   }
->()("slash/orchestration-v2/PendingSettleScripts") {}
+>()("slash-code/orchestration-v2/PendingSettleScripts") {}
 
 const make = Effect.gen(function* () {
   const sql = yield* SqlClient.SqlClient;

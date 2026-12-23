@@ -113,7 +113,7 @@ interface ServerBrowserContextsFactory {
 }
 
 export const ServerBrowserContextsProvider = Context.Reference<ServerBrowserContextsFactory>(
-  "slash/preview/ServerBrowser/ServerBrowserContextsProvider",
+  "slash-code/preview/ServerBrowser/ServerBrowserContextsProvider",
   {
     defaultValue: () => ({
       create: (options) => new ServerBrowserContexts(options),
@@ -356,7 +356,7 @@ export class ServerBrowser extends Context.Service<
 
     readonly profileReporter: Effect.Effect<ProfileReporter, never, Scope.Scope>;
   }
->()("slash/preview/ServerBrowser") {}
+>()("slash-code/preview/ServerBrowser") {}
 
 interface ViewerState {
   readonly id: string;
