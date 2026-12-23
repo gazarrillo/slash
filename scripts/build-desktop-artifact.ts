@@ -4,6 +4,7 @@
 import * as NodeFSP from "node:fs/promises";
 import * as NodeCrypto from "node:crypto";
 import * as NodeModule from "node:module";
+import * as NodeOS from "node:os";
 import { macOfficeUnpackPatterns } from "./lib/mac-update-assets.ts";
 // plist is CommonJS; Node cannot load its named exports from an ES module.
 import Plist from "plist";
@@ -2514,6 +2515,16 @@ export const stageResourceMonitor = Effect.fn("stageResourceMonitor")(function* 
         ChildProcess.make(spawnCommand.command, spawnCommand.args, {
           cwd: input.repoRoot,
           shell: spawnCommand.shell,
+          extendEnv: true,
+          env: {
+            CARGO_ENCODED_RUSTFLAGS: [
+              "-Cstrip=symbols",
+              ...(input.platform === "win" ? ["-Ctarget-feature=+crt-static"] : []),
+              `--remap-path-prefix=${NodeOS.homedir()}=~`,
+              `--remap-path-prefix=${input.repoRoot}=.`,
+              `--remap-path-prefix=${process.env.CARGO_HOME ?? path.join(NodeOS.homedir(), ".cargo")}=/cargo`,
+            ].join("\x1f"),
+          },
         }),
         {
           label: `cargo build resource monitor (${rustTarget})`,
