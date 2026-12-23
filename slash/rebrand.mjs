@@ -276,6 +276,9 @@ const spots = {
   ],
   "docs/operations/00_development.md": [drop(/## Forge mirror \(optional\)\n[\s\S]*?(?=## )/)],
   "apps/mobile/README.md": [[/^> To install the released app[^\n]*?This guide/m, `> ${name} has no App Store or Google Play app yet. This guide`]],
+  // Rule names use the plugin's name as their prefix, so both must take the same spelling.
+  "oxlint-plugin-t3code/index.ts": [[/name: "slash-code"/, 'name: "t3code"']],
+  "oxlint-plugin-t3code/test/utils.ts": [[/name: "slash-code"/, 'name: "t3code"']],
   "docs/user/faq.md": [
     [/(## How do I use \w+ on my phone\?\n\n)[^\n]*/, `$1Open the web app in your phone's browser with a pairing link. The phone is a remote control: your host computer runs the agents and must stay on. See [Remote access](./remote-access.md).`],
     [/covers source code only—not[\s\S]*?\[TRADEMARK\.md\]\([^)]*\)\./, `covers it. ${name} is itself an unofficial fork of [T3 Code](https://github.com/pingdotgg/t3code) and is not affiliated with T3 Tools, Inc.`],
