@@ -74,6 +74,7 @@ const text = [
   [/T3-Connect\b/g, `${name}-Connect`],
   [/T3[\s\u00a0]+Codes?\b/g, name],
   [/T3-Code\b/g, name],
+  [/(?<=["'`]|Use )julius\//g, "alex/"],
   [/T3%20Code\b/g, encodeURIComponent(name)],
   [/T3 code\b/g, name],
   [/(?<=aria-label="|accessibilityLabel="|app: ")T3(?=")/g, name],
@@ -262,6 +263,31 @@ const spots = {
   ],
 };
 
+// Everything else named after upstream: packages, settings, tools, identifiers and file names.
+// `t3` always becomes `slash` in place, so names that matched before still match and none collide.
+// Kept: the credit to T3 Code, links to it, other T3 products, and names inside third-party binaries.
+const KEEP =
+  /T3[\s\u00a0]+(?:Code|Tools|Chat)\b|pingdotgg\/t3code|\bt3\.(?:chat|gg)\b|-t3\.\d[\w.-]*|\bt3_write_pty\b/;
+const UPSTREAM_NAME = new RegExp(
+  `(${KEEP.source})|((?:[\\w-]+\\.)*)\\bt3\\.codes\\b|(?<![A-Z])T3(?![0-9])|(?:(?<![A-Za-z0-9])|(?<=\\\\[nrt]))t3(?![0-9])`,
+  "g",
+);
+const ownHost = hostedAppHost.replace(/^app\./, "");
+const deep = (value) => {
+  // Numbered names (t1, t2, t3) are not the product.
+  const numbered = { t3: /\bt[1245]\b/.test(value), T3: /\bT[1245]\b/.test(value) };
+  return value.replace(UPSTREAM_NAME, (match, keep, host, offset) => {
+    if (keep) return match;
+    if (host !== undefined) return host + ownHost;
+    const before = value[offset - 1] ?? "";
+    const rest = value.slice(offset + 2, offset + 6);
+    if (numbered[match] && !/[\w-]/.test(before) && !/^[\w-]/.test(rest)) return match;
+    if (match === "t3") return name.toLowerCase();
+    const upper = /^(_[A-Z]|CODE)/.test(rest) || /[A-Z]_$/.test(value.slice(Math.max(0, offset - 2), offset));
+    return upper ? name.toUpperCase() : name;
+  });
+};
+
 const isBinary = (buffer) => buffer.subarray(0, 8000).includes(0);
 const apply = (value, rules) => rules.reduce((out, [from, to]) => out.replace(from, to), value);
 const isCatalog = (file) => /^apps\/\w+\/src\/i18n\/translations\/[\w-]+\.json$/.test(file);
@@ -279,7 +305,6 @@ for (const file of files) {
     .replaceAll("15.5309 37 94.3941 56.96", "32.17 37 61.13 56.96")
     .replaceAll("94.3941 / 56.96", "61.13 / 56.96");
   after = apply(after, npmText);
-  if (/\/i18n\/translations\//.test(file)) after = after.replace(/T3 Tools/g, name);
   if (CLI_FILES.test(file)) after = apply(after, cliText);
   after = apply(after, text);
   if (/\.test\.tsx?$/.test(file)) after = apply(after, testText);
@@ -336,7 +361,7 @@ for (const file of files) {
   for (const match of source.matchAll(/\bcontext[:=]\s*"([^"]+)"/g)) contexts.push(match[1]);
 }
 const uniqueContexts = [...new Set(contexts)];
-const rebrandValue = (value) => apply(value, text).replace(/("c": )"t3"/g, `$1"${cli}"`);
+const rebrandValue = (value) => deep(apply(value, text)).replaceAll("T3 Tools", name);
 const unresolved = [];
 for (const app of ["web", "mobile", "desktop"]) {
   const dir = path.join(root, `apps/${app}/src/i18n/translations`);
@@ -351,7 +376,7 @@ for (const app of ["web", "mobile", "desktop"]) {
     for (const format of ["MESSAGE_TREE", "JSX"]) {
       const context = uniqueContexts.find((candidate) => hash(source, candidate, format) === key);
       if (context !== undefined || hash(source, undefined, format) === key) {
-        next = hash(newEntries[key], context, format);
+        next = hash(newEntries[key], context && deep(apply(context, text)), format);
         break;
       }
     }
@@ -381,6 +406,56 @@ for (const overlay of ["files", "assets"]) {
   const from = path.join(here, overlay);
   if (fs.existsSync(from)) fs.cpSync(from, root, { recursive: true });
 }
+
+
+// The deep rename runs last, over upstream's files and our own.
+const LOCKED = /^(slash\/|\.repos\/|third-party-licenses|(?:.*\/)?LICENSE$|native\/libghostty-vt\/|apps\/server\/schema\/)/;
+const all = git("ls-files", "-z", "--cached", "--others", "--exclude-standard").split("\0");
+const patchHashes = [];
+const sha256 = (value) => createHash("sha256").update(value).digest("hex");
+for (const file of new Set(all)) {
+  if (!file || LOCKED.test(file)) continue;
+  const full = path.join(root, file);
+  const stat = fs.lstatSync(full, { throwIfNoEntry: false });
+  if (!stat) continue;
+  if (stat.isSymbolicLink()) {
+    const target = fs.readlinkSync(full);
+    if (deep(target) !== target) {
+      fs.unlinkSync(full);
+      fs.symlinkSync(deep(target), full);
+    }
+  } else if (stat.isFile()) {
+    const buffer = fs.readFileSync(full);
+    if (!isBinary(buffer) && file !== "pnpm-lock.yaml") {
+      const before = buffer.toString("utf8");
+      const byLine = (test) =>
+        before.split("\n").map((line) => (test(line) ? deep(line) : line)).join("\n");
+      const after = file.startsWith("patches/")
+        ? byLine((line) => /^\+(?!\+\+ )/.test(line)) // context lines must still match the package
+        : file.endsWith("Cargo.lock")
+          ? byLine((line) => !line.startsWith("checksum"))
+          : deep(before);
+      if (after !== before) {
+        fs.writeFileSync(full, after);
+        if (file.startsWith("patches/")) patchHashes.push([sha256(before), sha256(after)]);
+      }
+    }
+  }
+  const next = path.join(root, deep(file));
+  if (next !== full) {
+    fs.mkdirSync(path.dirname(next), { recursive: true });
+    fs.renameSync(full, next);
+    for (let dir = path.dirname(full); fs.readdirSync(dir).length === 0; dir = path.dirname(dir)) fs.rmdirSync(dir);
+  }
+}
+const lock = path.join(root, "pnpm-lock.yaml");
+let locked = fs
+  .readFileSync(lock, "utf8")
+  .split("\n")
+  .map((line) => (line.includes("integrity:") ? line : deep(line)))
+  .join("\n");
+for (const [from, to] of patchHashes) locked = locked.replaceAll(from, to);
+fs.writeFileSync(lock, locked);
 
 console.log(`Rebranded ${changed} files.`);
 if (unresolved.length > 0) {
