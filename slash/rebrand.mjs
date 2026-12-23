@@ -74,7 +74,7 @@ const text = [
   [/T3-Connect\b/g, `${name}-Connect`],
   [/T3[\s\u00a0]+Codes?\b/g, name],
   [/T3-Code\b/g, name],
-  [/(?<=["'`]|Use )julius\//g, "alex/"],
+  [/(?<![\w/])julius\/(?!\w)/g, "alex/"],
   [/T3%20Code\b/g, encodeURIComponent(name)],
   [/T3 code\b/g, name],
   [/(?<=aria-label="|accessibilityLabel="|app: ")T3(?=")/g, name],
@@ -146,6 +146,7 @@ const spots = {
     [/\?t3\[-_ \]\?code\(\?:__/, `?(?:t3[-_ ]?code|${cli})(?:__`],
   ],
   "packages/shared/src/t3McpToolPresentation.test.ts": [[/"slash-code:"/, '"t3code:"']],
+  "packages/shared/src/themePalettes.ts": [[/label: "T3 Chat"/, 'label: "Rose"']],
   "packages/shared/src/paletteSearch.test.ts": [
     [/rankTitles\("slash-code"/, `rankTitles("${cli}"`],
     [/(?<=\/theo\/)t3code(?="\)\)\.toBe\("slash-code)/, slug],
@@ -409,7 +410,7 @@ for (const overlay of ["files", "assets"]) {
 
 
 // The deep rename runs last, over upstream's files and our own.
-const LOCKED = /^(slash\/|\.repos\/|third-party-licenses|(?:.*\/)?LICENSE$|native\/libghostty-vt\/|apps\/server\/schema\/)/;
+const LOCKED = /^(slash\/|\.repos\/|third-party-licenses|LICENSE$|native\/libghostty-vt\/|apps\/server\/schema\/)/;
 const all = git("ls-files", "-z", "--cached", "--others", "--exclude-standard").split("\0");
 const patchHashes = [];
 const sha256 = (value) => createHash("sha256").update(value).digest("hex");
@@ -426,7 +427,7 @@ for (const file of new Set(all)) {
     }
   } else if (stat.isFile()) {
     const buffer = fs.readFileSync(full);
-    if (!isBinary(buffer) && file !== "pnpm-lock.yaml") {
+    if (!isBinary(buffer) && !/(^|\/)(LICENSE|pnpm-lock\.yaml)$/.test(file)) {
       const before = buffer.toString("utf8");
       const byLine = (test) =>
         before.split("\n").map((line) => (test(line) ? deep(line) : line)).join("\n");
