@@ -16,6 +16,10 @@ const repoUrl = `https://github.com/${repo}`;
 const git = (...args) =>
   execFileSync("git", ["-C", root, ...args], { encoding: "utf8", maxBuffer: 1 << 28 });
 
+const pnpmfileHash = createHash("sha256")
+  .update(fs.readFileSync(path.join(root, ".pnpmfile.cjs")))
+  .digest("base64");
+
 for (const entry of brand.remove) fs.rmSync(path.join(root, entry), { recursive: true, force: true });
 
 // Never touched: legal notices, vendored code, lockfiles, and this folder.
@@ -285,7 +289,7 @@ const deep = (value) => {
     if (host !== undefined) return host + ownHost;
     const before = value[offset - 1] ?? "";
     const rest = value.slice(offset + 2, offset + 6);
-    if (numbered[match] && !/[\w-]/.test(before) && !/^[\w-]/.test(rest)) return match;
+    if (numbered[match] && !/[\w-]/.test(before) && !/^([\w-]| code)/.test(rest)) return match;
     if (match === "t3") return name.toLowerCase();
     const upper = /^(_[A-Z]|CODE)/.test(rest) || /[A-Z]_$/.test(value.slice(Math.max(0, offset - 2), offset));
     return upper ? name.toUpperCase() : name;
@@ -416,7 +420,7 @@ for (const overlay of ["files", "assets"]) {
 const LOCKED = /^(slash\/|\.repos\/|third-party-licenses|LICENSE$|native\/libghostty-vt\/|apps\/server\/schema\/)/;
 const all = git("ls-files", "-z", "--cached", "--others", "--exclude-standard").split("\0");
 const patchHashes = [];
-const sha256 = (value) => createHash("sha256").update(value).digest("hex");
+const sha256 = (value, encoding = "hex") => createHash("sha256").update(value).digest(encoding);
 for (const file of new Set(all)) {
   if (!file || LOCKED.test(file)) continue;
   const full = path.join(root, file);
@@ -441,7 +445,9 @@ for (const file of new Set(all)) {
           : deep(before);
       if (after !== before) {
         fs.writeFileSync(full, after);
+        // The lockfile records these files by hash.
         if (file.startsWith("patches/")) patchHashes.push([sha256(before), sha256(after)]);
+        if (file === ".pnpmfile.cjs") patchHashes.push([pnpmfileHash, sha256(after, "base64")]);
       }
     }
   }
