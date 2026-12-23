@@ -164,7 +164,7 @@ const samples = {
   "apps/desktop/src/app/DesktopLifecycle.test.ts": [[/SLASHCODE:\/\//, `${slug.toUpperCase()}://`]],
   // Upstream's release folder has a space in its name; only our nightly's does.
   "apps/desktop/src/app/DesktopLinuxUrlHandler.test.ts": [
-    [/x-scheme-handler\/slashcode;/g, `x-scheme-handler/${slug};`],
+    [/x-scheme-handler\/slashcode(?=[;"])/g, `x-scheme-handler/${slug}`],
     [/"\/opt\/Slash\/slashcode"/g, '"/opt/Slash (Nightly)/slashcode"'],
   ],
   "apps/desktop/src/app/DesktopPreReadyPlatform.test.ts": [
@@ -187,6 +187,10 @@ const samples = {
     [/isTrue\(yield\* after\(\{\}, policy/, "isFalse(yield* after({}, policy"],
     [/reads the desktop host opt-out before returning the renderer policy/, "keeps relay tracing off whatever the host sets"],
     [/turns relay tracing off when the managed policy turns telemetry off/, "keeps relay tracing off whatever the managed policy says"],
+  ],
+  "scripts/build-desktop-artifact.test.ts": [
+    [/com\\\.slashtools\\\.slashcode/g, appId.replaceAll(".", "\\.")],
+    [/owner: "pingdotgg",(\s+)repo: "slash-code"/g, `owner: "${owner}",$1repo: "${repoName}"`],
   ],
   "packages/shared/src/desktopAppControl.test.ts": [[/repeat\(56\)/g, "repeat(53)"]],
   "packages/shared/src/hostRequest.test.ts": [[/CYPP-M4EE/, "JBFJ-F3DR"]],
@@ -327,7 +331,7 @@ const spots = {
     // Rust records source paths in the binary. Ours are built on a personal computer, not in CI.
     [
       /(cwd: input\.repoRoot,\n( *)shell: spawnCommand\.shell,\n)(?=(?: *\}\),\n *\{\n *)label: `cargo build resource monitor)/,
-      '$1$2extendEnv: true,\n$2env: {\n$2  CARGO_ENCODED_RUSTFLAGS: [\n$2    "-Cstrip=symbols",\n$2    ...(input.platform === "win" ? ["-Ctarget-feature=+crt-static"] : []),\n$2    `--remap-path-prefix=${NodeOS.homedir()}=~`,\n$2    `--remap-path-prefix=${input.repoRoot}=.`,\n$2    `--remap-path-prefix=${yield* Config.String("CARGO_HOME").pipe(Config.withDefault(path.join(NodeOS.homedir(), ".cargo")))}=/cargo`,\n$2  ].join("\\x1f"),\n$2},\n',
+      '$1$2extendEnv: true,\n$2env: {\n$2  CARGO_ENCODED_RUSTFLAGS: [\n$2    ...(input.platform === "mac" ? ["-Clink-arg=-Wl,-S"] : []),\n$2    ...(input.platform === "win" ? ["-Ctarget-feature=+crt-static"] : []),\n$2    `--remap-path-prefix=${NodeOS.homedir()}=~`,\n$2    `--remap-path-prefix=${input.repoRoot}=.`,\n$2    `--remap-path-prefix=${yield* Config.String("CARGO_HOME").pipe(Config.withDefault(path.join(NodeOS.homedir(), ".cargo")))}=/cargo`,\n$2  ].join("\\x1f"),\n$2},\n',
     ],
     homepage, [/(maintainer: "|author: ")T3 Tools\b/g, `$1${name}`]],
   "infra/relay/src/accounts/AccountEmails.ts": [[/T3 Tools, Inc\./, name]],
