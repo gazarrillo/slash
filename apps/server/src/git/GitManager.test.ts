@@ -4997,7 +4997,7 @@ it.layer(layerGitManagerTest)("GitManager", (it) => {
               state: "open",
               isCrossRepository: true,
               headRepositoryNameWithOwner: "gazarrillo/slash.private",
-              headRepositoryOwnerLogin: "pingdotgg",
+              headRepositoryOwnerLogin: "gazarrillo",
             },
           ],
         });

@@ -17,7 +17,7 @@ function project(
   return {
     id: ProjectId.make(id),
     environmentId,
-    title: "slash-code",
+    title: "slashcode",
     workspaceRoot: `/work/${id}`,
     repositoryIdentity: canonicalKey === null ? null : { canonicalKey },
     faviconPath: `${id}/favicon.png`,

@@ -48,7 +48,7 @@ it.layer(NodeServices.layer)("RepositoryIdentityResolverLive", (it) => {
       expect(identity?.displayName).toBe("SlashTools/slashcode");
       expect(identity?.provider).toBe("github");
       expect(identity?.owner).toBe("SlashTools");
-      expect(identity?.name).toBe("slash-code");
+      expect(identity?.name).toBe("slashcode");
       expect(yield* resolver.resolve(path.join(cwd, ".git"))).toBeNull();
     }).pipe(Effect.provide(RepositoryIdentityResolver.layer)),
   );
@@ -438,7 +438,7 @@ it.layer(NodeServices.layer)("RepositoryIdentityResolverLive", (it) => {
       expect(identity?.canonicalKey).toBe("gitlab.com/slashtools/platform/slashcode");
       expect(identity?.displayName).toBe("SlashTools/platform/slashcode");
       expect(identity?.owner).toBe("SlashTools");
-      expect(identity?.name).toBe("slash-code");
+      expect(identity?.name).toBe("slashcode");
     }).pipe(Effect.provide(RepositoryIdentityResolver.layer)),
   );
 

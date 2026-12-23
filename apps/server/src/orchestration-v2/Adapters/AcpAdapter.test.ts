@@ -2944,7 +2944,7 @@ describe("AcpAdapter", () => {
         [
           "grok-web-search",
           "completed",
-          "Web search: t3 code",
+          "Web search: slash",
           ["slash"],
           [{ url: "https://slash-code.invalid" }, { url: "https://github.com/gazarrillo/slash" }],
         ],

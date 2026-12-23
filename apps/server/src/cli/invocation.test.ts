@@ -137,7 +137,7 @@ it.layer(NodeServices.layer)("root CLI commands", (it) => {
       yield* fs.writeFileString(npmLauncher, "", { mode: 0o755 });
       yield* fs.writeFileString(
         path.join(prefix, "lib/node_modules/slash-code/package.json"),
-        `{"name":"slash","version":"${packageJson.version}"}`,
+        `{"name":"slash-code","version":"${packageJson.version}"}`,
       );
       yield* fs.symlink(npmLauncher, path.join(prefix, "bin/slash"));
       expect(
@@ -177,7 +177,7 @@ it.layer(NodeServices.layer)("manual server installation ownership", (it) => {
         yield* fs.writeFileString(entry, "");
         yield* fs.writeFileString(
           path.join(path.dirname(entry), "../package.json"),
-          `{"name":"slash","version":"${packageJson.version}","bin":{"slash":"./bin/slash.mjs"}}`,
+          `{"name":"slash-code","version":"${packageJson.version}","bin":{"slash":"./bin/slash.mjs"}}`,
         );
         const launchedBy = entry.endsWith("slash.mjs");
         const installation = yield* resolveServerInstallation.pipe(
@@ -208,7 +208,7 @@ it.layer(NodeServices.layer)("manual server installation ownership", (it) => {
       yield* fs.writeFileString(entry, "");
       yield* fs.writeFileString(
         path.join(packageRoot, "package.json"),
-        '{"name":"slash","version":"0.0.45","bin":{"slash":"./dist/bin.mjs"}}',
+        '{"name":"slash-code","version":"0.0.45","bin":{"slash":"./dist/bin.mjs"}}',
       );
       const resolve = resolveServerInstallation.pipe(
         Effect.provideService(HostProcess.Arguments, ["node", entry]),

@@ -89,7 +89,7 @@ it.layer(Layer.mergeAll(NodeServices.layer, NodeCrypto.layer))("ServerEnvironmen
       yield* fs.writeFileString(entry, "");
       yield* fs.writeFileString(
         `${prefix}/lib/node_modules/slash-code/package.json`,
-        '{"name":"slash","version":"0.0.45","bin":{"slash":"./dist/bin.mjs"}}',
+        '{"name":"slash-code","version":"0.0.45","bin":{"slash":"./dist/bin.mjs"}}',
       );
       yield* fs.symlink(entry, `${prefix}/bin/slash`);
       const config = yield* makeServerConfig(baseDir);
