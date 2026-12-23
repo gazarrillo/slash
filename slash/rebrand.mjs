@@ -393,7 +393,7 @@ const spots = {
 const KEEP =
   /T3[\s\u00a0]+(?:Code|Tools|Chat)\b|pingdotgg\/t3code|\bt3\.(?:chat|gg)\b|-t3\.\d[\w.-]*|\bt3_write_pty\b/;
 const UPSTREAM_NAME = new RegExp(
-  `(${KEEP.source})|((?:[\\w-]+\\.)*)\\bt3(?:\\.codes|tools\\.com)\\b|(?<![A-Z])T3(?![0-9])|(?:(?<![A-Za-z0-9])|(?<=\\\\[nrt]))t3(?![0-9])`,
+  `(${KEEP.source})|((?:[\\w-]+\\.)*)\\bt3(?:\\.codes|tools\\.com)\\b|(?<![A-Z])T3(?![0-9])|(?:(?<![A-Za-z0-9])|(?<=\\\\[nrt])|(?<=\\[[\\d;]*m))t3(?![0-9])`,
   "g",
 );
 const ownHost = hostedAppHost.replace(/^app\./, "");
