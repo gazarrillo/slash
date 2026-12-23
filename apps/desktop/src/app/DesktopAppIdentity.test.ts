@@ -151,7 +151,7 @@ describe("DesktopAppIdentity", () => {
         const identity = yield* DesktopAppIdentity.DesktopAppIdentity;
         const userDataPath = yield* identity.resolveUserDataPath;
 
-        assert.equal(userDataPath, "/Users/alice/Library/Application Support/slashcode-v2");
+        assert.equal(userDataPath, "/Users/alice/Library/Application Support/slash-code");
       }),
       { legacyPathExists: true },
     ),
@@ -159,7 +159,7 @@ describe("DesktopAppIdentity", () => {
 
   it.effect.each([{ stage: "Beta", environment: {} }])(
     "uses a valid native User-Agent product name for $stage",
-    ({ stage, environment }) => {
+    ({ environment }) => {
       const calls: ElectronAppCalls = {
         setAboutPanelOptions: [],
         setDockIcon: [],
@@ -173,9 +173,9 @@ describe("DesktopAppIdentity", () => {
 
           const runtimeName = calls.setName[0];
           assert.isDefined(runtimeName);
-          assert.equal(runtimeName, `Slash ${stage}`);
+          assert.equal(runtimeName, "Slash");
           assert.match(runtimeName.replaceAll(" ", ""), /^[!#$%&'*+\-.^_`|~0-9A-Za-z]+$/);
-          assert.equal(calls.setAboutPanelOptions[0]?.applicationName, `Slash (${stage})`);
+          assert.equal(calls.setAboutPanelOptions[0]?.applicationName, "Slash");
         }),
         { calls, environment },
       );

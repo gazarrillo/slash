@@ -272,7 +272,7 @@ describe("DesktopLifecycle", () => {
         Effect.provideService(HostProcess.Arguments, [
           "/opt/Slash/slashcode",
           "--no-sandbox",
-          "SLASHCODE://pair?token=spent",
+          "SLASH-CODE://pair?token=spent",
           "slash-code://new?prompt=hello",
         ]),
       );
