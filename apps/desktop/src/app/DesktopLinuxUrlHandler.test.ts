@@ -250,7 +250,7 @@ describe("DesktopLinuxUrlHandler", () => {
           },
           {
             command: "xdg-mime",
-            args: ["default", "io.github.gazarrillo.slashcode.desktop", "x-scheme-handler/slashcode"],
+            args: ["default", "io.github.gazarrillo.slashcode.desktop", "x-scheme-handler/slash-code"],
           },
         ]);
       });
