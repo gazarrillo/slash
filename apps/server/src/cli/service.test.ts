@@ -19,7 +19,7 @@ const status = {
   supported: true,
   installed: true,
   current: true,
-  unitPath: "/home/me/.config/systemd/user/t3code.service",
+  unitPath: "/home/me/.config/systemd/user/slash-code.service",
   logPath: "/home/me/.slash/userdata/logs/boot-service.log",
 } as const;
 

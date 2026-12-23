@@ -47,7 +47,7 @@ describe("partitionOnboardingProjects", () => {
 
 describe("groupOnboardingProjects", () => {
   it("groups clones by origin, keeps local repos separate, and folds non-git folders away", () => {
-    const main = candidate("/code/t3code", {
+    const main = candidate("/code/slash-code", {
       git: github("gazarrillo/slash-code"),
       threadCount: 79,
       lastActiveAt: "2026-08-21T12:00:00.000Z",
@@ -84,7 +84,7 @@ describe("groupOnboardingProjects", () => {
       },
       {
         label: "gazarrillo/slash-code",
-        paths: ["/code/t3code", "/code/clones/t3code-2"],
+        paths: ["/code/slash-code", "/code/clones/t3code-2"],
         threadCount: 92,
         lastActiveAt: "2026-08-21T12:00:00.000Z",
       },

@@ -43,9 +43,9 @@ it.layer(NodeServices.layer)("RepositoryIdentityResolverLive", (it) => {
       const resolvedCwd = NodeFS.realpathSync.native(cwd);
 
       expect(identity).not.toBeNull();
-      expect(identity?.canonicalKey).toBe("github.com/t3tools/t3code");
+      expect(identity?.canonicalKey).toBe("github.com/t3tools/slash-code");
       expect(normalizeResolvedPath(resolvedIdentityRoot)).toBe(normalizeResolvedPath(resolvedCwd));
-      expect(identity?.displayName).toBe("T3Tools/t3code");
+      expect(identity?.displayName).toBe("T3Tools/slash-code");
       expect(identity?.provider).toBe("github");
       expect(identity?.owner).toBe("T3Tools");
       expect(identity?.name).toBe("slash-code");
@@ -153,7 +153,7 @@ it.layer(NodeServices.layer)("RepositoryIdentityResolverLive", (it) => {
       expect(identity?.canonicalKey).toBe(
         fetchUrl.includes("/old-owner/")
           ? "github.com/old-owner/old-repo"
-          : "github.com/t3tools/t3code",
+          : "github.com/t3tools/slash-code",
       );
     }).pipe(Effect.provide(RepositoryIdentityResolver.layer)),
   );
@@ -179,7 +179,7 @@ it.layer(NodeServices.layer)("RepositoryIdentityResolverLive", (it) => {
       const resolvedRepoRoot = NodeFS.realpathSync.native(repoRoot);
 
       expect(identity).not.toBeNull();
-      expect(identity?.canonicalKey).toBe("github.com/t3tools/t3code");
+      expect(identity?.canonicalKey).toBe("github.com/t3tools/slash-code");
       expect(normalizeResolvedPath(resolvedIdentityRoot)).toBe(
         normalizeResolvedPath(resolvedRepoRoot),
       );
@@ -335,7 +335,7 @@ it.layer(NodeServices.layer)("RepositoryIdentityResolverLive", (it) => {
         env: { ...process.env, ...env },
       });
       yield* TestClock.adjust("2 minutes");
-      expect((yield* resolver.resolve(cwd))?.canonicalKey).toBe("github.com/t3tools/t3code");
+      expect((yield* resolver.resolve(cwd))?.canonicalKey).toBe("github.com/t3tools/slash-code");
     }).pipe(Effect.provide(ProcessRunner.layer)),
   );
 
@@ -357,7 +357,7 @@ it.layer(NodeServices.layer)("RepositoryIdentityResolverLive", (it) => {
         const resolver = yield* RepositoryIdentityResolver.RepositoryIdentityResolver;
         const initialIdentity = yield* resolver.resolve(cwd);
         expect(initialIdentity?.canonicalKey).toBe(
-          change === "add" ? "github.com/julius/t3code" : "github.com/t3tools/previous",
+          change === "add" ? "github.com/julius/slash-code" : "github.com/t3tools/previous",
         );
 
         yield* git(cwd, [
@@ -371,8 +371,8 @@ it.layer(NodeServices.layer)("RepositoryIdentityResolverLive", (it) => {
 
         expect(identity).not.toBeNull();
         expect(identity?.locator.remoteName).toBe("upstream");
-        expect(identity?.canonicalKey).toBe("github.com/t3tools/t3code");
-        expect(identity?.displayName).toBe("T3Tools/t3code");
+        expect(identity?.canonicalKey).toBe("github.com/t3tools/slash-code");
+        expect(identity?.displayName).toBe("T3Tools/slash-code");
         expect(yield* resolver.resolve(cwd)).toEqual(identity);
       }).pipe(Effect.provide(RepositoryIdentityResolver.layer)),
   );
@@ -391,8 +391,8 @@ it.layer(NodeServices.layer)("RepositoryIdentityResolverLive", (it) => {
       const resolver = yield* RepositoryIdentityResolver.RepositoryIdentityResolver;
       const identity = yield* resolver.resolve(cwd);
 
-      expect(identity?.canonicalKey).toBe("github.com/t3tools/t3code");
-      expect(identity?.displayName).toBe("T3Tools/t3code");
+      expect(identity?.canonicalKey).toBe("github.com/t3tools/slash-code");
+      expect(identity?.displayName).toBe("T3Tools/slash-code");
       expect(identity?.origin).toEqual({
         canonicalKey: "github.com/julius/t3code-fork",
         remoteUrl: "git@github.com:julius/t3code-fork.git",
@@ -435,8 +435,8 @@ it.layer(NodeServices.layer)("RepositoryIdentityResolverLive", (it) => {
       const identity = yield* resolver.resolve(cwd);
 
       expect(identity).not.toBeNull();
-      expect(identity?.canonicalKey).toBe("gitlab.com/t3tools/platform/t3code");
-      expect(identity?.displayName).toBe("T3Tools/platform/t3code");
+      expect(identity?.canonicalKey).toBe("gitlab.com/t3tools/platform/slash-code");
+      expect(identity?.displayName).toBe("T3Tools/platform/slash-code");
       expect(identity?.owner).toBe("T3Tools");
       expect(identity?.name).toBe("slash-code");
     }).pipe(Effect.provide(RepositoryIdentityResolver.layer)),
@@ -476,7 +476,7 @@ it.layer(NodeServices.layer)("RepositoryIdentityResolverLive", (it) => {
         );
 
         const resolved = yield* resolver.resolve(cwd);
-        expect(resolved?.canonicalKey).toBe("github.com/t3tools/t3code");
+        expect(resolved?.canonicalKey).toBe("github.com/t3tools/slash-code");
 
         stalled = true;
         const exit = yield* Effect.exit(resolver.resolve(cwd, { refresh: true }));

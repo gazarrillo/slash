@@ -33,7 +33,7 @@ const bitbucketPullRequest = {
   source: {
     branch: { name: "feature/source-control" },
     repository: {
-      full_name: "octocat/t3code",
+      full_name: "octocat/slash-code",
       workspace: { slug: "octocat" },
     },
   },
@@ -182,7 +182,7 @@ it.effect("parses pull request responses from the Bitbucket REST API", () => {
       state: "open",
       updatedAt: Option.some(DateTime.makeUnsafe("2026-01-02T00:00:00.000Z")),
       isCrossRepository: true,
-      headRepositoryNameWithOwner: "octocat/t3code",
+      headRepositoryNameWithOwner: "octocat/slash-code",
       headRepositoryOwnerLogin: "octocat",
     });
     assert.strictEqual(
@@ -277,7 +277,7 @@ it.effect("adds a fork remote with the protocol of the URL origin fetches from",
           ? bitbucketPullRequest
           : {
               ...repositoryJson,
-              full_name: "octocat/t3code",
+              full_name: "octocat/slash-code",
               links: {
                 clone: [
                   { name: "https", href: "https://bitbucket.org/octocat/t3code.git" },
@@ -631,7 +631,7 @@ it.effect("creates pull requests using the official REST payload shape", () => {
       description: "PR body",
       source: {
         branch: { name: "feature/provider" },
-        repository: { full_name: "owner/t3code" },
+        repository: { full_name: "owner/slash-code" },
       },
       destination: {
         branch: { name: "main" },
@@ -758,12 +758,12 @@ it.effect("keeps Bitbucket response bodies out of checkout diagnostics", () => {
 it.effect("checks out fork pull requests through an ensured fork remote", () => {
   const { git, layer } = makeLayer({
     response: (request) => {
-      if (request.url.endsWith("/repositories/octocat/t3code")) {
+      if (request.url.endsWith("/repositories/octocat/slash-code")) {
         return Response.json({
           ...repositoryJson,
-          full_name: "octocat/t3code",
+          full_name: "octocat/slash-code",
           links: {
-            html: { href: "https://bitbucket.org/octocat/t3code" },
+            html: { href: "https://bitbucket.org/octocat/slash-code" },
             clone: [
               { name: "https", href: "https://bitbucket.org/octocat/t3code.git" },
               { name: "ssh", href: "git@bitbucket.org:octocat/t3code.git" },
@@ -776,7 +776,7 @@ it.effect("checks out fork pull requests through an ensured fork remote", () => 
         source: {
           branch: { name: "main" },
           repository: {
-            full_name: "octocat/t3code",
+            full_name: "octocat/slash-code",
             workspace: { slug: "octocat" },
           },
         },
@@ -801,17 +801,17 @@ it.effect("checks out fork pull requests through an ensured fork remote", () => 
       cwd: "/repo",
       remoteName: "octocat",
       remoteBranch: "main",
-      localBranch: "t3code/pr-42/main",
+      localBranch: "slash/pr-42/main",
     });
     assert.deepStrictEqual(git.setBranchUpstream.mock.calls[0]?.[0], {
       cwd: "/repo",
-      branch: "t3code/pr-42/main",
+      branch: "slash/pr-42/main",
       remoteName: "octocat",
       remoteBranch: "main",
     });
     assert.deepStrictEqual(git.switchRef.mock.calls[0]?.[0], {
       cwd: "/repo",
-      refName: "t3code/pr-42/main",
+      refName: "slash/pr-42/main",
     });
   }).pipe(Effect.provide(layer));
 });

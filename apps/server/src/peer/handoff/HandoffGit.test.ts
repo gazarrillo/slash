@@ -697,7 +697,7 @@ it.layer(layer)("handing a thread's git work to another checkout", (it) => {
           assert.match(failed.message, /Push the submodule commits/);
           assert.isFalse(yield* fileSystem.exists(worktree));
           assert.equal(yield* sh(box, ["for-each-ref", "refs/heads/unpushed-module"]), "");
-          assert.equal(yield* sh(box, ["for-each-ref", "refs/t3code"]), "");
+          assert.equal(yield* sh(box, ["for-each-ref", "refs/slash-code"]), "");
           assert.equal(
             yield* fileSystem.readFileString(path.join(box, ".git", "config")),
             boxConfigBefore,
@@ -1408,18 +1408,18 @@ it.layer(layer)("handing a thread's git work to another checkout", (it) => {
         yield* sh(busy, ["commit", "--quiet", "-m", "subagent: bisect notes"]);
         yield* fileSystem.writeFileString(path.join(busy, "scratch.txt"), "half done\n");
 
-        const branch = "t3code/moved/hsub/1-sub-bisect";
+        const branch = "slash/moved/hsub/1-sub-bisect";
         const isolated = { cwd: busy, branch };
         const packed = yield* handoff.pack({
           cwd: laptop,
           handoffId: "h-sub",
           outDir,
-          extras: [isolated, { cwd: idle, branch: "t3code/moved/hsub/2-idle" }],
+          extras: [isolated, { cwd: idle, branch: "slash/moved/hsub/2-idle" }],
         });
         const [carried, nothing] = packed.extras;
         assert.isTrue(carried?.uncommitted);
         assert.isNull(nothing?.commit);
-        assert.equal(yield* sh(laptop, ["for-each-ref", "refs/t3code"]), "");
+        assert.equal(yield* sh(laptop, ["for-each-ref", "refs/slash-code"]), "");
         assert.deepEqual(yield* status(busy), ["?? scratch.txt"]);
 
         const worktree = path.join(root, "box-worktree");
@@ -1440,7 +1440,7 @@ it.layer(layer)("handing a thread's git work to another checkout", (it) => {
         );
         assert.equal(yield* sh(box, ["show", `${branch}:scratch.txt`]), "half done");
         assert.equal(yield* sh(box, ["show", `${branch}:bisect.md`]), "# first bad commit");
-        assert.equal(yield* sh(box, ["for-each-ref", "refs/t3code"]), "");
+        assert.equal(yield* sh(box, ["for-each-ref", "refs/slash-code"]), "");
         assert.equal(
           (yield* sh(box, ["worktree", "list", "--porcelain"])).split("worktree ").length,
           3,
@@ -1486,8 +1486,8 @@ it.layer(layer)("handing a thread's git work to another checkout", (it) => {
         );
         assert.match(refused.message, /subagent work/);
         yield* applied.undo;
-        assert.equal(yield* sh(box, ["branch", "--list", "t3code/moved/*"]), "");
-        assert.equal(yield* sh(box, ["for-each-ref", "refs/t3code"]), "");
+        assert.equal(yield* sh(box, ["branch", "--list", "slash/moved/*"]), "");
+        assert.equal(yield* sh(box, ["for-each-ref", "refs/slash-code"]), "");
 
         // The worktree now matches the parent, but the index still holds a new file.
         yield* fileSystem.writeFileString(path.join(idle, "index.md"), "staged only");
@@ -1499,7 +1499,7 @@ it.layer(layer)("handing a thread's git work to another checkout", (it) => {
           cwd: laptop,
           handoffId: "staged-child",
           outDir,
-          extras: [{ cwd: idle, branch: "t3code/moved/hsub/2-idle" }, isolated],
+          extras: [{ cwd: idle, branch: "slash/moved/hsub/2-idle" }, isolated],
         });
         assert.isNull(staged.extras[1]?.commit);
         assert.equal(staged.extras[1]?.pushedCommit, yield* sh(busy, ["rev-parse", "HEAD"]));
@@ -1526,7 +1526,7 @@ it.layer(layer)("handing a thread's git work to another checkout", (it) => {
         assert.equal(packed.branch, "fix/login");
         // Packing leaves the laptop's own staging and refs as they were.
         assert.equal(yield* sh(laptop, ["diff", "--cached", "--name-only"]), stagedBefore);
-        assert.equal(yield* sh(laptop, ["for-each-ref", "refs/t3code"]), "");
+        assert.equal(yield* sh(laptop, ["for-each-ref", "refs/slash-code"]), "");
 
         const worktree = path.join(root, "box-worktree");
         const applied = yield* handoff.apply({
@@ -1560,7 +1560,7 @@ it.layer(layer)("handing a thread's git work to another checkout", (it) => {
         ]);
         // Ignored files stay where they were.
         assert.isFalse(yield* fileSystem.exists(path.join(worktree, ".env")));
-        assert.equal(yield* sh(box, ["for-each-ref", "refs/t3code"]), "");
+        assert.equal(yield* sh(box, ["for-each-ref", "refs/slash-code"]), "");
       }),
     ),
   );
@@ -1691,7 +1691,7 @@ it.layer(layer)("handing a thread's git work to another checkout", (it) => {
           yield* fileSystem.readFileString(path.join(worktree, "app.ts")),
           "export const version = 4;\n",
         );
-        assert.equal(yield* sh(box, ["for-each-ref", "refs/t3code"]), "");
+        assert.equal(yield* sh(box, ["for-each-ref", "refs/slash-code"]), "");
       }),
     ),
   );
@@ -1729,7 +1729,7 @@ it.layer(layer)("handing a thread's git work to another checkout", (it) => {
         assert.equal(refused._tag, "HandoffBranchDivergedError");
         assert.equal(yield* sh(box, ["rev-parse", "fix/login"]), boxBranch);
         assert.equal(yield* sh(box, ["worktree", "list", "--porcelain"]), worktreesBefore);
-        assert.equal(yield* sh(box, ["for-each-ref", "refs/t3code"]), "");
+        assert.equal(yield* sh(box, ["for-each-ref", "refs/slash-code"]), "");
         assert.isFalse(yield* fileSystem.exists(path.join(root, "box-worktree")));
       }),
     ),
@@ -1821,7 +1821,7 @@ it.layer(layer)("handing a thread's git work to another checkout", (it) => {
           .pipe(Effect.flip);
         assert.equal(failed._tag, "HandoffGitStepError");
         assert.equal(yield* sh(box, ["rev-parse", "fix/login"]), before);
-        assert.equal(yield* sh(box, ["for-each-ref", "refs/t3code"]), "");
+        assert.equal(yield* sh(box, ["for-each-ref", "refs/slash-code"]), "");
         assert.equal(yield* fileSystem.readFileString(path.join(taken, "keep.txt")), "mine\n");
 
         // With a free path it moves forward and applies.

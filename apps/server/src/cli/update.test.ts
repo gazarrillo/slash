@@ -234,7 +234,7 @@ it.layer(NodeServices.layer)("slash update under a managed policy", (it) => {
     Effect.gen(function* () {
       const requested: string[] = [];
       const error = yield* runWithPolicy(
-        { mode: "auto", feedUrl: "https://updates.example.com/t3code" },
+        { mode: "auto", feedUrl: "https://updates.example.com/slash-code" },
         { channel: "stable" },
         HttpClient.make((request) => {
           requested.push(new URL(request.url).origin);
@@ -770,7 +770,7 @@ it.layer(NodeServices.layer)("slash update checks the database before switching"
       Effect.provideService(HostProcess.Environment, {
         PATH: "",
         GH_TOKEN: "gh-secret",
-        T3CODE_RELEASE_BASE_URL: "https://mirror.example.com/t3code",
+        T3CODE_RELEASE_BASE_URL: "https://mirror.example.com/slash-code",
       }),
     ),
   );

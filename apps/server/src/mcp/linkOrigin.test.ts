@@ -176,7 +176,7 @@ const makeTestLayer = () => {
         payload: {
           projectId,
           title: "slash-code",
-          workspaceRoot: "/p/t3code",
+          workspaceRoot: "/p/slash-code",
           defaultModelSelection: null,
           scripts: [],
           createdAt: "2026-10-18T00:00:00.000Z",

@@ -24,7 +24,7 @@ const startInput = {
   title: "slash-code",
   createdAt: "2026-01-01T00:00:00.000Z",
   remoteUrl: "git@github.com:octocat/t3code.git",
-  destinationPath: "/workspace/t3code",
+  destinationPath: "/workspace/slash-code",
 };
 
 function makeRepositoryService(
@@ -126,8 +126,8 @@ describe("ProjectCloneTracker", () => {
       );
 
       const result = yield* tracker.start(startInput, harness.hooks);
-      expect(result.cwd).toBe("/workspace/t3code");
-      expect(harness.created).toEqual([{ projectId, workspaceRoot: "/workspace/t3code" }]);
+      expect(result.cwd).toBe("/workspace/slash-code");
+      expect(harness.created).toEqual([{ projectId, workspaceRoot: "/workspace/slash-code" }]);
 
       yield* Deferred.await(progressed);
       const running = yield* tracker.get(projectId);
@@ -172,7 +172,7 @@ describe("ProjectCloneTracker", () => {
       expect(failed).toMatchObject({ phase: "failed", error: "fatal: repository not found" });
 
       expect(yield* tracker.retry(projectId)).toBe(true);
-      expect(harness.discarded).toEqual(["/workspace/t3code"]);
+      expect(harness.discarded).toEqual(["/workspace/slash-code"]);
       expect((yield* awaitPhase(tracker, projectId, "done")).phase).toBe("done");
       expect(protocols).toEqual(["ssh", "ssh"]);
     }).pipe(Effect.provide(harness.layer));
@@ -207,7 +207,7 @@ describe("ProjectCloneTracker", () => {
 
       expect(yield* tracker.cancel(projectId)).toBe(true);
       expect((yield* tracker.get(projectId))?.phase).toBe("cancelled");
-      expect(harness.discarded).toEqual(["/workspace/t3code"]);
+      expect(harness.discarded).toEqual(["/workspace/slash-code"]);
       expect(yield* tracker.cancel(projectId)).toBe(false);
       expect(yield* tracker.retry(projectId)).toBe(true);
     }).pipe(Effect.provide(harness.layer));
@@ -278,7 +278,7 @@ describe("ProjectCloneTracker", () => {
       yield* Deferred.await(hanging.started);
       yield* tracker.discard(projectId);
       expect(yield* tracker.get(projectId)).toBeNull();
-      expect(harness.discarded).toEqual(["/workspace/t3code"]);
+      expect(harness.discarded).toEqual(["/workspace/slash-code"]);
     }).pipe(Effect.provide(harness.layer));
   });
 

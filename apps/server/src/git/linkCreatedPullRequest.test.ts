@@ -146,10 +146,10 @@ describe("linkCreatedPullRequest", () => {
       });
 
       const linked = (yield* orchestrator.getThreadShell(THREAD_ID))?.pullRequests ?? [];
-      expect(linked.map((pr) => pr.repository)).toEqual(["t3tools/t3code", "platform/tracked"]);
+      expect(linked.map((pr) => pr.repository)).toEqual(["t3tools/slash-code", "platform/tracked"]);
       expect(linked[0]).toMatchObject({
         host: "github.com",
-        repository: "t3tools/t3code",
+        repository: "t3tools/slash-code",
         number: 42,
         url: "https://github.com/t3tools/t3code/pull/42",
         source: "created",
@@ -242,7 +242,7 @@ describe("linkCreatedPullRequest", () => {
 
       const linked = (yield* orchestrator.getThreadShell(THREAD_ID))?.pullRequests ?? [];
       expect(linked.map((pr) => [pr.repository, pr.number])).toEqual([
-        ["t3tools/t3code", 42],
+        ["t3tools/slash-code", 42],
         ["platform/tracked", 7],
       ]);
     }).pipe(Effect.provide(makeTestLayer())),
