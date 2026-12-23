@@ -1,0 +1,14 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": [
+          "ARK85ZXQ4Z.io.github.gazarrillo.slashcode",
+          "ARK85ZXQ4Z.io.github.gazarrillo.slashcode.preview",
+          "ARK85ZXQ4Z.io.github.gazarrillo.slashcode.dev"
+        ],
+        "components": [{ "/": "/threads/*" }]
+      }
+    ]
+  }
+}
