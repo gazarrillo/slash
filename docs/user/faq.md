@@ -35,7 +35,7 @@ Your agents run wherever the Slash server runs (desktop, server, or VPS). Run `s
 
 ## How do I use Slash on my phone?
 
-Install the [iOS](https://apps.apple.com/us/app/slash-code-remote-claude-more/id6787819824) or [Android](https://play.google.com/store/apps/details?id=io.github.gazarrillo.slashcode) app and connect it to your computer with Slash Connect or a pairing link. The phone is a remote control—your host computer runs the agents and must stay on. See [Mobile app](./install.md#mobile-app) and [Remote access](./remote-access.md).
+Open the web app in your phone's browser with a pairing link. The phone is a remote control: your host computer runs the agents and must stay on. See [Remote access](./remote-access.md).
 
 ## Why does Slash Connect keep disconnecting?
 
