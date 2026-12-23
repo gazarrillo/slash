@@ -23,10 +23,16 @@ T3 Code's own history is not copied here; each `vendor/slash` commit names the u
 
 Never edit `vendor/slash` by hand. To change the brand, edit this folder, commit, and run `slash/sync.sh` again.
 
-## Kept from upstream on purpose
+## What still says T3
 
-- `LICENSE`, which the MIT License requires.
-- Internal names that people never see: `@t3tools/*` packages, `T3CODE_*` environment variables, `t3.json` project files. Renaming them would make every sync harder and break compatibility for no visible gain.
+The last step of `rebrand.mjs` renames everything named after T3, down to packages, settings and file names. Upstream is renamed the same way on every sync, so this causes no conflicts. What stays:
+
+- `LICENSE`, which the MIT License requires, and the credit in the README.
+- Links to T3 Code's own issues and pull requests.
+- "T3 Chat", a separate T3 product. It only appears in hosted account features, which are off.
+- Names inside third-party packages and prebuilt binaries.
+
+Because the names changed, Slash reads `slash.json` project files and `SLASHCODE_*` environment variables, not T3 Code's `t3.json` and `T3CODE_*`.
 
 ## Brand
 

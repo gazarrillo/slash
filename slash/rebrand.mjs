@@ -152,6 +152,7 @@ const spots = {
     [/(?<=\/theo\/)t3code(?="\)\)\.toBe\("slash-code)/, slug],
   ],
   "apps/desktop/resources/linux/com.t3tools.t3code.metainfo.xml": [
+    [/<name>T3 Tools Inc\.<\/name>/, `<name>${name}</name>`],
     [/>t3code(?=\.desktop<|<\/icon>|<\/binary>)/g, `>${slug}`],
   ],
   "apps/mobile/src/features/settings/lib/legal-document-url.ts": [
@@ -160,7 +161,9 @@ const spots = {
     [/Url\("security-policy"\)/, 'Url("blob/main/SECURITY.md")'],
     [/Url\("terms-of-service"\)/, 'Url("blob/main/LICENSE")'],
   ],
-  "scripts/build-desktop-artifact.ts": [homepage],
+  // The credit to T3 Tools stays in LICENSE and the README. They do not publish this app.
+  "scripts/build-desktop-artifact.ts": [homepage, [/(maintainer: "|author: ")T3 Tools\b/g, `$1${name}`]],
+  "infra/relay/src/accounts/AccountEmails.ts": [[/T3 Tools, Inc\./, name]],
   "apps/mobile-nitro/src/features/settings/AboutScreens.tsx": [
     [/https:\/\/t3\.codes\/(?:legal|security-policy)/g, `${repoUrl}/blob/main/PRIVACY.md`],
   ],
@@ -270,7 +273,7 @@ const spots = {
 const KEEP =
   /T3[\s\u00a0]+(?:Code|Tools|Chat)\b|pingdotgg\/t3code|\bt3\.(?:chat|gg)\b|-t3\.\d[\w.-]*|\bt3_write_pty\b/;
 const UPSTREAM_NAME = new RegExp(
-  `(${KEEP.source})|((?:[\\w-]+\\.)*)\\bt3\\.codes\\b|(?<![A-Z])T3(?![0-9])|(?:(?<![A-Za-z0-9])|(?<=\\\\[nrt]))t3(?![0-9])`,
+  `(${KEEP.source})|((?:[\\w-]+\\.)*)\\bt3(?:\\.codes|tools\\.com)\\b|(?<![A-Z])T3(?![0-9])|(?:(?<![A-Za-z0-9])|(?<=\\\\[nrt]))t3(?![0-9])`,
   "g",
 );
 const ownHost = hostedAppHost.replace(/^app\./, "");
