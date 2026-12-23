@@ -53,11 +53,21 @@ const text = [
   // Identifiers that would collide with an installed T3 Code.
   [/com\.t3tools\.t3-?code/gi, appId],
   [/(?<![\w-])t3code(-dev|-preview|-nightly)?:(?=\/\/|["'`],?\s*[\].,)])/g, `${slug}$1:`],
+  // Patterns that recognize the app's own links must follow the scheme.
+  [/\^t3code(?=\(\?:-\[a-z\]\+\)\?:)/g, `^${slug}`],
+  [/(["'`])t3code(-dev|-preview|-nightly)?:\1/g, `$1${slug}$2:$1`],
+  // The background service, app listing, commit author and branches people see.
+  [/(?<![\w-])t3code(?=\.service\b)/g, slug],
+  [/`t3code-(?=\$\{domain\}-\$\{userName\}`)/g, `\`${slug}-`],
+  [/t3code@users\.noreply\.github\.com/g, `noreply@${hostedAppHost.replace(/^app\./, "")}`],
+  [/(?<![\w@/-])t3code([/-])(?=pr-|moved\b)/g, `${cli}$1`],
+  [/\^t3code(?=\[\/-\]pr-)/g, `^${cli}`],
+  [/(?<=mcp (?:add|login) |\bAdd )t3code\b/g, slug],
   [/(["'`])t3code-v2\1/g, `$1${slug}$1`],
   [/(["'`])t3code(-dev|-preview|-nightly)?\1/g, `$1${slug}$2$1`],
-  [/(?<![\w.$)\]}])\.t3(?![\w-]|\.(?:codes|chat|tools|gg)\b)/g, homeDir],
+  [/(?<![\w.$)\]}])\.t3(?![\w-]|\\?\.(?:codes|chat|tools|gg)\b)/g, homeDir],
   // The executable, wherever a path ends in it.
-  [/(?<=[\w}.:"'*~][/\\]{1,2})t3(?=\.exe\b|\.cmd\b|["'`\s,);&|]|\\n|$)/gm, cli],
+  [/(?<=[\w}.:"'*~][/\\]{1,2})(?<!\/env-\d\/)t3(?=\.exe\b|\.cmd\b|["'`\s,);&|]|\\n|$)/gm, cli],
 
   // Names people read.
   [/T3[\s\u00a0]+Connect\b/g, `${name} Connect`],
@@ -109,8 +119,14 @@ const cliText = [
   [/(?<![\w@.$-]|:\/\/)t3(?![\w-]|\/[a-z]|\\?\.mjs\b|\.tgz\b)/g, cli],
 ];
 
-// Tests that spell out the default branch prefix.
-const testText = [[/(?<=["'`])t3\/(?=[a-z0-9][^"'`/$]*(?:["'`]|\$\{))/g, `${cli}/`]];
+// Tests that spell out the default branch prefix, the checkout's name or the product's name.
+const testText = [
+  [/(?<=payloads )t3code\b|(?<!pingdotgg\/)\bt3code(?=#\d)|(?<=(?<!pingdotgg)\/)t3code(?=["'`])/g, slug],
+  [/(["'`])t3 code\1/g, `$1${name.toLowerCase()}$1`],
+  [/(?<=["'`])t3\/(?=[a-z0-9][^"'`/$]*(?:["'`]|\$\{))/g, `${cli}/`],
+];
+// Tests of generic behavior that only use upstream's names as sample text.
+const SAMPLE_TEXT = new Set(["packages/shared/src/readAloud.test.ts"]);
 
 // Exact spots the generic rules cannot cover: product wording, and everything that reported to T3.
 // Every one must match. If upstream rewrites one, the run fails and names it, so telemetry or a
@@ -124,6 +140,12 @@ const spots = {
     [/"[\w-]+": "\.\/dist\/bin\.mjs"/, `"${cli}": "./dist/bin.mjs",\n    "${slug}": "./dist/bin.mjs"`],
   ],
   "apps/server/src/project/ManagedProjectFolders.ts": [homepage],
+  // Agents may still know the tools by upstream's server names.
+  "packages/shared/src/t3McpToolPresentation.ts": [[/  "[\w-]+",(?=\n  "t3-code-direct")/, '  "t3code",']],
+  "packages/shared/src/t3McpToolPresentation.test.ts": [[/"slash-code:"/, '"t3code:"']],
+  "apps/desktop/resources/linux/com.t3tools.t3code.metainfo.xml": [
+    [/>t3code(?=\.desktop<|<\/icon>|<\/binary>)/g, `>${slug}`],
+  ],
   "apps/mobile/src/features/settings/lib/legal-document-url.ts": [
     homepage,
     [/Url\("(?:privacy-policy|legal)"\)/g, 'Url("blob/main/PRIVACY.md")'],
@@ -241,7 +263,7 @@ const isCatalog = (file) => /^apps\/\w+\/src\/i18n\/translations\/[\w-]+\.json$/
 let changed = 0;
 const failed = Object.keys(spots).filter((file) => !files.includes(file)).map((file) => `${file}: missing`);
 for (const file of files) {
-  if (isCatalog(file)) continue;
+  if (isCatalog(file) || SAMPLE_TEXT.has(file)) continue;
   const full = path.join(root, file);
   const buffer = fs.readFileSync(full);
   if (isBinary(buffer)) continue;
