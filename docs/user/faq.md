@@ -61,7 +61,7 @@ No. Slash focuses on frontier coding agents.
 
 No. Code and prompts go directly from your machine to your chosen provider. With Slash Connect, traffic travels over a Cloudflare tunnel (`cloudflared` on your machine); Slash's relay coordinates the link without proxying your HTTP/WebSocket sessions.
 
-By default, Slash sends usage events with hashed IDs, provider and model names, token counts and timings. A custom model name is replaced by a label. Connection diagnostics are also on. Choose **Off**, **Minimal** or **Full** in **Settings → General → Privacy & telemetry** in the web or desktop app, or set `SLASHCODE_TELEMETRY_ENABLED=false` or `DO_NOT_TRACK=1` on the host. The mobile app's own crash reports and connection traces have separate switches in **Settings → About Slash → Diagnostics**. See [Product usage data](./telemetry.md).
+Slash sends no usage events, error reports or diagnostics to anyone. See [Telemetry](./telemetry.md).
 
 ## Worktrees are eating my disk. How do I clean them up?
 

@@ -142,7 +142,7 @@ const watchedPullRequestDetail = (input: {
     number: input.number,
     title: "Watched pull request",
     body: "",
-    url: `https://github.com/pingdotgg/t3code/pull/${input.number}`,
+    url: `https://github.com/gazarrillo/slash/pull/${input.number}`,
     author: { login: "agent-user", name: null, avatarUrl: null },
     state: "open",
     isDraft: false,
@@ -228,7 +228,7 @@ it.layer(layerTest)("PullRequestWatchReactor", (it) => {
         threadId,
         ...key,
         projectId,
-        url: "https://github.com/pingdotgg/t3code/issues/42",
+        url: "https://github.com/gazarrillo/slash/issues/42",
         displayKey: "#42",
         title: "Issue links",
         source: "manual",
@@ -242,7 +242,7 @@ it.layer(layerTest)("PullRequestWatchReactor", (it) => {
         host: "github.com",
         scope: "gazarrillo/slash",
         projectId,
-        url: "https://github.com/pingdotgg/t3code/issues/42",
+        url: "https://github.com/gazarrillo/slash/issues/42",
         displayKey: "#42",
         title: "Issue links, renamed",
         source: "agent",
@@ -299,7 +299,7 @@ it.layer(layerTest)("PullRequestWatchReactor", (it) => {
         worktreePath: null,
       });
       const key = { host: "github.com", repository: "gazarrillo/slash", number: 7 };
-      const url = "https://github.com/pingdotgg/t3code/pull/7";
+      const url = "https://github.com/gazarrillo/slash/pull/7";
       const watchOf = Effect.map(
         orchestrator.getThreadShell(threadId),
         (thread) => thread?.pullRequests?.[0]?.watch,
@@ -423,7 +423,7 @@ it.layer(layerTest)("PullRequestWatchReactor", (it) => {
         repository: "gazarrillo/slash",
         number: 7,
         watching: true,
-        link: { url: "https://github.com/pingdotgg/t3code/pull/7", source: "agent" as const },
+        link: { url: "https://github.com/gazarrillo/slash/pull/7", source: "agent" as const },
       };
       const watched = Effect.map(
         orchestrator.getThreadShell(threadId),
@@ -489,7 +489,7 @@ it.layer(layerTest)("PullRequestWatchReactor", (it) => {
         repository: "gazarrillo/slash",
         number: 15,
         watching: true,
-        link: { url: "https://github.com/pingdotgg/t3code/pull/15", source: "agent" },
+        link: { url: "https://github.com/gazarrillo/slash/pull/15", source: "agent" },
       });
       const observedLanes: Array<readonly [boolean, boolean]> = [];
       const reactor = yield* PullRequestWatchReactor.makeFromSource.pipe(
@@ -582,7 +582,7 @@ it.layer(layerTest)("PullRequestWatchReactor", (it) => {
           repository: "gazarrillo/slash",
           number: 12,
           watching: on,
-          link: { url: "https://github.com/pingdotgg/t3code/pull/12", source: "agent" },
+          link: { url: "https://github.com/gazarrillo/slash/pull/12", source: "agent" },
         });
       yield* watch(true, "start");
 
@@ -697,7 +697,7 @@ it.layer(layerTest)("PullRequestWatchReactor", (it) => {
           repository: "gazarrillo/slash",
           number: 12,
           watching: on,
-          link: { url: "https://github.com/pingdotgg/t3code/pull/12", source: "agent" },
+          link: { url: "https://github.com/gazarrillo/slash/pull/12", source: "agent" },
         });
       yield* watch(true, "start");
 
@@ -971,7 +971,7 @@ it.layer(layerTest)("PullRequestWatchReactor", (it) => {
           threadId,
           ...key,
           watching: true,
-          link: { url: "https://github.com/pingdotgg/t3code/pull/15", source: "agent" },
+          link: { url: "https://github.com/gazarrillo/slash/pull/15", source: "agent" },
         });
 
         let checks: PullRequestDetail["checks"] = [
@@ -1157,7 +1157,7 @@ it.layer(layerTest)("PullRequestWatchReactor", (it) => {
         worktreePath: null,
       });
       const key = { host: "github.com", repository: "gazarrillo/slash", number: 7 };
-      const url = "https://github.com/pingdotgg/t3code/pull/7";
+      const url = "https://github.com/gazarrillo/slash/pull/7";
       yield* orchestrator.dispatch({
         type: "thread.pull-request.link",
         commandId: CommandId.make(`pr-watch-wake-link-${mode}`),
@@ -1400,7 +1400,7 @@ it.layer(layerTest)("PullRequestWatchReactor", (it) => {
       threadId,
       ...key,
       watching: true,
-      link: { url: "https://github.com/pingdotgg/t3code/pull/7", source: "agent" },
+      link: { url: "https://github.com/gazarrillo/slash/pull/7", source: "agent" },
     });
     let watch = (yield* orchestrator.getThreadShell(threadId))?.pullRequests?.[0]?.watch;
     assert.isDefined(watch);

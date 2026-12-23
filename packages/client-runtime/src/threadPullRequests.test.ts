@@ -59,7 +59,7 @@ function link(
     host: "github.com",
     repository: "gazarrillo/slash",
     number,
-    url: `https://github.com/pingdotgg/t3code/pull/${number}`,
+    url: `https://github.com/gazarrillo/slash/pull/${number}`,
     source: "manual",
     linkedAt: `2026-01-01T00:00:${String(number).padStart(2, "0")}.000Z`,
     snapshot: null,
@@ -245,9 +245,9 @@ describe("chain selection and badge state", () => {
 describe("threadSearchPullRequests", () => {
   const branchPullRequest = {
     projectId: ProjectId.make("project"),
-    repository: "PingDotGG/SlashCode",
+    repository: "GAZARRILLO/SLASH",
     number: 42,
-    url: "https://github.com/pingdotgg/t3code/pull/42",
+    url: "https://github.com/gazarrillo/slash/pull/42",
   };
 
   it("drops a branch PR that duplicates a titled link", () => {
@@ -265,7 +265,7 @@ describe("threadSearchPullRequests", () => {
       {
         number: 42,
         title: "Fix login crash",
-        references: ["gazarrillo/slash#42", "https://github.com/pingdotgg/t3code/pull/42"],
+        references: ["gazarrillo/slash#42", "https://github.com/gazarrillo/slash/pull/42"],
       },
     ]);
   });
@@ -293,7 +293,7 @@ describe("isBranchPullRequestLinkedElsewhere", () => {
     ...others: ReadonlyArray<ReturnType<typeof thread>>
   ) =>
     isBranchPullRequestLinkedElsewhere([target, ...others], target, {
-      url: "https://github.com/pingdotgg/t3code/pull/42",
+      url: "https://github.com/gazarrillo/slash/pull/42",
       number: 42,
     });
 
@@ -321,7 +321,7 @@ describe("threadPullRequestSearchTerms", () => {
     });
     expect(terms).toContain("#12");
     expect(terms).toContain("gazarrillo/slash#12");
-    expect(terms).toContain("https://github.com/pingdotgg/t3code/pull/12");
+    expect(terms).toContain("https://github.com/gazarrillo/slash/pull/12");
     expect(terms).toContain("Fix login");
     expect(terms).toContain("#34");
     expect(terms.join(" ")).not.toContain("56");
@@ -410,7 +410,7 @@ describe("selectInlineLinkedPullRequests", () => {
 
     const plan = selectInlineLinkedPullRequests(
       allLinks,
-      "https://github.com/pingdotgg/t3code/pull/11/",
+      "https://github.com/gazarrillo/slash/pull/11/",
       "open_pr",
     );
     expect(plan.inline.map((line) => line.link.number)).toEqual([11, 10, 12]);
@@ -458,9 +458,9 @@ describe("selectInlineLinkedPullRequests", () => {
         .quickActionDuplicatesLinkedPr,
     ).toBe(true);
     for (const url of [
-      "https://github.example.com/pingdotgg/t3code/pull/10",
+      "https://github.example.com/gazarrillo/slash/pull/10",
       "https://github.com/other/repo/pull/10",
-      "https://github.com/pingdotgg/t3code/pull/11",
+      "https://github.com/gazarrillo/slash/pull/11",
     ]) {
       expect(
         selectInlineLinkedPullRequests([suffixed], url, "open_pr").quickActionDuplicatesLinkedPr,

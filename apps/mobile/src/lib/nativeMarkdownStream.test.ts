@@ -14,7 +14,7 @@ const fileEmbedLabel = (href: string, standalone: boolean) =>
 const replies = {
   "file links, URLs and a heading": [
     "Here is a change in `apps/mobile/src/features/threads/ThreadFeed.tsx` that streams.",
-    "See https://github.com/pingdotgg/t3code/pull/1 or `src/index.ts:42` for **details**.",
+    "See https://github.com/gazarrillo/slash/pull/1 or `src/index.ts:42` for **details**.",
     "A bare path /Users/me/project/src/app.ts and a Windows one `C:\\work\\file.ts` too.",
     "### Heading",
     "Final paragraph with `inline code` and a [link](<C:\\work\\.slash\\a.ts>).",

@@ -143,7 +143,7 @@ describe("parseNewThreadLink", () => {
     for (const [pr, pullRequest] of [
       ["gazarrillo/slash/42", slashcode],
       ["gazarrillo/slash#42", slashcode],
-      ["https://github.com/pingdotgg/t3code/pull/42/files", slashcode],
+      ["https://github.com/gazarrillo/slash/pull/42/files", slashcode],
       [
         "https://bitbucket.org/atlassian/python-bitbucket/pull-requests/7/overview",
         {
@@ -222,7 +222,7 @@ describe("findPromptLinkProjects", () => {
         archivedAt: "2026-12-01T00:00:00.000Z",
         repositoryIdentity: identity("github.com/gazarrillo/slash"),
       },
-      { id: "recent", repositoryIdentity: identity("github.com/PingDotGG/SlashCode") },
+      { id: "recent", repositoryIdentity: identity("github.com/GAZARRILLO/SLASH") },
       { id: "older", repositoryIdentity: identity("github.com/gazarrillo/slash") },
     ];
     const ids = (path: string) =>

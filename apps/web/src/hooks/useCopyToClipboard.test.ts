@@ -79,7 +79,7 @@ describe("resolveActiveReferenceCopyTarget", () => {
     host: "github.com",
     repository: "gazarrillo/slash",
     number: 99,
-    url: "https://github.com/pingdotgg/t3code/pull/99",
+    url: "https://github.com/gazarrillo/slash/pull/99",
     source: "manual",
     linkedAt: "2026-01-01T00:00:00.000Z",
     snapshot: null,

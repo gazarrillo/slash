@@ -193,11 +193,11 @@ describe("pullRequestReferenceHostTarget", () => {
     const pr = { repository: "gazarrillo/slash", number: 49038 };
     expect(pullRequestReferenceHostTarget({ ...pr, host: "source.tanstack.com" }, github)).toEqual({
       provider: "tanstack-source",
-      url: "https://source.tanstack.com/@pingdotgg/t3code/pull/49038",
+      url: "https://source.tanstack.com/@gazarrillo/slash/pull/49038",
     });
     expect(pullRequestReferenceHostTarget(pr, github)).toEqual({
       provider: "github",
-      url: "https://github.com/pingdotgg/t3code/pull/49038",
+      url: "https://github.com/gazarrillo/slash/pull/49038",
     });
     expect(pullRequestReferenceHostTarget({ ...pr, host: "github.com" }, github).provider).toBe(
       "github",

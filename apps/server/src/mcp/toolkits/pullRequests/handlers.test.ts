@@ -1062,7 +1062,7 @@ it.layer(layerBaseSupport)("pull requests toolkit", (it) => {
           host: "github.com",
           repository: "gazarrillo/slash",
           number: 55282,
-          url: "https://github.com/pingdotgg/t3code/pull/55282",
+          url: "https://github.com/gazarrillo/slash/pull/55282",
           source: "agent" as const,
           linkedAt: "2026-12-13T00:00:00Z",
           snapshot: null,

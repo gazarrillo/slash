@@ -3691,7 +3691,7 @@ it.effect("starts an agent pull request watch without reading runs Stop cannot h
         repository: "gazarrillo/slash",
         number: 15,
         watching: true,
-        link: { url: "https://github.com/pingdotgg/t3code/pull/15", source: "agent" },
+        link: { url: "https://github.com/gazarrillo/slash/pull/15", source: "agent" },
       }),
     );
     assert.isTrue(Exit.isSuccess(exit), String(exit));
