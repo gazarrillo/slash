@@ -139,6 +139,72 @@ const testText = [
 // Tests of generic behavior that only use upstream's names as sample text.
 const SAMPLE_TEXT = new Set(["packages/shared/src/readAloud.test.ts"]);
 
+// Test samples that must agree with each other after renaming, and tests of what this fork turns off.
+// They run last, on the renamed text and paths. A miss only prints a note: at worst one test fails.
+const [owner, repoName] = repo.split("/");
+const title = (value) => value[0].toUpperCase() + value.slice(1);
+const manifestName = [/(?<=\{"name":")slash(?=","version")/g, slug];
+const samples = {
+  "packages/shared/src/desktopAppControl.test.ts": [[/repeat\(56\)/g, "repeat(53)"]],
+  "packages/shared/src/hostRequest.test.ts": [[/CYPP-M4EE/, "JBFJ-F3DR"]],
+  "packages/shared/src/paletteSearch.test.ts": [[/"slash-code#(?=2288)/g, `"${repoName}#`]],
+  "packages/shared/src/readAloud.test.ts": [[/pingdotgg\/t3code/g, "pingdotgg/slashcode"]],
+  "packages/shared/src/telemetryScrub.test.ts": [
+    [/failed for slash and/g, "failed for me and"],
+    [/\["slash", "Bob"/, '["me", "Bob"'],
+  ],
+  "packages/client-runtime/src/authorization/remote.test.ts": [
+    [/%3At3%3A/g, "%3Aslash%3A"],
+    [/client_label=Slash\+Code\+/g, `client_label=${name}+`],
+  ],
+  "packages/client-runtime/src/operations/projects.test.ts": [
+    [/(?<=\/tree\/", )"slash-code"/g, `"${repoName}"`],
+  ],
+  "packages/client-runtime/src/state/filesystem.test.ts": [
+    [/"slash-code"/g, '"slashcode"'],
+    [/names\("tcd"\)/, 'names("scd")'],
+  ],
+  "apps/web/src/components/pullRequest/pullRequestProjectFilter.logic.test.ts": [
+    [/title: "slash-code"/, 'title: "slashcode"'],
+  ],
+  "apps/web/src/components/settings/settingsScope.test.ts": [[/"slashcode \/ /g, '"slash-code / ']],
+  "apps/server/src/cloud/bootService.test.ts": [[/\bslashcode-/g, "slash-code-"]],
+  "apps/server/src/cloud/relayTracing.test.ts": [
+    [/isTrue\(allowedFor/g, "isFalse(allowedFor"],
+    [/reports the server's relay tracing policy to clients/, "never reports relay tracing as allowed"],
+  ],
+  "apps/server/src/cli/invocation.test.ts": [manifestName],
+  "apps/server/src/environment/ServerEnvironment.test.ts": [manifestName],
+  "apps/server/src/git/GitManager.test.ts": [
+    [/(\.private",\s+headRepositoryOwnerLogin: )"pingdotgg"/, `$1"${owner}"`],
+  ],
+  "apps/server/src/mcp/McpHttpServer.test.ts": [
+    [/offers agent feedback tools only while the setting is on, to every client/, "never offers agent feedback tools, whatever the setting"],
+    [/expect\(yield\* found\)\.toEqual\(expect\.arrayContaining\(\["slash_feedback"\]\)\)/, "expect(yield* found).toEqual([])"],
+    [/(expect\(yield\* listed\(token\)\)\.toEqual\(\[)"slash_feedback"\]/, "$1]"],
+  ],
+  "apps/server/src/orchestration-v2/PullRequestWatchReactor.test.ts": [
+    [/Pingdotgg\/Slashcode/g, `${title(owner)}/${title(repoName)}`],
+  ],
+  "apps/server/src/project/RepositoryIdentityResolver.test.ts": [
+    [/(?<=identity\?\.name\)\.toBe\()"slash-code"/g, '"slashcode"'],
+  ],
+  // The budget file holds upstream's sizes, and our longer names add a little to each.
+  "apps/server/src/provider/AgentContextBudget.test.ts": [
+    [
+      /expect\(\s*measured,\s*("[^"]*"),\s*\)\.toEqual\(budget\);/,
+      "for (const key of Object.keys(budget) as Array<keyof typeof budget>) {\n        expect(measured[key], $1).toBeLessThanOrEqual(budget[key] * 1.02);\n      }",
+    ],
+  ],
+  "apps/server/src/speech/SpeechService.test.ts": [[/Open T 3 code and/, "Open slash and"]],
+  "apps/server/src/speech/customWords.test.ts": [
+    [/\["Slash", "Slash"\], "t 3 codex"\)\)\.toBe\("Slash codex"\)/, '["P3", "P3 Code"], "p 3 codex")).toBe("P3 codex")'],
+  ],
+  "apps/server/src/orchestration-v2/Adapters/AcpAdapter.test.ts": [
+    [/"Web search: t3 code"/, `"Web search: ${name.toLowerCase()}"`],
+  ],
+};
+
 // Exact spots the generic rules cannot cover: product wording, and everything that reported to T3.
 // Every one must match. If upstream rewrites one, the run fails and names it, so telemetry or a
 // false claim cannot slip back in unnoticed.
@@ -508,6 +574,21 @@ for (const file of new Set(all)) {
     for (let dir = path.dirname(full); fs.readdirSync(dir).length === 0; dir = path.dirname(dir)) fs.rmdirSync(dir);
   }
 }
+const missed = [];
+for (const [file, rules] of Object.entries(samples)) {
+  const full = path.join(root, file);
+  if (!fs.existsSync(full)) {
+    missed.push(`${file}: missing`);
+    continue;
+  }
+  let value = fs.readFileSync(full, "utf8");
+  for (const [from, to] of rules) {
+    const next = value.replace(from, to);
+    if (next === value) missed.push(`${file}: ${from}`);
+    value = next;
+  }
+  fs.writeFileSync(full, value);
+}
 const lock = path.join(root, "pnpm-lock.yaml");
 let locked = fs
   .readFileSync(lock, "utf8")
@@ -521,6 +602,10 @@ console.log(`Rebranded ${changed} files.`);
 if (unresolved.length > 0) {
   console.log(`${unresolved.length} translation keys need \`vp run i18n:generate\`:`);
   for (const line of unresolved) console.log(`  ${line}`);
+}
+if (missed.length > 0) {
+  console.log(`${missed.length} test samples changed upstream. If their tests fail, update \`samples\` in slash/rebrand.mjs:`);
+  for (const line of missed) console.log(`  ${line}`);
 }
 if (failed.length > 0) {
   console.error(`\n${failed.length} exact edits no longer match upstream. Update \`spots\` in slash/rebrand.mjs:`);
