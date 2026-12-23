@@ -210,7 +210,7 @@ const executeFixtureBatch = Effect.fnUntraced(function* (cases: ReadonlyArray<Ba
   yield* fs.writeFileString(
     configPath,
     yield* encodeOxlintConfig({
-      jsPlugins: [{ name: "slash-code", specifier: pluginPath }],
+      jsPlugins: [{ name: "slashcode", specifier: pluginPath }],
       rules: {},
       overrides,
     }),

@@ -43,7 +43,7 @@ import requireSuppressionReason from "./rules/require-suppression-reason.ts";
 
 export default definePlugin({
   meta: {
-    name: "slash-code",
+    name: "slashcode",
   },
   rules: {
     "max-settings-description-length": maxSettingsDescriptionLength,
