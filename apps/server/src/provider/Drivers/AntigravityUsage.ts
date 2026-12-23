@@ -51,7 +51,7 @@ export class AntigravityUsage extends Context.Service<
     }) => Effect.Effect<ReadonlyArray<ProviderUsageScan>, UsageReadError>;
     readonly awaitPersisted: Effect.Effect<void>;
   }
->()("slash/provider/Drivers/AntigravityUsage") {}
+>()("slash-code/provider/Drivers/AntigravityUsage") {}
 
 const make = Effect.gen(function* () {
   const digest = yield* Digest.Digest;

@@ -51,7 +51,7 @@ export class SpeechAligner extends Context.Service<
       language: string,
     ) => Effect.Effect<AlignmentSession | undefined>;
   }
->()("slash/speech/SpeechAligner") {}
+>()("slash-code/speech/SpeechAligner") {}
 
 /**
  * A word as the aligner spells it: lowercase ASCII letters and apostrophes, or undefined when it

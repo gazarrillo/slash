@@ -217,7 +217,7 @@ export class DesktopTelemetryReceiver extends Context.Service<
     /** The reason each time the desktop app's main window renderer process dies. */
     readonly rendererGone: Stream.Stream<DesktopRendererGoneReport["reason"]>;
   }
->()("slash/resourceTelemetry/DesktopTelemetryReceiver") {}
+>()("slash-code/resourceTelemetry/DesktopTelemetryReceiver") {}
 
 class DesktopShellCertificatesUpdateFailed extends Schema.TaggedError<DesktopShellCertificatesUpdateFailed>()(
   "DesktopShellCertificatesUpdateFailed",

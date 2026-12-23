@@ -31,7 +31,7 @@ export class SlashProjectFileLoader extends Context.Service<
     /** Never fails; missing/unreadable/invalid files return none, with warnings for invalid files. */
     readonly load: (workspaceRoot: string) => Effect.Effect<Option.Option<SlashProjectFile>>;
   }
->()("slash/project/SlashProjectFileLoader") {}
+>()("slash-code/project/SlashProjectFileLoader") {}
 
 const logSlashProjectFileLoadError = (error: SlashProjectFileLoadError) =>
   Effect.logWarning(error).pipe(

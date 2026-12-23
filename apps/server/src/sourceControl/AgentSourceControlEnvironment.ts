@@ -15,7 +15,7 @@ export class AgentSourceControlEnvironment extends Context.Service<
       cwd: string,
     ) => Effect.Effect<Readonly<Record<string, Redacted.Redacted<string>>>>;
   }
->()("slash/sourceControl/AgentSourceControlEnvironment") {}
+>()("slash-code/sourceControl/AgentSourceControlEnvironment") {}
 
 const NONE: Readonly<Record<string, Redacted.Redacted<string>>> = {};
 const none = AgentSourceControlEnvironment.of({

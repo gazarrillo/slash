@@ -543,7 +543,7 @@ export class ExternalLauncher extends Context.Service<
     readonly launchBrowser: (target: string) => Effect.Effect<void, ExternalLauncherError>;
     readonly launchEditor: (input: LaunchEditorInput) => Effect.Effect<void, ExternalLauncherError>;
   }
->()("slash/process/externalLauncher") {}
+>()("slash-code/process/externalLauncher") {}
 
 const resolveEditorLaunch = Effect.fn("resolveEditorLaunch")(function* (
   input: LaunchEditorInput,
@@ -947,7 +947,7 @@ const defaultWindowsNativeProbes = makeWindowsNativeProbes(
 
 /** Native Win32 session and HKCR registry probes via `koffi`; `null` forces subprocess fallbacks. */
 export const WindowsNativeProbes = Context.Reference<WindowsNativeProbesService | null>(
-  "slash/process/externalLauncher/WindowsNativeProbes",
+  "slash-code/process/externalLauncher/WindowsNativeProbes",
   {
     defaultValue: () => defaultWindowsNativeProbes,
   },

@@ -77,7 +77,7 @@ export class VendorCliInstallation extends Context.Service<
     readonly state: (driver: VendorCliInstallDriver) => Effect.Effect<ProviderInstallState>;
     readonly changes: (driver: VendorCliInstallDriver) => Stream.Stream<ProviderInstallState>;
   }
->()("slash/provider/VendorCliInstallation") {}
+>()("slash-code/provider/VendorCliInstallation") {}
 
 const DISPLAY_NAMES: Record<VendorCliInstallDriver, string> = {
   claudeAgent: "Claude Code",

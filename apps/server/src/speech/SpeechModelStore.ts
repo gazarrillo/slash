@@ -142,7 +142,7 @@ export class SpeechModelStore extends Context.Service<
     /** Removes Slash's file or link; a linked file itself is left in place. */
     readonly remove: (model: ModelFile) => Effect.Effect<void, PlatformError.PlatformError>;
   }
->()("slash/speech/SpeechModelStore") {}
+>()("slash-code/speech/SpeechModelStore") {}
 
 const DOWNLOAD_ATTEMPTS = 3;
 const PARTIAL_FILENAME =

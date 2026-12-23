@@ -48,7 +48,7 @@ export class HostResources extends Context.Service<
     /** The latest pressure, sampling once when nobody listens. */
     readonly readPressure: Effect.Effect<HostPressure>;
   }
->()("slash/resourceTelemetry/HostResources") {}
+>()("slash-code/resourceTelemetry/HostResources") {}
 
 interface HostCpuSample {
   readonly times: {
@@ -74,7 +74,7 @@ export const HostSystemProbes = Context.Reference<{
   readonly freemem: () => number;
   readonly loadavg: () => ReadonlyArray<number>;
   readonly availableParallelism: () => number;
-}>("slash/resourceTelemetry/HostResources/HostSystemProbes", {
+}>("slash-code/resourceTelemetry/HostResources/HostSystemProbes", {
   defaultValue: () => ({
     statfs: (path) => NodeFSP.statfs(path),
     realpath: (path) => NodeFSP.realpath(path),

@@ -63,7 +63,7 @@ export class ProviderSessionRuntimeRepository extends Context.Service<
       ProviderSessionRuntimeRepositoryError
     >;
   }
->()("slash/persistence/ProviderSessionRuntime/ProviderSessionRuntimeRepository") {}
+>()("slash-code/persistence/ProviderSessionRuntime/ProviderSessionRuntimeRepository") {}
 
 const ProviderSessionRuntimeDbRowSchema = ProviderSessionRuntime.mapFields(
   Struct.assign({

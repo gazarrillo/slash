@@ -65,7 +65,7 @@ export class DesktopBrowserChannel extends Context.Service<
     /** Never fails. A failed write means a broken channel; the next backend starts with no turns. */
     readonly turn: (threadId: string, active: boolean) => Effect.Effect<void>;
   }
->()("slash/preview/DesktopBrowserChannel") {}
+>()("slash-code/preview/DesktopBrowserChannel") {}
 
 export const makeFromInput = Effect.fn("DesktopBrowserChannel.makeFromInput")(function* <E = never>(
   input: Stream.Stream<Uint8Array, Error>,

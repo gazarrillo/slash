@@ -8,7 +8,7 @@ import * as Schema from "effect/Schema";
 
 /** One tool call's declared failure code, written by its handler. */
 export const ToolCallFailure = Context.Reference<{ code?: string } | undefined>(
-  "slash/mcp/ToolCallFailure",
+  "slash-code/mcp/ToolCallFailure",
   { defaultValue: () => undefined },
 );
 
@@ -59,7 +59,7 @@ const makeToolFailures = () => {
 
 /** The latest failed call of each tool in each thread; remembers nothing without `layer`. */
 export const ToolFailures = Context.Reference<ReturnType<typeof makeToolFailures>>(
-  "slash/mcp/ToolFailures",
+  "slash-code/mcp/ToolFailures",
   { defaultValue: () => ({ note: () => {}, latest: () => undefined }) },
 );
 

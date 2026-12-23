@@ -153,7 +153,7 @@ export interface CodexAppServerClientFactoryShape {
 export class CodexAppServerClientFactory extends Context.Service<
   CodexAppServerClientFactory,
   CodexAppServerClientFactoryShape
->()("slash/orchestration-v2/Adapters/CodexAdapterSupport/CodexAppServerClientFactory") {}
+>()("slash-code/orchestration-v2/Adapters/CodexAdapterSupport/CodexAppServerClientFactory") {}
 
 export type CodexAdapterDriverEnv =
   | CodexAppServerClientFactory

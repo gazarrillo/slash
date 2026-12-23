@@ -60,7 +60,7 @@ export class PeerClientPairingIssuer extends Context.Service<
       | EnvironmentAuth.ServerAuthInternalError
     >;
   }
->()("slash/peer/PeerClientPairing/PeerClientPairingIssuer") {}
+>()("slash-code/peer/PeerClientPairing/PeerClientPairingIssuer") {}
 
 /**
  * The linking side: gets a client of this environment a pairing credential for an environment
@@ -85,7 +85,7 @@ export class PeerClientPairing extends Context.Service<
       client: { readonly sessionId: AuthSessionId },
     ) => Effect.Effect<PeerLinkClientPairingResult, PeerLinkError>;
   }
->()("slash/peer/PeerClientPairing") {}
+>()("slash-code/peer/PeerClientPairing") {}
 
 const makeIssuer = Effect.gen(function* () {
   const auth = yield* EnvironmentAuth.EnvironmentAuth;

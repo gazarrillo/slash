@@ -39,7 +39,7 @@ export class TriageService extends Context.Service<
     /** Waits for the background removal of earlier builds' clones. */
     readonly drain: Effect.Effect<void>;
   }
->()("slash/triage/TriageService") {}
+>()("slash-code/triage/TriageService") {}
 
 const describeClient = (client: AuthClientPresentationMetadata) =>
   [

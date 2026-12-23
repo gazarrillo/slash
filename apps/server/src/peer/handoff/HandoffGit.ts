@@ -203,7 +203,7 @@ export class HandoffGit extends Context.Service<
       HandoffGitError
     >;
   }
->()("slash/peer/handoff/HandoffGit") {}
+>()("slash-code/peer/handoff/HandoffGit") {}
 
 const IDENTITY = {
   GIT_AUTHOR_NAME: "Slash",

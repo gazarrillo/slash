@@ -291,7 +291,7 @@ export class PullRequestWatchReactor extends Context.Service<
     readonly start: () => Effect.Effect<void, never, Scope.Scope>;
     readonly sweep: Effect.Effect<void>;
   }
->()("slash/orchestration-v2/PullRequestWatchReactor") {}
+>()("slash-code/orchestration-v2/PullRequestWatchReactor") {}
 
 export class PullRequestWatchSource extends Context.Service<
   PullRequestWatchSource,
@@ -307,7 +307,7 @@ export class PullRequestWatchSource extends Context.Service<
     | "changes"
     | "withSharedProjectReads"
   >
->()("slash/orchestration-v2/PullRequestWatchReactor/PullRequestWatchSource") {}
+>()("slash-code/orchestration-v2/PullRequestWatchReactor/PullRequestWatchSource") {}
 
 /** @public */
 export const makeWithSource = Effect.fn("PullRequestWatchReactor.makeWithSource")(function* (

@@ -28,7 +28,7 @@ import type * as Scope from "effect/Scope";
 import * as Stream from "effect/Stream";
 
 export class WorkspaceRetryStopped extends Context.Reference<Effect.Effect<boolean>>(
-  "slash/project/WorktreeSetupTracker/WorkspaceRetryStopped",
+  "slash-code/project/WorktreeSetupTracker/WorkspaceRetryStopped",
   { defaultValue: () => Effect.succeed(false) },
 ) {}
 
@@ -92,7 +92,7 @@ export class WorktreeSetupTracker extends Context.Service<
       input: WorktreeSetupSubscribeInput,
     ) => Stream.Stream<WorktreeSetupSnapshot | null>;
   }
->()("slash/project/WorktreeSetupTracker") {}
+>()("slash-code/project/WorktreeSetupTracker") {}
 
 const TAIL_LINE_LIMIT = 4;
 

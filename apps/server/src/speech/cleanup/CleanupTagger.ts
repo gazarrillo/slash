@@ -68,7 +68,7 @@ export class SpeechCleanupTagger extends Context.Service<
     /** Frees the loaded model; the next clean loads it again. */
     readonly release: Effect.Effect<void>;
   }
->()("slash/speech/cleanup/CleanupTagger/SpeechCleanupTagger") {}
+>()("slash-code/speech/cleanup/CleanupTagger/SpeechCleanupTagger") {}
 
 const make = Effect.gen(function* () {
   const fs = yield* FileSystem.FileSystem;

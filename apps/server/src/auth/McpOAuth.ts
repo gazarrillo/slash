@@ -242,7 +242,7 @@ export class McpOAuth extends Context.Service<
       readonly token: AuthMcpTokenRequest;
     }) => Effect.Effect<AuthMcpTokenResult, AuthMcpTokenError>;
   }
->()("slash/auth/McpOAuth") {}
+>()("slash-code/auth/McpOAuth") {}
 
 const redirectWith = (
   redirectUri: string,

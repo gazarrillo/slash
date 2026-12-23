@@ -365,7 +365,7 @@ export interface ProviderSessionManagerV2Shape {
 export class ProviderSessionManagerV2 extends Context.Service<
   ProviderSessionManagerV2,
   ProviderSessionManagerV2Shape
->()("slash/orchestration-v2/ProviderSessionManager/ProviderSessionManagerV2") {}
+>()("slash-code/orchestration-v2/ProviderSessionManager/ProviderSessionManagerV2") {}
 
 interface LiveSessionEntry {
   readonly openedCwd: string | null;
