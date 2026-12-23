@@ -54,6 +54,11 @@ const text = [
   [/https:\/\/(relay|ingest)\.t3\.codes/g, `https://$1.${hostedAppHost.replace(/^app\./, "")}`],
   [/T3 Tools’ (?=liability)/g, `${name}’s `],
 
+  // Upstream's sign-in service, Apple team and Expo project. A build of ours must never use them.
+  [/pk_live_Y2xlcmsudDMuY29kZXMk|hzxSgY2cH10sDU2r/g, ""],
+  [/(DEVELOPMENT_TEAM = )ARK85ZXQ4Z/g, '$1""'],
+  [/ARK85ZXQ4Z(?=\.com\.t3tools)/g, "TEAMID"],
+
   // Identifiers that would collide with an installed T3 Code.
   [/com\.t3tools\.t3-?code/gi, appId],
   [/(?<![\w-])t3code(-dev|-preview|-nightly)?:(?=\/\/|["'`],?\s*[\].,)])/g, `${slug}$1:`],
@@ -211,6 +216,22 @@ const samples = {
 const homepage = [/https:\/\/t3\.codes(?=["')]|$| for documentation)/gm, repoUrl];
 const drop = (pattern) => [pattern, ""];
 const spots = {
+  ".env.example": [
+    [/# Optional: T3 Connect[\s\S]*?(?=# Do not add server-side)|# Optional: \w+ Connect[\s\S]*?(?=# Do not add server-side)/, `# Optional: ${name} runs no accounts or relay. Fill these in only to host your own.\n`],
+    [/# Production Clerk instance\. To use your own, get/, "# Your own Clerk instance: get"],
+    [/# Production relay\. For/, "# For"],
+  ],
+  "apps/mobile-nitro/src/cloud/config.ts": [
+    [/^\/\/ [^\n]*\n/, `// ${name} runs no accounts or relay, so these are blank.\n`],
+    [/(RELAY_URL = )"[^"]*"/, '$1""'],
+  ],
+  "apps/mobile/app.config.ts": [
+    [/(updates: \{\n\s*)enabled: [^\n]*\n\s*url: "https:\/\/u\.expo\.dev\/[^"]*",/, "$1enabled: false,"],
+    drop(/ *\/\/ Avoid Personal Team fallback[^\n]*\n *appleTeamId: "[^"]*",\n/),
+    drop(/ *projectId: "[0-9a-f-]{36}",\n/),
+    drop(/ *owner: "pingdotgg",\n/),
+  ],
+  "apps/mobile/eas.json": [drop(/ *"ios": \{\s*"ascAppId": "\d+"\s*\},\n/)],
   "apps/web/src/components/sidebar/SidebarChrome.tsx": [
     [/\{"Code"\}/, `{"${name}"}`],
     drop(/\n *\{\/\* oxlint-disable-next-line [^\n]* -- product wordmark \*\/\}/),
