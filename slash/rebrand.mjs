@@ -1,0 +1,361 @@
+#!/usr/bin/env node
+// Turns an upstream T3 Code tree into a Slash-branded one. No dependencies.
+// Usage: node slash/rebrand.mjs [targetDir]
+// It must stay a pure function of the upstream files and this folder: slash/sync.sh runs it on
+// every upstream update before merging, so branding never causes merge conflicts.
+import { execFileSync } from "node:child_process";
+import { createHash } from "node:crypto";
+import fs from "node:fs";
+import path from "node:path";
+
+const here = import.meta.dirname;
+const root = path.resolve(process.argv[2] ?? path.join(here, ".."));
+const brand = JSON.parse(fs.readFileSync(path.join(here, "brand.json"), "utf8"));
+const { name, slug, cli, repo, appId, homeDir, hostedAppHost } = brand;
+const repoUrl = `https://github.com/${repo}`;
+const git = (...args) =>
+  execFileSync("git", ["-C", root, ...args], { encoding: "utf8", maxBuffer: 1 << 28 });
+
+for (const entry of brand.remove) fs.rmSync(path.join(root, entry), { recursive: true, force: true });
+
+// Never touched: legal notices, vendored code, lockfiles, and this folder.
+const SKIP =
+  /^(slash\/|\.repos\/|patches\/|third-party-licenses|LICENSE$|pnpm-lock\.yaml$|native\/libghostty-vt\/|.*\/LICENSE$|.*Cargo\.lock$|apps\/server\/schema\/)/;
+const files = [
+  ...new Set(git("ls-files", "-z", "--cached", "--others", "--exclude-standard").split("\0")),
+].filter((file) => file && !SKIP.test(file) && fs.lstatSync(path.join(root, file), { throwIfNoEntry: false })?.isFile());
+
+const OLD_MARK = /M33\.4509 93V47\.56[^"']*93\.96Z/g;
+const mark = (([sx, sy]) => (x, y) =>
+  `${(62.73 + (x - 256) * sx).toFixed(2)} ${(65.48 + (y - 256) * sy).toFixed(2)}`)([0.17366, 0.17366]);
+const NEW_MARK =
+  `M${mark(236, 92)}L${mark(328, 92)}L${mark(172, 420)}L${mark(80, 420)}Z` +
+  `M${mark(290, 344)}L${mark(432, 344)}L${mark(432, 420)}L${mark(254, 420)}Z`;
+
+const SUBCOMMANDS =
+  "service|auth|update|workflow|serve|start|pair|triage|policy|release|doctor|theme|feedback|browser|environment|status|usage|trace|install|uninstall|project|app|mcp|connect|checkpoint|command|launcher|up|--\\w+";
+
+const text = [
+  // Links. Issue and pull request links keep pointing at upstream history.
+  [/https:\/\/raw\.githubusercontent\.com\/pingdotgg\/t3code\//g, `https://raw.githubusercontent.com/${repo}/`],
+  [/(?<![\w-])pingdotgg\/t3code(?![\w-]|\/(?:issues|pull|commit|discussions)\/[\d$])/g, repo],
+  [/"pingdotgg"( && \w+\.repo === )"t3code"/g, `"${repo.split("/")[0]}"$1"${repo.split("/")[1]}"`],
+  [/https:\/\/t3\.codes\/install\.(sh|ps1)/g, `https://raw.githubusercontent.com/${repo}/main/scripts/install.$1`],
+  [/https:\/\/t3\.codes\/(?:download(?:\?channel=\w+)?|mobile)/g, `${repoUrl}/releases`],
+  [/https:\/\/t3\.codes\/(?:privacy-policy|terms-of-service)(?:#\w+)?/g, `${repoUrl}/blob/main/PRIVACY.md`],
+  [/https:\/\/t3\.codes\/docs\/([\w-]+)/g, `${repoUrl}/blob/main/docs/user/$1.md`],
+  [/(?<![\w-])(?:(nightly|latest)\.)?app\.t3\.codes/g, (_, channel) => (channel ? `${channel}.` : "") + hostedAppHost],
+  [/(?:hello|noreply|security)@t3\.codes/g, `noreply@${hostedAppHost.replace(/^app\./, "")}`],
+
+  [/https:\/\/(relay|ingest)\.t3\.codes/g, `https://$1.${hostedAppHost.replace(/^app\./, "")}`],
+  [/T3 Tools’ (?=liability)/g, `${name}’s `],
+
+  // Identifiers that would collide with an installed T3 Code.
+  [/com\.t3tools\.t3-?code/gi, appId],
+  [/(?<![\w-])t3code(-dev|-preview|-nightly)?:(?=\/\/|["'`],?\s*[\].,)])/g, `${slug}$1:`],
+  [/(["'`])t3code-v2\1/g, `$1${slug}$1`],
+  [/(["'`])t3code(-dev|-preview|-nightly)?\1/g, `$1${slug}$2$1`],
+  [/(?<![\w.$)\]}])\.t3(?![\w-]|\.(?:codes|chat|tools|gg)\b)/g, homeDir],
+  // The executable, wherever a path ends in it.
+  [/(?<=[\w}.:"'*~][/\\]{1,2})t3(?=\.exe\b|\.cmd\b|["'`\s,);&|]|\\n|$)/gm, cli],
+
+  // Names people read.
+  [/T3[\s\u00a0]+Connect\b/g, `${name} Connect`],
+  [/T3-Connect\b/g, `${name}-Connect`],
+  [/T3[\s\u00a0]+Codes?\b/g, name],
+  [/T3-Code\b/g, name],
+  [/T3%20Code\b/g, encodeURIComponent(name)],
+  [/T3 code\b/g, name],
+  [/(?<=aria-label="|accessibilityLabel="|app: ")T3(?=")/g, name],
+  [/(?<![\w@/.$-])T3(?=(?:'s|’s)?[ ](?!Chat|Tools|Stack)[a-zA-Z(])/g, name],
+
+  // The command.
+  [new RegExp(`(?<![\\w@/.$-])t3 (?=(?:${SUBCOMMANDS})(?![\\w-]))`, "g"), `${cli} `],
+
+  // The prefix of branches the app creates.
+  [/(WORKTREE_BRANCH_PREFIX = |branchNamePrefix: [^\n]*succeed\(|short: )"t3"/g, `$1"${cli}"`],
+  [/(?<=["'`])t3\/(?=["'`])/g, `${cli}/`],
+  [/(?<=["'`])t3\/(?=(?:add-search|mobile-workflows)["'`])/g, `${cli}/`],
+  [/\bt3-(?=[0-9a-f]{8}\b)/g, `${cli}-`],
+  [/affected\.includes\("t3"\)/g, `affected.includes("${slug}")`],
+  [/(?<=<code>)t3(?=<\/code>)/g, cli],
+  [/(?<=`)t3(?=\\?`)/g, cli],
+  [/(?<![\w@/.$-])t3(?= (?:CLI|command|thread (?:send|start|list))\b)/g, cli],
+];
+
+// `slash` on npm is someone else's package, so anything npm runs must say the full slug. These run
+// before the rules that rename the command.
+const npmText = [
+  [/(?<=(?:npx|bunx|dlx|npm install -g|npm i -g|npm uninstall -g) (?:-y |--yes )?)t3(?=@|[ `"'.\n])/g, slug],
+  [/(?<=node_modules(?:\\?\/|\\{1,2}))t3(?![\w-])/g, slug],
+  [/(?<![\w@/.-])t3@(?=latest|nightly|preview|\$\{|\d)/g, `${slug}@`],
+  [/(channel === undefined \? )"t3"/g, `$1"${slug}"`],
+];
+
+// The command's own plumbing: launchers, archives, installers, remote bootstrap.
+const CLI_FILES =
+  /^(apps\/server\/(package\.json|vite\.config\.ts|src\/(bin|binCli|entrypoint|cli\/|cloud\/(pinned|service|boot|selfUpdate)|serviceLauncher|desktopUpdate\/))|apps\/desktop\/(vite\.config\.ts|src\/(app\/DesktopCli|backend\/DesktopBackendConfiguration|wsl\/|updates\/))|packages\/ssh\/|packages\/shared\/src\/cliRelease|scripts\/(install|build-cli|build-npm-launcher|npm-launcher\/|smoke-cli|lib\/))/;
+const cliText = [
+  [/(NPM_LAUNCHER_PACKAGE_NAME = |manifest\.name, )"t3"/g, `$1"${slug}"`],
+  [/\bbin\.t3\b/g, `bin.${cli}`],
+  [/"name": "t3"/g, `"name": "${slug}"`],
+  [/(name === |name !== |name: )"t3"/g, `$1"${slug}"`],
+  [/lib\/node_modules\/t3(?![\w-])/g, `lib/node_modules/${slug}`],
+  [/"t3#/g, `"${slug}#`],
+  [/(["'`/\\])t3(\.cmd|\.exe)?(?=["'`])/g, `$1${cli}$2`],
+  [/(?<![\w@.$-])t3-(?=\$\{version|\d+\.\d)/g, `${cli}-`],
+  // Everything left that is not a service tag ("t3/cli/...") or a host name.
+  [/(?<![\w@.$-]|:\/\/)t3(?![\w-]|\/[a-z]|\\?\.mjs\b|\.tgz\b)/g, cli],
+];
+
+// Tests that spell out the default branch prefix.
+const testText = [[/(?<=["'`])t3\/(?=[a-z0-9][^"'`/$]*(?:["'`]|\$\{))/g, `${cli}/`]];
+
+// Exact spots the generic rules cannot cover: product wording, and everything that reported to T3.
+// Every one must match. If upstream rewrites one, the run fails and names it, so telemetry or a
+// false claim cannot slip back in unnoticed.
+const homepage = [/https:\/\/t3\.codes(?=["')]|$| for documentation)/gm, repoUrl];
+const drop = (pattern) => [pattern, ""];
+const spots = {
+  "apps/web/src/components/sidebar/SidebarChrome.tsx": [[/\{"Code"\}/, `{"${name}"}`]],
+  "apps/web/src/components/ui/standalone-page.tsx": [[/>Code<\/span>/, `>${name}</span>`]],
+  "apps/server/package.json": [
+    [/"[\w-]+": "\.\/dist\/bin\.mjs"/, `"${cli}": "./dist/bin.mjs",\n    "${slug}": "./dist/bin.mjs"`],
+  ],
+  "apps/server/src/project/ManagedProjectFolders.ts": [homepage],
+  "apps/mobile/src/features/settings/lib/legal-document-url.ts": [
+    homepage,
+    [/Url\("(?:privacy-policy|legal)"\)/g, 'Url("blob/main/PRIVACY.md")'],
+    [/Url\("security-policy"\)/, 'Url("blob/main/SECURITY.md")'],
+    [/Url\("terms-of-service"\)/, 'Url("blob/main/LICENSE")'],
+  ],
+  "scripts/build-desktop-artifact.ts": [homepage],
+  "apps/mobile-nitro/src/features/settings/AboutScreens.tsx": [
+    [/https:\/\/t3\.codes\/(?:legal|security-policy)/g, `${repoUrl}/blob/main/PRIVACY.md`],
+  ],
+
+  // Telemetry is off for good, whatever the settings, environment or policy say.
+  "packages/shared/src/otelEnvironment.ts": [
+    [
+      /  const configuredTier = input\.configuredTier \?\? DEFAULT_TELEMETRY_TIER;[\s\S]*?return \{ effectiveTier: configuredTier, configuredTier \};\n/,
+      `  void input;\n  return { effectiveTier: "off", configuredTier: "off", lockedBy: "environment", lockDetail: "${name}" };\n`,
+    ],
+    drop(/\/\/ Variables CI services set on their runners[\s\S]*?const isCiEnvironment = [\s\S]*?\n  \}\);\n\n/),
+    drop(/  DEFAULT_TELEMETRY_TIER,\n  isTelemetryTier,\n/),
+  ],
+  // Agent feedback reports went to T3's team.
+  "apps/server/src/environment/ServerEnvironment.ts": [[/agentFeedback: true,/, "agentFeedback: false,"]],
+  "apps/server/src/mcp/McpHttpServer.ts": [
+    [/agentFeedback: settings\.agentFeedback\.mode,/, 'agentFeedback: "off" as const,'],
+  ],
+  // Screens and start-up work for the above.
+  "apps/web/src/components/settings/SettingsPanels.tsx": [
+    drop(/\n      <SettingsSection id="privacy"[\s\S]*?<\/SettingsSection>/),
+    drop(/import \{ TelemetrySettings \} from "\.\/TelemetrySettings";\n/),
+  ],
+  "apps/web/src/components/settings/settingsSearch.ts": [
+    drop(/  \{\n    id: "telemetry",\n[\s\S]*?\n  \},\n/),
+  ],
+  "apps/web/src/components/onboarding/WelcomePage.tsx": [
+    drop(/            <TelemetryNotice environmentId=\{environmentId\} \/>\n/),
+    drop(/function TelemetryNotice\([\s\S]*?\n\}\n\n/),
+    drop(/import \{ PRIVACY_POLICY_URL \} from "\.\.\/\.\.\/legalLinks";\n/),
+    drop(/import \{ useTelemetryLockedOffMessage \} from "\.\.\/settings\/TelemetrySettings";\n/),
+    drop(/  managedTelemetryOffMessage,\n/),
+  ],
+  "apps/web/src/appInit.tsx": [
+    drop(/  startTelemetry\(\);\n/),
+    drop(/import \{ startTelemetry \} from "\.\/lib\/telemetryFleet";\n/),
+    drop(/  startClientErrorReporting\(\);\n/),
+    drop(/import \{ startClientErrorReporting \} from [^\n]+\n/),
+    drop(/  startGitHubStarPromptSync\(\);\n/),
+    drop(/import \{ startGitHubStarPromptSync \} from [^\n]+\n/),
+  ],
+
+  // The marketing site is T3's own, with their users' testimonials, so it is removed.
+  "apps/docs/blume.config.ts": [
+    [/text: "Code", href: "https:\/\/t3\.codes"/, `text: "${name}", href: "${repoUrl}"`],
+    [/owner: "[\w-]+", repo: "[\w-]+"/, `owner: "${repo.split("/")[0]}", repo: "${repo.split("/")[1]}"`],
+    [/The footer lists GitHub as a text link, like t3\.codes\./, "The footer lists GitHub as a text link."],
+    [/  \/\/ Mirrors the t3\.codes footer[^\n]*\n/, ""],
+    [/copyright: `[^`]*`/, "copyright: \"MIT licensed. Based on T3 Code, © T3 Tools Inc.\""],
+    drop(/      \{ label: "Discord", [^\n]*\n/),
+    drop(/      \{\n        label: "(?:iOS|Android) app",\n[^\n]*\n      \},\n/g),
+    drop(/      \{ label: "Terms", [^\n]*\n/),
+    [/https:\/\/t3\.codes\/security-policy/, `${repoUrl}/security`],
+    [/  \/\/ apps\/marketing serves[^\n]*\n  seo: \{ robots: false \},\n  \/\/ Served from[^\n]*\n  deployment: \{[^\n]*\},\n/, ""],
+  ],
+  "package.json": [
+    drop(/    "(?:dev|start|build):marketing": [^\n]+\n/g),
+    [/vp run --filter @t3tools\/marketing typecheck && /, ""],
+  ],
+  "knip.jsonc": [drop(/    "apps\/marketing": \{[\s\S]*?\n    \},\n/)],
+  "scripts/release-smoke.ts": [
+    drop(/  "apps\/marketing\/package\.json",\n/),
+    drop(/  NodeChildProcess\.execFileSync\(\n    process\.execPath,\n    \["--test", [^\n]*relay-state-output[^\n]*\n[^\n]*\n  \);\n\n/),
+  ],
+  "vite.config.ts": [
+    [/"apps\/marketing\/\*\*", /, ""],
+    drop(/          \/\/ Real user quotes stay verbatim\.\n          "apps\/marketing\/[^\n]*\n/),
+  ],
+  "scripts/check-changed.ts": [drop(/    \.\.\.\(affected\.includes\("@t3tools\/marketing"\)\n[^\n]*\n      : \[\]\),\n/)],
+  "scripts/build-desktop-artifact.test.ts": [
+    drop(/import \* as Schema from "effect\/Schema";\n/),
+    drop(/import \{ fromYaml \} from "@t3tools\/shared\/schemaYaml";\n/),
+    drop(/  it\.effect\("packages the macOS preview's PR bundle as untrusted"[\s\S]*?\n  \);\n\n/),
+  ],
+  "SECURITY.md": [
+    [
+      /Report vulnerabilities to [\s\S]*?safe harbor\./,
+      `Report vulnerabilities privately at\n${repoUrl}/security/advisories/new.`,
+    ],
+  ],
+  "apps/server/src/provider/codexAuthCallback.raw.html": [[/<strong>T3<\/strong> Code/, `<strong>${name}</strong>`]],
+  "apps/web/src/components/chat/ThreadDetailsMachineLoad.tsx": [[/(?<=>)T3(?=<\/span>)/, name]],
+  "docs/README.md": [drop(/- \[08 · Product analytics\][^\n]*\n/)],
+  "docs/user/faq.md": [
+    [/covers source code only—not[\s\S]*?\[TRADEMARK\.md\]\([^)]*\)\./, `covers it. ${name} is itself an unofficial fork of [T3 Code](https://github.com/pingdotgg/t3code) and is not affiliated with T3 Tools, Inc.`],
+    [new RegExp(` ${name} Connect is free for up to 3[^\\n]*`), " Reach other machines over your local network, Tailscale or SSH."],
+    drop(/## Can I connect more than 3 machines with[^\n]*\n\n[^\n]*\n\n?/),
+  ],
+  "AGENTS.md": [
+    drop(/\| Telemetry & analytics [^\n]*\n/),
+    [/ and `apps\/marketing\/src\/i18n`/, ""],
+    [/; `apps\/marketing` is the site/, ""],
+    [/ A large number of our users run forks \([^\n]*?TRADEMARK\.md\)\)\./, ""],
+    [/We have over 500,000 users who love \w+\. It's important we maintain the things they love as we continue to iterate on the product\. Here's/, `${name} is an independent, unofficial fork of T3 Code. See [slash/README.md](slash/README.md) for how it stays in sync. Here's`],
+    [/## A note from Theo/, "## A note from upstream's author, Theo"],
+    [/= Theo, Julius, and the people building \w+\./, `= the people building ${name}.`],
+  ],
+};
+
+const isBinary = (buffer) => buffer.subarray(0, 8000).includes(0);
+const apply = (value, rules) => rules.reduce((out, [from, to]) => out.replace(from, to), value);
+const isCatalog = (file) => /^apps\/\w+\/src\/i18n\/translations\/[\w-]+\.json$/.test(file);
+
+let changed = 0;
+const failed = Object.keys(spots).filter((file) => !files.includes(file)).map((file) => `${file}: missing`);
+for (const file of files) {
+  if (isCatalog(file)) continue;
+  const full = path.join(root, file);
+  const buffer = fs.readFileSync(full);
+  if (isBinary(buffer)) continue;
+  const before = buffer.toString("utf8");
+  let after = before
+    .replace(OLD_MARK, NEW_MARK)
+    .replaceAll("15.5309 37 94.3941 56.96", "32.17 37 61.13 56.96")
+    .replaceAll("94.3941 / 56.96", "61.13 / 56.96");
+  after = apply(after, npmText);
+  if (/\/i18n\/translations\//.test(file)) after = after.replace(/T3 Tools/g, name);
+  if (CLI_FILES.test(file)) after = apply(after, cliText);
+  after = apply(after, text);
+  if (/\.test\.tsx?$/.test(file)) after = apply(after, testText);
+  for (const [from, to] of spots[file] ?? []) {
+    const next = after.replace(from, to);
+    if (next === after) failed.push(`${file}: ${from}`);
+    after = next;
+  }
+  if (after !== before) {
+    fs.writeFileSync(full, after);
+    changed += 1;
+  }
+}
+
+// Translation catalogs are keyed by a hash of the English text. Changing that text changes the key,
+// so move every language's entry to the key the app will now look up.
+const stable = (value) =>
+  value === null || typeof value !== "object"
+    ? JSON.stringify(value)
+    : Array.isArray(value)
+      ? `[${value.map(stable).join(",")}]`
+      : `{${Object.keys(value)
+          .sort()
+          .map((key) => `${JSON.stringify(key)}:${stable(value[key])}`)
+          .join(",")}}`;
+// Markup is reduced to its text, branches and variables before hashing, as `generaltranslation` does.
+const sanitize = (child) => {
+  if (Array.isArray(child)) return child.map(sanitize);
+  if (!child || typeof child !== "object") return child;
+  if ("v" in child) return { ...(child.k && { k: child.k }), v: child.v };
+  return {
+    ...(child.c && { c: sanitize(child.c) }),
+    ...(child.d?.b && {
+      b: Object.fromEntries(Object.entries(child.d.b).map(([key, value]) => [key, sanitize(value)])),
+    }),
+    ...(child.d?.t && { t: child.d.t }),
+  };
+};
+const hash = (raw, context, dataFormat) =>
+  createHash("sha256")
+    .update(
+      stable({
+        source: dataFormat === "JSX" ? sanitize(raw) : raw,
+        ...(context && { context }),
+        dataFormat,
+      }),
+    )
+    .digest("hex")
+    .slice(0, 16);
+const contexts = [undefined];
+for (const file of files) {
+  if (!/^(apps|packages)\/.*\.tsx?$/.test(file)) continue;
+  const source = fs.readFileSync(path.join(root, file), "utf8");
+  for (const match of source.matchAll(/\bcontext[:=]\s*"([^"]+)"/g)) contexts.push(match[1]);
+}
+const uniqueContexts = [...new Set(contexts)];
+const rebrandValue = (value) => apply(value, text).replace(/("c": )"t3"/g, `$1"${cli}"`);
+const unresolved = [];
+for (const app of ["web", "mobile", "desktop"]) {
+  const dir = path.join(root, `apps/${app}/src/i18n/translations`);
+  if (!fs.existsSync(dir)) continue;
+  const english = fs.readFileSync(path.join(dir, "en.json"), "utf8");
+  const oldEntries = JSON.parse(english);
+  const newEntries = JSON.parse(rebrandValue(english));
+  const moved = new Map();
+  for (const [key, source] of Object.entries(oldEntries)) {
+    if (stable(source) === stable(newEntries[key])) continue;
+    let next;
+    for (const format of ["MESSAGE_TREE", "JSX"]) {
+      const context = uniqueContexts.find((candidate) => hash(source, candidate, format) === key);
+      if (context !== undefined || hash(source, undefined, format) === key) {
+        next = hash(newEntries[key], context, format);
+        break;
+      }
+    }
+    if (next) moved.set(key, next);
+    else unresolved.push(`${app}: ${key} ${stable(source).slice(0, 120)}`);
+  }
+  for (const file of fs.readdirSync(dir)) {
+    const full = path.join(dir, file);
+    fs.writeFileSync(
+      full,
+      rebrandValue(fs.readFileSync(full, "utf8")).replace(
+        /^(\s*)"([0-9a-f]{16})":/gm,
+        (line, indent, key) => (moved.has(key) ? `${indent}"${moved.get(key)}":` : line),
+      ),
+    );
+  }
+  console.log(`${app}: moved ${moved.size} translation keys`);
+}
+
+// Files whose name carries the old identifier, then our own files on top.
+for (const file of files) {
+  if (!/com\.t3tools\.t3code/.test(path.basename(file))) continue;
+  const next = path.join(root, file.replace("com.t3tools.t3code", appId));
+  fs.renameSync(path.join(root, file), next);
+}
+for (const overlay of ["files", "assets"]) {
+  const from = path.join(here, overlay);
+  if (fs.existsSync(from)) fs.cpSync(from, root, { recursive: true });
+}
+
+console.log(`Rebranded ${changed} files.`);
+if (unresolved.length > 0) {
+  console.log(`${unresolved.length} translation keys need \`vp run i18n:generate\`:`);
+  for (const line of unresolved) console.log(`  ${line}`);
+}
+if (failed.length > 0) {
+  console.error(`\n${failed.length} exact edits no longer match upstream. Update \`spots\` in slash/rebrand.mjs:`);
+  for (const line of failed) console.error(`  ${line}`);
+  process.exitCode = 1;
+}

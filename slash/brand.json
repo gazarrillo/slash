@@ -1,0 +1,31 @@
+{
+  "name": "Slash",
+  "slug": "slash-code",
+  "cli": "slash",
+  "repo": "gazarrillo/slash-code",
+  "appId": "io.github.gazarrillo.slashcode",
+  "homeDir": ".slash",
+  "hostedAppHost": "app.slash-code.invalid",
+  "remove": [
+    "TRADEMARK.md",
+    "apps/marketing",
+    ".github/workflows",
+    ".github/readme",
+    ".github/VOUCHED.td",
+    ".github/TRIAGE_EXEMPTIONS.td",
+    ".github/SECURITY.md",
+    ".agents/skills/launch-video",
+    "apps/server/src/telemetry/AnalyticsService.test.ts",
+    "apps/web/src/components/GitHubStarPrompt.test.ts",
+    "docs/internals/08_product-analytics.md",
+    ".github/scripts/vercel-deployment-output.test.cjs",
+    ".github/scripts/workflow-credentials.test.cjs",
+    ".github/scripts/relay-state-output.test.cjs",
+    "scripts/notify-discord-release.ts",
+    "scripts/notify-discord-release.test.ts",
+    "apps/web/src/components/settings/TelemetrySettings.tsx",
+    "apps/web/src/lib/telemetryFleet.ts",
+    "apps/web/src/lib/telemetryFleet.logic.ts",
+    "apps/web/src/lib/telemetryFleet.logic.test.ts"
+  ]
+}
