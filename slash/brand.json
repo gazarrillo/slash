@@ -26,6 +26,9 @@
     "apps/web/src/components/settings/TelemetrySettings.tsx",
     "apps/web/src/lib/telemetryFleet.ts",
     "apps/web/src/lib/telemetryFleet.logic.ts",
-    "apps/web/src/lib/telemetryFleet.logic.test.ts"
+    "apps/web/src/lib/telemetryFleet.logic.test.ts",
+    "apps/web/src/components/settings/MobileAppSettingsRow.tsx",
+    "packaging/aur",
+    "scripts/aur-release.test.ts"
   ]
 }

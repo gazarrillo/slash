@@ -194,9 +194,17 @@ const spots = {
   "apps/web/src/components/settings/SettingsPanels.tsx": [
     drop(/\n      <SettingsSection id="privacy"[\s\S]*?<\/SettingsSection>/),
     drop(/import \{ TelemetrySettings \} from "\.\/TelemetrySettings";\n/),
+    // Upstream's store pages install upstream's app, and this fork has none.
+    drop(/\n        <MobileAppSettingsRow \/>/),
+    drop(/import \{ MobileAppSettingsRow \} from "\.\/MobileAppSettingsRow";\n/),
+  ],
+  "apps/web/src/branding.ts": [
+    [/\/\/ Redirects to the App Store[^\n]*\nexport const MOBILE_APP_URL = "[^"]*";/,
+      `// ${name} has no store apps yet. While this is empty, the Welcome page hides its phone section.\nexport const MOBILE_APP_URL: string = "";`],
   ],
   "apps/web/src/components/settings/settingsSearch.ts": [
     drop(/  \{\n    id: "telemetry",\n[\s\S]*?\n  \},\n/),
+    drop(/  \{\n    id: "mobile-app",\n[\s\S]*?\n  \},\n/),
   ],
   "apps/web/src/components/onboarding/WelcomePage.tsx": [
     drop(/            <TelemetryNotice environmentId=\{environmentId\} \/>\n/),
@@ -204,6 +212,7 @@ const spots = {
     drop(/import \{ PRIVACY_POLICY_URL \} from "\.\.\/\.\.\/legalLinks";\n/),
     drop(/import \{ useTelemetryLockedOffMessage \} from "\.\.\/settings\/TelemetrySettings";\n/),
     drop(/  managedTelemetryOffMessage,\n/),
+    [/projectsOpen && showPhone \?/, "projectsOpen && showPhone && MOBILE_APP_URL ?"],
   ],
   "apps/web/src/appInit.tsx": [
     drop(/  startTelemetry\(\);\n/),
@@ -255,12 +264,27 @@ const spots = {
   "apps/server/src/provider/codexAuthCallback.raw.html": [[/<strong>T3<\/strong> Code/, `<strong>${name}</strong>`]],
   "apps/web/src/components/chat/ThreadDetailsMachineLoad.tsx": [[/(?<=>)T3(?=<\/span>)/, name]],
   "docs/README.md": [drop(/- \[08 · Product analytics\][^\n]*\n/)],
+  // Package names we do not own must never appear in install steps: anyone could register them.
+  "docs/user/install.md": [
+    [/^## Command line$/m, `> ${name} has no published release yet, so the installers below do not work until the first one is on the [releases page](${repoUrl}/releases). Until then, build it from source with the steps under [Intel Macs](#intel-macs), which work on any computer.\n\n## Command line`],
+    drop(/ To try once without installing, run `npx [^\n]*/),
+    [/^cd [\w-]+ && vp i/m, `cd ${repo.split("/")[1]} && vp i`],
+    [/ or install via a package manager:\n\n(?:\|[^\n]*\n)+\nIf you haven't added the Extras bucket[^\n]*\n/, `. ${name} is not in Homebrew, winget, Scoop, the AUR or Nix; a package with its name there is not ours.\n`],
+    drop(/- \*\*Arch Linux\*\*:[^\n]*\n/),
+    drop(/- \*\*NixOS \/ Home Manager\*\*:[^\n]*\n/),
+    [/(## Mobile app\n\n)[\s\S]*?(?=\n## Providers)/, `$1${name} has no App Store or Google Play app yet. Open the web app in your phone's browser through [remote access](./remote-access.md), or build the app from [apps/mobile](../../apps/mobile/README.md).\n`],
+  ],
+  "docs/operations/00_development.md": [drop(/## Forge mirror \(optional\)\n[\s\S]*?(?=## )/)],
+  "apps/mobile/README.md": [[/^> To install the released app[^\n]*?This guide/m, `> ${name} has no App Store or Google Play app yet. This guide`]],
   "docs/user/faq.md": [
+    [/(## How do I use \w+ on my phone\?\n\n)[^\n]*/, `$1Open the web app in your phone's browser with a pairing link. The phone is a remote control: your host computer runs the agents and must stay on. See [Remote access](./remote-access.md).`],
     [/covers source code only—not[\s\S]*?\[TRADEMARK\.md\]\([^)]*\)\./, `covers it. ${name} is itself an unofficial fork of [T3 Code](https://github.com/pingdotgg/t3code) and is not affiliated with T3 Tools, Inc.`],
     [new RegExp(` ${name} Connect is free for up to 3[^\\n]*`), " Reach other machines over your local network, Tailscale or SSH."],
     drop(/## Can I connect more than 3 machines with[^\n]*\n\n[^\n]*\n\n?/),
   ],
   "AGENTS.md": [
+    drop(/ See \[Forge mirror\]\([^)]*\)\./),
+    [/, available on the App Store and Google Play\./, ". It is not in the app stores yet."],
     drop(/\| Telemetry & analytics [^\n]*\n/),
     [/ and `apps\/marketing\/src\/i18n`/, ""],
     [/; `apps\/marketing` is the site/, ""],
