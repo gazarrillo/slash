@@ -31,6 +31,6 @@ Never edit `vendor/slash` by hand. To change the brand, edit this folder, commit
 ## Brand
 
 - **Mark:** a slash and a cursor, `/_`. Use it in one flat color, with clear space of at least the cursor's height on every side.
-- **Name:** Slash. The package and repository are `slash-code`; the command is `slash`.
+- **Name:** Slash. The repository and command are `slash`; the npm package is `slash-code`, because `slash` is taken there.
 - **Colors:** ink `#0B0B0C`, paper `#FAFAF9`. Nightly builds use indigo `#4F46E5` and development builds use orange `#EA580C`.
 - **Voice:** short and plain. Say what it does.

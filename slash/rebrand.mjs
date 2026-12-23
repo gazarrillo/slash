@@ -121,7 +121,7 @@ const cliText = [
 
 // Tests that spell out the default branch prefix, the checkout's name or the product's name.
 const testText = [
-  [/(?<=payloads )t3code\b|(?<!pingdotgg\/)\bt3code(?=#\d)|(?<=(?<!pingdotgg)\/)t3code(?=["'`])/g, slug],
+  [/(?<=payloads )t3code\b|(?<!pingdotgg\/)\bt3code(?=#\d)/g, slug],
   [/(["'`])t3 code\1/g, `$1${name.toLowerCase()}$1`],
   [/(?<=["'`])t3\/(?=[a-z0-9][^"'`/$]*(?:["'`]|\$\{))/g, `${cli}/`],
 ];
@@ -141,8 +141,14 @@ const spots = {
   ],
   "apps/server/src/project/ManagedProjectFolders.ts": [homepage],
   // Agents may still know the tools by upstream's server names.
-  "packages/shared/src/t3McpToolPresentation.ts": [[/  "[\w-]+",(?=\n  "t3-code-direct")/, '  "t3code",']],
+  "packages/shared/src/t3McpToolPresentation.ts": [[/  "[\w-]+",(?=\n  "t3-code-direct")/, '  "t3code",'],
+    [/\?t3\[-_ \]\?code\(\?:__/, `?(?:t3[-_ ]?code|${cli})(?:__`],
+  ],
   "packages/shared/src/t3McpToolPresentation.test.ts": [[/"slash-code:"/, '"t3code:"']],
+  "packages/shared/src/paletteSearch.test.ts": [
+    [/rankTitles\("slash-code"/, `rankTitles("${cli}"`],
+    [/(?<=\/theo\/)t3code(?="\)\)\.toBe\("slash-code)/, slug],
+  ],
   "apps/desktop/resources/linux/com.t3tools.t3code.metainfo.xml": [
     [/>t3code(?=\.desktop<|<\/icon>|<\/binary>)/g, `>${slug}`],
   ],

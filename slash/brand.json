@@ -2,7 +2,7 @@
   "name": "Slash",
   "slug": "slash-code",
   "cli": "slash",
-  "repo": "gazarrillo/slash-code",
+  "repo": "gazarrillo/slash",
   "appId": "io.github.gazarrillo.slashcode",
   "homeDir": ".slash",
   "hostedAppHost": "app.slash-code.invalid",
