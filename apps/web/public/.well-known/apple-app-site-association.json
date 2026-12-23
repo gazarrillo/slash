@@ -3,9 +3,9 @@
     "details": [
       {
         "appIDs": [
-          "ARK85ZXQ4Z.io.github.gazarrillo.slashcode",
-          "ARK85ZXQ4Z.io.github.gazarrillo.slashcode.preview",
-          "ARK85ZXQ4Z.io.github.gazarrillo.slashcode.dev"
+          "TEAMID.io.github.gazarrillo.slashcode",
+          "TEAMID.io.github.gazarrillo.slashcode.preview",
+          "TEAMID.io.github.gazarrillo.slashcode.dev"
         ],
         "components": [{ "/": "/threads/*" }]
       }
